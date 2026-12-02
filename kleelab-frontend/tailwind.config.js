@@ -34,6 +34,13 @@ module.exports = {
           soft: '#fff3c4',
         },
         mint: '#d9f5e5',
+        // Cyanotype: the original blueprint print. Prussian ground, chalk linework.
+        prussian: {
+          DEFAULT: '#0c2470',
+          deep: '#06123d',
+          line: '#7f9cff',
+        },
+        chalk: '#e8eeff',
         danger: {
           DEFAULT: '#b42318',
           soft: '#fde8e6',

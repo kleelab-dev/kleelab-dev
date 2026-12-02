@@ -303,3 +303,20 @@ main[tabindex='-1']:focus-visible {
     row-gap: 0.5rem;
   }
 }
+
+/* ---------- Cyanotype (the /v2 redesign) ---------- */
+
+@keyframes lab-drip {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(200%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-\[lab-drip_1\.8s_var\(--ease-in-out\)_infinite\] {
+    animation: none;
+  }
+}
