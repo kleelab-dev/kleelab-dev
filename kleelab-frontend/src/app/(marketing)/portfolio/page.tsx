@@ -32,8 +32,8 @@ export default async function PortfolioPage() {
       >
         {forSale.length > 0 && work.length > 0 && (
           <div className="mt-8 flex flex-wrap gap-3">
-            <ButtonLink href="#ready-made" variant="secondary">Ready-made sites</ButtonLink>
-            <ButtonLink href="#our-work" variant="ghost">Sites we built</ButtonLink>
+            <ButtonLink href="#ready-made" variant="sun" className="border-sun">Ready-made sites</ButtonLink>
+            <ButtonLink href="#our-work" variant="ghost" className="text-chalk hover:bg-chalk/10">Sites we built</ButtonLink>
           </div>
         )}
       </PageHero>

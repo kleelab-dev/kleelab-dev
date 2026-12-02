@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { clsx } from 'clsx';
+import { twMerge } from 'tailwind-merge';
 import type { ComponentProps } from 'react';
 
 type Variant = 'primary' | 'secondary' | 'sun' | 'ghost' | 'danger';
@@ -23,7 +24,7 @@ const SIZES: Record<Size, string> = {
 };
 
 export function buttonClass(variant: Variant = 'primary', size: Size = 'md', className?: string) {
-  return clsx(BASE, VARIANTS[variant], SIZES[size], className);
+  return twMerge(clsx(BASE, VARIANTS[variant], SIZES[size], className));
 }
 
 export function Button({

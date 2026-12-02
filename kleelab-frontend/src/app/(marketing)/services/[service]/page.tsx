@@ -111,16 +111,16 @@ export default async function ServicePage({ params }: Props) {
         aside={<ServiceHero service={service} />}
       >
         <div className="mt-8 flex flex-wrap items-center gap-3">
-          <ButtonLink href="/contact" size="lg">
+          <ButtonLink href="/contact" size="lg" variant="sun" className="border-sun">
             Start a project
           </ButtonLink>
-          <ButtonLink href="/book" size="lg" variant="secondary">
+          <ButtonLink href="/book" size="lg" variant="secondary" className="border-chalk/30 text-chalk hover:border-chalk hover:bg-chalk hover:text-ink">
             Book a free call
           </ButtonLink>
         </div>
         <Link
           href="/services"
-          className="mt-8 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-label text-muted hover:text-ink"
+          className="mt-8 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-label text-chalk/60 hover:text-chalk"
         >
           <ArrowLeftIcon className="h-3.5 w-3.5" aria-hidden /> All services
         </Link>

@@ -304,7 +304,7 @@ main[tabindex='-1']:focus-visible {
   }
 }
 
-/* ---------- Cyanotype (the /v2 redesign) ---------- */
+/* ---------- Cyanotype: the public site ---------- */
 
 @keyframes lab-drip {
   from {
@@ -319,4 +319,37 @@ main[tabindex='-1']:focus-visible {
   .animate-\[lab-drip_1\.8s_var\(--ease-in-out\)_infinite\] {
     animation: none;
   }
+}
+
+/* The public site keeps the shared drawing-board pieces, in a quieter finish.
+   Scoped to .site so the client dashboard is unchanged. */
+.site .tag {
+  letter-spacing: 0.22em;
+}
+.site .tag::before {
+  display: none;
+}
+.site .mark {
+  background: none;
+  padding: 0;
+  border-radius: 0;
+  transform: none;
+  color: rgb(var(--cobalt));
+}
+.site .on-ink .mark {
+  color: rgb(var(--sun));
+}
+.site .card {
+  border-width: 1px;
+  border-color: rgb(var(--ink) / 0.1);
+  border-radius: 1.5rem;
+}
+.site .shadow-block,
+.site .shadow-block-sm,
+.site .shadow-block-cobalt {
+  box-shadow: 0 30px 60px -32px rgba(6, 18, 61, 0.35);
+}
+.site .card-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 34px 60px -30px rgba(6, 18, 61, 0.4);
 }

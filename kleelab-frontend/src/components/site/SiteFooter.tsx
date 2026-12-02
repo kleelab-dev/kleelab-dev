@@ -4,7 +4,7 @@ import { Logo } from '@/components/ui/Logo';
 
 export function SiteFooter() {
   return (
-    <footer className="on-ink bg-ink px-5 pb-10 pt-16 text-paper sm:px-8">
+    <footer data-header="dark" className="on-ink border-t border-chalk/10 bg-prussian-deep px-5 pb-10 pt-16 text-paper sm:px-8">
       <div className="mx-auto max-w-content">
         <div className="grid gap-12 lg:grid-cols-[1.4fr_2fr]">
           <div>
