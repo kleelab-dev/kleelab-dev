@@ -132,7 +132,7 @@ export function ContactView({ id }: { id: string }) {
               Raise one from New invoice above.
             </EmptyState>
           ) : (
-            <ul className="mt-3 divide-y divide-line rounded-2xl border-[1.5px] border-line bg-white">
+            <ul className="mt-3 divide-y divide-ink/10 rounded-2xl border border-ink/10 bg-white">
               {contact.invoices.map((invoice) => {
                 const status = INVOICE_STATUS[invoice.status];
                 return (
@@ -170,7 +170,7 @@ export function ContactView({ id }: { id: string }) {
               A receipt is made each time a payment is recorded.
             </EmptyState>
           ) : (
-            <ul className="mt-3 divide-y divide-line rounded-2xl border-[1.5px] border-line bg-white">
+            <ul className="mt-3 divide-y divide-ink/10 rounded-2xl border border-ink/10 bg-white">
               {contact.receipts.map((receipt) => {
                 const voided = Boolean(receipt.voided_at);
                 return (

@@ -47,7 +47,7 @@ function Row({ project, item, save }: { project: ProjectDetail; item: ChecklistI
   const [title, setTitle] = useState(item.title);
   const [description, setDescription] = useState(item.description ?? '');
   const ticked = Boolean(item.done_at);
-  const icon = 'grid h-7 w-7 place-items-center rounded-full border-[1.5px] border-line bg-white hover:border-ink';
+  const icon = 'grid h-7 w-7 place-items-center rounded-full border border-ink/10 bg-white hover:border-ink';
 
   async function rename(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -59,7 +59,7 @@ function Row({ project, item, save }: { project: ProjectDetail; item: ChecklistI
   if (editing) {
     return (
       <li>
-        <form onSubmit={rename} className="grid gap-2 rounded-xl border-[1.5px] border-line bg-paper p-3">
+        <form onSubmit={rename} className="grid gap-2 rounded-xl border border-ink/10 bg-paper p-3">
           <div>
             <label htmlFor={`ct-${item.id}`} className="label">What you need</label>
             <input id={`ct-${item.id}`} value={title} onChange={(e) => setTitle(e.target.value)} className="field py-1.5 text-sm" maxLength={150} />
@@ -78,7 +78,7 @@ function Row({ project, item, save }: { project: ProjectDetail; item: ChecklistI
   }
 
   return (
-    <li className={clsx('flex items-start gap-3 rounded-xl border-[1.5px] p-3', ticked ? 'border-line bg-paper' : 'border-ink bg-white')}>
+    <li className={clsx('flex items-start gap-3 rounded-xl border p-3', ticked ? 'border-ink/10 bg-paper' : 'border-ink bg-white')}>
       <button
         type="button"
         role="checkbox"
@@ -86,7 +86,7 @@ function Row({ project, item, save }: { project: ProjectDetail; item: ChecklistI
         aria-label={ticked ? `Mark “${item.title}” as not in` : `Mark “${item.title}” as in`}
         title={ticked ? 'Untick' : 'Tick for the client (e.g. it came by email)'}
         onClick={() => save(() => apiService.tickChecklist(project.id, item.id, !ticked, ticked ? null : item.note))}
-        className={clsx('mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-md border-[1.5px] border-ink', ticked ? 'bg-mint' : 'bg-white hover:bg-sun-soft')}
+        className={clsx('mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-md border-[1.5px] border-ink/60', ticked ? 'bg-mint' : 'bg-white hover:bg-sun-soft')}
       >
         {ticked && <CheckIcon className="h-4 w-4" />}
       </button>
@@ -161,7 +161,7 @@ function AddItem({ project, save }: { project: ProjectDetail; save: Save }) {
     );
   }
   return (
-    <form onSubmit={submit} className="mt-4 grid gap-2 border-t border-line pt-4">
+    <form onSubmit={submit} className="mt-4 grid gap-2 border-t border-ink/10 pt-4">
       <div>
         <label htmlFor="new-check" className="label">What you need from the client</label>
         <input id="new-check" value={title} onChange={(e) => setTitle(e.target.value)} className="field" placeholder="Your opening hours" maxLength={150} />

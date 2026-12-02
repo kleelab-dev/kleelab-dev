@@ -1,4 +1,4 @@
-"""Invoice and receipt PDFs, in the KleeLab "blueprint" look: ink lines, a cobalt pen, hard shadows.
+"""Invoice and receipt PDFs, in the KleeLab "Cyanotype" look: a dark blueprint band, soft lines, a dark total.
 
 Uses fpdf2's built-in Helvetica, which only covers Latin-1. Everything printed goes
 through `_t`, which swaps typographic punctuation for plain characters and drops
@@ -25,6 +25,14 @@ MUTED = (91, 99, 128)
 LINE = (217, 221, 234)
 PAPER = (244, 246, 252)
 DANGER = (200, 40, 40)
+DANGER_SOFT = (253, 236, 236)
+COBALT_SOFT = (232, 236, 253)
+PRUSSIAN = (6, 18, 61)
+PRUSSIAN_GRID = (20, 36, 92)
+PRUSSIAN_LINE = (127, 156, 255)
+CHALK = (232, 238, 255)
+SUN = (255, 210, 63)
+BAND_H = 44
 
 _PLAIN = {
     "–": "-", "—": "-", "‘": "'", "’": "'", "“": '"', "”": '"',
@@ -73,8 +81,8 @@ def _site() -> str:
 class _InvoicePDF(FPDF):
     def footer(self) -> None:
         self.set_y(-18)
-        self.set_draw_color(*INK)
-        self.set_line_width(0.5)
+        self.set_draw_color(*LINE)
+        self.set_line_width(0.3)
         self.line(self.l_margin, self.get_y(), self.w - self.r_margin, self.get_y())
         self.ln(3)
         self.set_font("Helvetica", "", 8)
@@ -87,8 +95,8 @@ class _InvoicePDF(FPDF):
 
 # --- Building blocks, shared by every document ---------------------------------------
 #
-# render_invoice_pdf must print byte for byte what it printed before these were
-# split out (spec 2026-11-18, criterion 26), so keep the drawing calls in order.
+# The online invoice and the offline documents share every block, so a change here
+# changes all three. scripts/check_offline_money.py records the online invoice's hash.
 
 AMOUNT_W = 48
 BOX_H = 22
@@ -110,27 +118,45 @@ def _new_pdf(title: str) -> FPDF:
 
 
 def _header(pdf: FPDF, word: str, number: str) -> None:
-    """The wordmark, and the document word ("INVOICE" or "RECEIPT") and number on the right."""
+    """A dark blueprint band across the top: the wordmark, and the document word and number."""
 
     width = _width(pdf)
-    pdf.set_font("Helvetica", "B", 24)
-    pdf.set_text_color(*INK)
-    pdf.cell(pdf.get_string_width("Klee"), 11, "Klee")
-    pdf.set_text_color(*COBALT)
-    pdf.cell(pdf.get_string_width("Lab"), 11, "Lab")
-    pdf.set_xy(pdf.l_margin, 18)
-    pdf.set_font("Courier", "B", 9)
-    pdf.set_text_color(*COBALT)
-    pdf.cell(width, 4, word, align="R", new_x=XPos.LMARGIN, new_y=YPos.NEXT)
-    pdf.set_font("Helvetica", "B", 16)
-    pdf.set_text_color(*INK)
-    pdf.cell(width, 8, _t(number), align="R", new_x=XPos.LMARGIN, new_y=YPos.NEXT)
+    pdf.set_fill_color(*PRUSSIAN)
+    pdf.rect(0, 0, pdf.w, BAND_H, style="F")
+    # A faint drafting grid, like the site's dark heroes.
+    pdf.set_draw_color(*PRUSSIAN_GRID)
+    pdf.set_line_width(0.2)
+    step = 10
+    x = step
+    while x < pdf.w:
+        pdf.line(x, 0, x, BAND_H)
+        x += step
+    y = step
+    while y < BAND_H:
+        pdf.line(0, y, pdf.w, y)
+        y += step
 
-    pdf.ln(4)
-    pdf.set_draw_color(*INK)
-    pdf.set_line_width(0.6)
-    pdf.line(pdf.l_margin, pdf.get_y(), pdf.w - pdf.r_margin, pdf.get_y())
-    pdf.ln(8)
+    pdf.set_xy(pdf.l_margin, 15)
+    pdf.set_font("Helvetica", "B", 24)
+    pdf.set_text_color(*CHALK)
+    pdf.cell(pdf.get_string_width("Klee"), 11, "Klee")
+    pdf.set_text_color(*SUN)
+    pdf.cell(pdf.get_string_width("Lab"), 11, "Lab")
+    pdf.set_xy(pdf.l_margin, 27)
+    pdf.set_font("Courier", "", 8)
+    pdf.set_text_color(*PRUSSIAN_LINE)
+    pdf.cell(width / 2, 4, "WEBSITES & SYSTEMS")
+
+    pdf.set_xy(pdf.l_margin, 14)
+    pdf.set_font("Courier", "B", 9)
+    pdf.set_text_color(*PRUSSIAN_LINE)
+    pdf.cell(width, 4, word, align="R", new_x=XPos.LMARGIN, new_y=YPos.NEXT)
+    pdf.ln(1)
+    pdf.set_font("Helvetica", "B", 20)
+    pdf.set_text_color(255, 255, 255)
+    pdf.cell(width, 10, _t(number), align="R", new_x=XPos.LMARGIN, new_y=YPos.NEXT)
+
+    pdf.set_y(BAND_H + 12)
 
 
 def _parties(pdf: FPDF, right_label: str, right_lines: list[str]) -> None:
@@ -165,7 +191,7 @@ def _facts(pdf: FPDF, facts: list[tuple[str, str]]) -> None:
     pdf.set_fill_color(*PAPER)
     pdf.set_draw_color(*LINE)
     pdf.set_line_width(0.3)
-    pdf.rect(pdf.l_margin, band_y, width, 16, style="DF")
+    pdf.rect(pdf.l_margin, band_y, width, 16, style="DF", round_corners=True, corner_radius=3)
     column = width / len(facts)
     for index, (label, value) in enumerate(facts):
         x = pdf.l_margin + index * column + 4
@@ -198,7 +224,7 @@ def _items(pdf: FPDF, rows: list[dict], with_qty: bool) -> None:
         pdf.cell(qty_w, 6, "QTY", align="R")
         pdf.cell(unit_w, 6, "UNIT PRICE", align="R")
     pdf.cell(amount_w, 6, "AMOUNT", align="R", new_x=XPos.LMARGIN, new_y=YPos.NEXT)
-    pdf.set_draw_color(*INK)
+    pdf.set_draw_color(*COBALT)
     pdf.set_line_width(0.4)
     pdf.line(pdf.l_margin, pdf.get_y(), pdf.w - pdf.r_margin, pdf.get_y())
     pdf.ln(3)
@@ -246,28 +272,36 @@ def _sums(pdf: FPDF, rows: list[tuple[str, str]]) -> None:
     pdf.ln(6)
 
 
-def _total_box(pdf: FPDF, label: str, amount: str) -> float:
-    """The total, in a box with the house hard shadow. Returns the box's top."""
+def _solid_round_rect(pdf: FPDF, x: float, y: float, w: float, h: float, r: float, colour: tuple[int, int, int]) -> None:
+    """A filled rectangle with round corners, built from two rectangles and four circles.
 
-    box_w, box_h = 82, BOX_H
-    box_x = pdf.w - pdf.r_margin - box_w - 2
+    fpdf2's own round_corners leaves faint seams at two corners on dark fills.
+    """
+
+    pdf.set_fill_color(*colour)
+    pdf.rect(x + r, y, w - 2 * r, h, style="F")
+    pdf.rect(x, y + r, w, h - 2 * r, style="F")
+    for cx, cy in ((x, y), (x + w - 2 * r, y), (x, y + h - 2 * r), (x + w - 2 * r, y + h - 2 * r)):
+        pdf.ellipse(cx, cy, 2 * r, 2 * r, style="F")
+
+
+def _total_box(pdf: FPDF, label: str, amount: str) -> float:
+    """The total, on a dark blueprint panel. Returns the panel's top."""
+
+    box_w, box_h = 84, BOX_H
+    box_x = pdf.w - pdf.r_margin - box_w
     if pdf.get_y() + box_h + 4 > pdf.page_break_trigger:
         pdf.add_page()
     box_y = pdf.get_y()
-    pdf.set_fill_color(*INK)
-    pdf.rect(box_x + 2, box_y + 2, box_w, box_h, style="F")
-    pdf.set_fill_color(255, 255, 255)
-    pdf.set_draw_color(*INK)
-    pdf.set_line_width(0.6)
-    pdf.rect(box_x, box_y, box_w, box_h, style="DF")
-    pdf.set_xy(box_x + 5, box_y + 3.5)
+    _solid_round_rect(pdf, box_x, box_y, box_w, box_h, 4, PRUSSIAN)
+    pdf.set_xy(box_x + 6, box_y + 4)
     pdf.set_font("Courier", "B", 8)
-    pdf.set_text_color(*COBALT)
-    pdf.cell(box_w - 10, 4, label)
-    pdf.set_xy(box_x + 5, box_y + 9)
+    pdf.set_text_color(*PRUSSIAN_LINE)
+    pdf.cell(box_w - 12, 4, label)
+    pdf.set_xy(box_x + 6, box_y + 9.5)
     pdf.set_font("Helvetica", "B", 17)
-    pdf.set_text_color(*INK)
-    pdf.cell(box_w - 10, 9, _t(amount), align="R")
+    pdf.set_text_color(255, 255, 255)
+    pdf.cell(box_w - 12, 9, _t(amount), align="R")
     return box_y
 
 
@@ -276,18 +310,16 @@ def _after_box(pdf: FPDF, box_y: float) -> None:
 
 
 def _stamp(pdf: FPDF, text: str, colour: tuple[int, int, int], y: float) -> None:
-    """A rotated rubber stamp beside the total box, whose top is `y`."""
+    """A flat status chip beside the total panel, whose top is `y`."""
 
-    pdf.set_font("Courier", "B", 13)
-    stamp_w = pdf.get_string_width(text) + 10
-    sx, sy = pdf.l_margin + 6, y + 4
-    with pdf.rotation(8, sx + stamp_w / 2, sy + 6):
-        pdf.set_draw_color(*colour)
-        pdf.set_line_width(0.9)
-        pdf.rect(sx, sy, stamp_w, 12)
-        pdf.set_xy(sx, sy + 2.5)
-        pdf.set_text_color(*colour)
-        pdf.cell(stamp_w, 7, text, align="C")
+    soft = DANGER_SOFT if colour == DANGER else COBALT_SOFT
+    pdf.set_font("Courier", "B", 10)
+    chip_w, chip_h = pdf.get_string_width(text) + 12, 9
+    sx, sy = pdf.l_margin, y + (BOX_H - chip_h) / 2
+    _solid_round_rect(pdf, sx, sy, chip_w, chip_h, chip_h / 2, soft)
+    pdf.set_xy(sx, sy + 1)
+    pdf.set_text_color(*colour)
+    pdf.cell(chip_w, 7, text, align="C")
 
 
 def _how_to_pay(pdf: FPDF, number: str, pay_url: str | None, details: list[str]) -> None:
@@ -324,6 +356,9 @@ def _labelled(pdf: FPDF, label: str, lines: list[str]) -> None:
     """A small label with plain lines under it (notes, receipt details)."""
 
     width = _width(pdf)
+    # Keep the label with at least its first line.
+    if pdf.get_y() + 12 > pdf.page_break_trigger:
+        pdf.add_page()
     pdf.set_font("Courier", "B", 8)
     pdf.set_text_color(*MUTED)
     pdf.cell(width, 5, label, new_x=XPos.LMARGIN, new_y=YPos.NEXT)
@@ -436,7 +471,7 @@ def _payments_table(pdf: FPDF, payments: list[OfflineInvoicePayment], currency: 
     for label, w, align in columns:
         pdf.cell(w, 5, label, align=align)
     pdf.ln(5)
-    pdf.set_draw_color(*INK)
+    pdf.set_draw_color(*COBALT)
     pdf.set_line_width(0.4)
     pdf.line(pdf.l_margin, pdf.get_y(), pdf.w - pdf.r_margin, pdf.get_y())
     pdf.ln(1.5)

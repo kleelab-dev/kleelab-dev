@@ -73,7 +73,7 @@ export function PortfolioList() {
       {adding && <NewItem onCreated={(item) => router.push(`/portfolio/${item.id}`)} onCancel={() => setAdding(false)} />}
 
       {broken.length > 0 && (
-        <div role="status" className="mt-6 flex items-start gap-3 rounded-xl border-[1.5px] border-danger bg-white p-4 text-sm">
+        <div role="status" className="mt-6 flex items-start gap-3 rounded-xl border border-danger bg-white p-4 text-sm">
           <ExclamationTriangleIcon className="mt-0.5 h-5 w-5 shrink-0 text-danger" aria-hidden />
           <p>
             <strong>{broken.length === 1 ? 'One demo link is' : `${broken.length} demo links are`} not working:</strong>{' '}
@@ -95,7 +95,7 @@ export function PortfolioList() {
             type="button"
             aria-pressed={filter === value}
             onClick={() => setFilter(value)}
-            className={`rounded-full border-[1.5px] px-3.5 py-1 text-sm font-semibold ${filter === value ? 'border-ink bg-ink text-paper' : 'border-line bg-white hover:border-ink'}`}
+            className={`rounded-full border px-3.5 py-1 text-sm font-semibold ${filter === value ? 'border-ink bg-ink text-paper' : 'border-ink/10 bg-white hover:border-ink'}`}
           >
             {value === 'all' ? 'Everything' : KIND_LABEL[value]}
             {items && <span className="ml-1.5 font-mono text-xs opacity-70">{value === 'all' ? items.length : items.filter((i) => i.kind === value).length}</span>}
@@ -117,7 +117,7 @@ export function PortfolioList() {
           const cover = item.images[0];
           return (
             <article key={item.id} className="card flex flex-col gap-4 p-4 sm:flex-row sm:items-center">
-              <Link href={`/portfolio/${item.id}`} className="block aspect-[16/10] w-full shrink-0 overflow-hidden rounded-lg border-[1.5px] border-line bg-paper sm:w-40">
+              <Link href={`/portfolio/${item.id}`} className="block aspect-[16/10] w-full shrink-0 overflow-hidden rounded-lg border border-ink/10 bg-paper sm:w-40">
                 {cover ? (
                   // eslint-disable-next-line @next/next/no-img-element -- a small admin thumbnail from Cloudinary
                   <img src={cover.url} alt="" className="h-full w-full object-cover object-top" loading="lazy" />
@@ -203,7 +203,7 @@ function NewItem({ onCreated, onCancel }: { onCreated: (item: PortfolioItem) => 
           <legend className="label">What is it?</legend>
           <div className="grid gap-2 sm:grid-cols-2">
             {(['for_sale', 'work'] as PortfolioKind[]).map((value) => (
-              <label key={value} className={`flex cursor-pointer gap-3 rounded-xl border-[1.5px] p-3 ${kind === value ? 'border-ink bg-paper' : 'border-line'}`}>
+              <label key={value} className={`flex cursor-pointer gap-3 rounded-xl border p-3 ${kind === value ? 'border-ink bg-paper' : 'border-ink/10'}`}>
                 <input type="radio" name="kind" value={value} checked={kind === value} onChange={() => setKind(value)} className="mt-1" />
                 <span>
                   <span className="block font-semibold">{KIND_LABEL[value]}</span>

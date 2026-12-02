@@ -167,10 +167,10 @@ export function ActivityView() {
           {days.map((day) => (
             <section key={day.label} aria-labelledby={`day-${day.label}`}>
               <h2 id={`day-${day.label}`} className="font-mono text-[11px] uppercase tracking-label text-muted">{day.label}</h2>
-              <ol className="card mt-3 divide-y-[1.5px] divide-line">
+              <ol className="card mt-3 divide-y-[1.5px] divide-ink/10">
                 {day.events.map((event) => (
                   <li key={event.id} className="flex gap-3 px-4 py-3 sm:px-5">
-                    <span className={clsx('mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full border-[1.5px]', tone(event))} aria-hidden />
+                    <span className={clsx('mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full border', tone(event))} aria-hidden />
                     <div className="min-w-0 flex-1">
                       <p className="text-sm">
                         <span className="font-semibold">{event.actor_name || 'Someone removed'}</span>

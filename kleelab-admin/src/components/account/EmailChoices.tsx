@@ -31,7 +31,7 @@ export function EmailChoices() {
       <ul className="grid gap-2">
         {topics.map((topic) => (
           <li key={topic.key}>
-            <label className="flex cursor-pointer items-start gap-3 rounded-xl border-[1.5px] border-line bg-white p-3 hover:border-ink">
+            <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-ink/10 bg-white p-3 hover:border-ink">
               <input
                 type="checkbox"
                 checked={topic.on}

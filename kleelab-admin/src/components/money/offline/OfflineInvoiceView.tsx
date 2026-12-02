@@ -285,7 +285,7 @@ export function OfflineInvoiceView({ id }: { id: string }) {
                 <th className="py-2 pl-3 text-right font-normal">Amount</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-line">
+            <tbody className="divide-y divide-ink/10">
               {invoice.lines.map((line, index) => (
                 <tr key={index}>
                   <td className="py-2 pr-3">{line.description}</td>
@@ -296,7 +296,7 @@ export function OfflineInvoiceView({ id }: { id: string }) {
               ))}
             </tbody>
             <tfoot>
-              <tr className="border-t-[1.5px] border-ink font-semibold">
+              <tr className="border-t border-ink font-semibold">
                 <td className="py-2 pr-3" colSpan={3}>
                   Total
                 </td>
@@ -316,7 +316,7 @@ export function OfflineInvoiceView({ id }: { id: string }) {
             Each payment you record gets its own receipt.
           </EmptyState>
         ) : (
-          <ul className="mt-3 divide-y divide-line rounded-2xl border-[1.5px] border-line bg-white">
+          <ul className="mt-3 divide-y divide-ink/10 rounded-2xl border border-ink/10 bg-white">
             {invoice.payments.map((payment) => {
               const voided = Boolean(payment.voided_at);
               return (

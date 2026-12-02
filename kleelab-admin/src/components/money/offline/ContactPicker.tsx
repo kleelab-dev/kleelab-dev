@@ -114,7 +114,7 @@ export function ContactPicker({
 
   if (adding) {
     return (
-      <div className="rounded-2xl border-[1.5px] border-line bg-white p-4">
+      <div className="rounded-2xl border border-ink/10 bg-white p-4">
         <p className="label">New contact</p>
         <ContactForm
           initial={value?.kind === 'new' ? value.input : { name: query.trim() }}
@@ -135,7 +135,7 @@ export function ContactPicker({
     return (
       <div>
         <p className="label">{label}</p>
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border-[1.5px] border-line bg-white px-4 py-3">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-ink/10 bg-white px-4 py-3">
           <div className="min-w-0 text-sm">
             <p className="truncate font-semibold text-ink">
               {details.name}
@@ -149,7 +149,7 @@ export function ContactPicker({
               onChange(null);
               setTimeout(() => inputRef.current?.focus(), 0);
             }}
-            className="inline-flex min-h-10 items-center rounded-full border-[1.5px] border-line px-3 py-1 text-xs font-semibold hover:border-ink"
+            className="inline-flex min-h-10 items-center rounded-full border border-ink/10 px-3 py-1 text-xs font-semibold hover:border-ink"
           >
             Change
           </button>
@@ -199,7 +199,7 @@ export function ContactPicker({
         </p>
       )}
       {open && (
-        <ul id={listId} role="listbox" aria-label="Matching contacts" className="absolute left-0 right-0 z-20 mt-1 max-h-72 overflow-y-auto rounded-xl border-[1.5px] border-ink bg-white shadow-block-sm">
+        <ul id={listId} role="listbox" aria-label="Matching contacts" className="absolute left-0 right-0 z-20 mt-1 max-h-72 overflow-y-auto rounded-xl border border-ink/15 bg-white shadow-block-sm">
           {failure ? (
             <li role="presentation" className="flex flex-wrap items-center gap-2 p-3 text-sm text-danger">
               <span className="min-w-0 flex-1">{failure}</span>
@@ -240,7 +240,7 @@ export function ContactPicker({
             onMouseDown={(e) => e.preventDefault()}
             onClick={startAdding}
             onMouseEnter={() => setActive(shown.length)}
-            className={clsx('flex cursor-pointer items-center gap-2 border-t border-line px-3 py-2 text-sm font-semibold text-cobalt', active === shown.length && 'bg-cobalt-soft')}
+            className={clsx('flex cursor-pointer items-center gap-2 border-t border-ink/10 px-3 py-2 text-sm font-semibold text-cobalt', active === shown.length && 'bg-cobalt-soft')}
           >
             <PlusIcon className="h-4 w-4" aria-hidden />
             New contact{query.trim() ? `: ${query.trim()}` : ''}

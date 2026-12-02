@@ -91,7 +91,7 @@ export function ReceiptList({ contactId }: { contactId?: string } = {}) {
                 setReceipts(null);
                 setLimit(PAGE);
               }}
-              className={clsx('inline-flex min-h-10 items-center rounded-full px-3.5 py-1.5 text-sm', kind === value ? 'bg-ink text-paper' : 'border-[1.5px] border-line bg-white hover:border-ink')}
+              className={clsx('inline-flex min-h-10 items-center rounded-full px-3.5 py-1.5 text-sm', kind === value ? 'bg-ink text-paper' : 'border border-ink/10 bg-white hover:border-ink')}
             >
               {label}
             </button>
@@ -141,7 +141,7 @@ export function ReceiptList({ contactId }: { contactId?: string } = {}) {
           </EmptyState>
         ) : (
           <>
-            <ul className="divide-y divide-line rounded-2xl border-[1.5px] border-line bg-white">
+            <ul className="divide-y divide-ink/10 rounded-2xl border border-ink/10 bg-white">
               {shown.slice(0, limit).map((receipt) => {
                 const voided = Boolean(receipt.voided_at);
                 return (

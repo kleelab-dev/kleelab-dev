@@ -138,14 +138,14 @@ export function AlertsBell() {
         aria-controls={open ? panelId : undefined}
         aria-label={unread ? `Alerts, ${unread} unread` : 'Alerts'}
         className={clsx(
-          'relative grid h-9 w-9 place-items-center rounded-full border-[1.5px]',
-          open ? 'border-ink bg-ink text-paper' : 'border-line bg-white text-ink hover:border-ink',
+          'relative grid h-9 w-9 place-items-center rounded-full ring-1 ring-inset',
+          open ? 'bg-sun text-ink ring-sun' : 'bg-chalk/10 text-chalk ring-chalk/20 hover:bg-chalk/20',
         )}
       >
         <BellIcon className="h-5 w-5" aria-hidden />
         {unread > 0 && (
           <span
-            className="absolute -right-1.5 -top-1.5 grid h-[18px] min-w-[18px] place-items-center rounded-full border-[1.5px] border-paper bg-danger px-1 font-mono text-[10px] font-semibold leading-none text-white"
+            className="absolute -right-1.5 -top-1.5 grid h-[18px] min-w-[18px] place-items-center rounded-full border-2 border-prussian-deep bg-danger px-1 font-mono text-[10px] font-semibold leading-none text-white"
             aria-hidden
           >
             {count}
@@ -157,9 +157,9 @@ export function AlertsBell() {
           id={panelId}
           role="dialog"
           aria-label="Alerts"
-          className="card absolute inset-x-4 top-full z-40 mt-2 flex max-h-[min(32rem,75vh)] flex-col overflow-hidden shadow-block sm:inset-x-auto sm:right-0 sm:w-96"
+          className="card absolute inset-x-4 top-full z-40 mt-2 flex text-ink max-h-[min(32rem,75vh)] flex-col overflow-hidden shadow-block sm:inset-x-auto sm:right-0 sm:w-96"
         >
-          <div className="flex items-center justify-between gap-3 border-b-[1.5px] border-line px-4 py-3">
+          <div className="flex items-center justify-between gap-3 border-b border-ink/10 px-4 py-3">
             <p className="font-mono text-[11px] uppercase tracking-label text-muted">Alerts</p>
             <button
               type="button"
@@ -222,7 +222,7 @@ export function AlertsBell() {
           <Link
             href="/activity"
             onClick={() => setOpen(false)}
-            className="border-t-[1.5px] border-line px-4 py-2.5 text-sm font-semibold text-cobalt no-underline hover:bg-ink/5"
+            className="border-t border-ink/10 px-4 py-2.5 text-sm font-semibold text-cobalt no-underline hover:bg-ink/5"
           >
             All activity
           </Link>

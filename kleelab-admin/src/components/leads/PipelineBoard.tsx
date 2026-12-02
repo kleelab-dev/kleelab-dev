@@ -85,8 +85,8 @@ export function PipelineBoard({ leads, onChange }: { leads: Lead[]; onChange: (l
                   if (lead) void move(lead, status);
                 }}
                 className={clsx(
-                  'flex min-h-[420px] flex-col rounded-2xl border-[1.5px] p-2.5 transition-colors',
-                  target ? 'border-dashed border-cobalt bg-cobalt-soft' : 'border-line bg-paper',
+                  'flex min-h-[420px] flex-col rounded-2xl border p-2.5 transition-colors',
+                  target ? 'border-dashed border-cobalt bg-cobalt-soft' : 'border-ink/10 bg-paper',
                 )}
               >
                 <header className="px-1.5 pb-2.5 pt-1">
@@ -113,7 +113,7 @@ export function PipelineBoard({ leads, onChange }: { leads: Lead[]; onChange: (l
                     />
                   ))}
                   {column.length === 0 && (
-                    <li className="rounded-xl border-[1.5px] border-dashed border-line px-3 py-6 text-center text-xs text-muted">
+                    <li className="rounded-xl border border-dashed border-ink/15 px-3 py-6 text-center text-xs text-muted">
                       {dragging ? 'Drop here' : 'Nothing here'}
                     </li>
                   )}
@@ -154,7 +154,7 @@ function Card({
       }}
       onDragEnd={onDragEnd}
       className={clsx(
-        'cursor-grab rounded-xl border-[1.5px] border-ink bg-white p-3 active:cursor-grabbing',
+        'cursor-grab rounded-xl border border-ink/15 bg-white p-3 active:cursor-grabbing',
         dragging && 'opacity-40',
         busy && 'opacity-60',
       )}
@@ -183,7 +183,7 @@ function Card({
           value={lead.status}
           disabled={busy}
           onChange={(e) => onMove(e.target.value as LeadStatus)}
-          className="w-full rounded-lg border border-line bg-paper px-2 py-1 text-xs text-ink-soft hover:border-ink"
+          className="w-full rounded-lg border border-ink/10 bg-paper px-2 py-1 text-xs text-ink-soft hover:border-ink"
         >
           {LEAD_STATUSES.map((s) => (
             <option key={s} value={s} disabled={s === 'won' && !lead.project_id}>

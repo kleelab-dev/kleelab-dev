@@ -271,7 +271,7 @@ export function ProposalEditor({ proposalId }: { proposalId: string }) {
                     <PlusIcon className="h-4 w-4" aria-hidden /> Add a line
                   </button>
                 )}
-                <div className="mt-2 grid gap-4 border-t border-line pt-4 sm:grid-cols-3">
+                <div className="mt-2 grid gap-4 border-t border-ink/10 pt-4 sm:grid-cols-3">
                   <div>
                     <label htmlFor="p_currency" className="label">Currency</label>
                     <select id="p_currency" value={form.currency} onChange={(e) => change({ currency: e.target.value as Currency })} className="field">
@@ -304,7 +304,7 @@ export function ProposalEditor({ proposalId }: { proposalId: string }) {
                   }}
                 />
                 {stages.map((stage, index) => (
-                  <div key={index} className="flex gap-2 rounded-xl border-[1.5px] border-line p-3">
+                  <div key={index} className="flex gap-2 rounded-xl border border-ink/10 p-3">
                     <span className="mt-2 w-5 shrink-0 font-mono text-xs text-muted">{index + 1}</span>
                     <div className="grid min-w-0 flex-1 gap-2">
                       <label htmlFor={`stage_n_${index}`} className="sr-only">Step name</label>
@@ -354,7 +354,7 @@ export function ProposalEditor({ proposalId }: { proposalId: string }) {
           </fieldset>
 
           {editable && (
-            <div className="sticky bottom-4 z-10 flex flex-wrap items-center gap-3 rounded-2xl border-[1.5px] border-ink bg-paper p-3 shadow-block">
+            <div className="sticky bottom-4 z-10 flex flex-wrap items-center gap-3 rounded-2xl border border-ink/15 bg-paper p-3 shadow-block">
               <Button type="submit" disabled={!dirty || busy !== null}>{busy === 'save' ? 'Saving…' : 'Save'}</Button>
               <span className="text-sm text-muted">
                 {dirty ? 'You have changes that are not saved.' : 'All changes saved.'}
@@ -390,14 +390,14 @@ export function ProposalEditor({ proposalId }: { proposalId: string }) {
             )}
 
             {proposal.public_url && (
-              <div className="mt-4 grid gap-1 border-t border-line pt-4 text-sm">
+              <div className="mt-4 grid gap-1 border-t border-ink/10 pt-4 text-sm">
                 <p className="font-mono text-[10px] uppercase tracking-label text-muted">Their link</p>
                 <CopyEmail email={proposal.public_url} />
                 <a href={proposal.public_url} target="_blank" rel="noreferrer" className="w-fit text-xs font-semibold text-cobalt">Open it as they see it</a>
               </div>
             )}
 
-            <div className="mt-4 flex flex-wrap gap-2 border-t border-line pt-4">
+            <div className="mt-4 flex flex-wrap gap-2 border-t border-ink/10 pt-4">
               {(proposal.status === 'sent' || proposal.status === 'expired') && (
                 <Button size="sm" variant="danger" disabled={busy !== null}
                   onClick={() => {

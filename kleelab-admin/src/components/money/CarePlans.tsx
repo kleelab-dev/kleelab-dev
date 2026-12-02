@@ -59,7 +59,7 @@ export function CarePlans() {
       ) : plans.length === 0 ? (
         <p className="card mt-4 p-5 text-sm text-muted">No care plans yet.</p>
       ) : (
-        <ul className="card mt-4 divide-y divide-line overflow-hidden">
+        <ul className="card mt-4 divide-y divide-ink/10 overflow-hidden">
           {plans.map((plan) => {
             const over = plan.minutes_included !== null && (plan.minutes_used ?? 0) > plan.minutes_included;
             return (

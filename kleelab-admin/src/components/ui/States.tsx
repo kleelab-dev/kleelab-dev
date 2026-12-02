@@ -19,7 +19,7 @@ export function Skeleton({ rows = 3, className, card = true }: { rows?: number; 
 /** What an empty list says, with an optional next step. */
 export function EmptyState({ title, children, action, className }: { title: string; children?: React.ReactNode; action?: React.ReactNode; className?: string }) {
   return (
-    <div className={clsx('rounded-2xl border-[1.5px] border-dashed border-line bg-white/60 px-5 py-8 text-center', className)}>
+    <div className={clsx('rounded-2xl border border-dashed border-ink/15 bg-white/60 px-5 py-8 text-center', className)}>
       <p className="font-semibold text-ink">{title}</p>
       {children && <p className="mx-auto mt-1 max-w-md text-sm text-muted">{children}</p>}
       {action && <div className="mt-4 flex justify-center">{action}</div>}

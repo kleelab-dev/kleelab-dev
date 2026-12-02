@@ -169,7 +169,7 @@ export function CommandPalette({ onClose }: { onClose: () => void }) {
   return (
     <div className="fixed inset-0 z-50 flex items-start justify-center bg-ink/40 p-3 pt-[8vh] sm:pt-[12vh]" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
       <div role="dialog" aria-modal="true" aria-label="Search the dashboard" className="card flex max-h-[80vh] w-full max-w-xl flex-col overflow-hidden shadow-block" onKeyDown={onKeyDown}>
-        <div className="flex items-center gap-3 border-b-[1.5px] border-line px-4">
+        <div className="flex items-center gap-3 border-b border-ink/10 px-4">
           <MagnifyingGlassIcon className="h-5 w-5 shrink-0 text-muted" aria-hidden />
           <input
             ref={inputRef}
@@ -188,7 +188,7 @@ export function CommandPalette({ onClose }: { onClose: () => void }) {
             autoComplete="off"
             spellCheck={false}
           />
-          <kbd className="hidden rounded border border-line px-1.5 font-mono text-[10px] text-muted sm:inline">Esc</kbd>
+          <kbd className="hidden rounded border border-ink/10 px-1.5 font-mono text-[10px] text-muted sm:inline">Esc</kbd>
         </div>
         <ul ref={listRef} id={listId} role="listbox" aria-label="Results" className="min-h-0 flex-1 overflow-y-auto py-2">
           {items.map((item, index) => {
@@ -215,7 +215,7 @@ export function CommandPalette({ onClose }: { onClose: () => void }) {
             );
           })}
         </ul>
-        <p className="border-t-[1.5px] border-line px-4 py-2 text-xs text-muted" aria-live="polite">
+        <p className="border-t border-ink/10 px-4 py-2 text-xs text-muted" aria-live="polite">
           {error
             ? error
             : searching

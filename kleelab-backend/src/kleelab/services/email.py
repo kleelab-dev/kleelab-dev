@@ -116,29 +116,33 @@ def _link(path: str, token: str, base: str | None = None) -> str:
 
 
 # --- Layout ------------------------------------------------------------------
-# One look for every email, matching the site's Blueprint design: graph paper,
-# ink linework, a cobalt pen for labels and the hard offset shadow on the card.
-# Email clients ignore stylesheets and most modern CSS, so it is tables and
-# inline styles; anything a client drops (the grid, the shadow, web fonts)
-# falls back to something plain that still reads well.
+# One look for every email, matching the site's Cyanotype design: a deep
+# prussian-blue band carrying the wordmark and headline, then the message on a
+# white sheet with soft edges. Email clients ignore stylesheets and most modern
+# CSS, so it is tables, bgcolor attributes and inline styles; anything a client
+# drops (rounded corners, web fonts, the faint grid) falls back to something
+# plain that still reads well.
 
 PAPER = "#f3f6fc"
-GRID = "#dfe6f6"
 INK = "#0e1530"
 INK_SOFT = "#2b3555"
 MUTED = "#55607f"
-LINE = "#cfd8ec"
+LINE = "#e2e7f3"
 COBALT = "#2340e8"
-SUN_SOFT = "#fff3c4"
+SUN = "#ffd23f"
+SUN_SOFT = "#fff6d6"
+PRUSSIAN = "#06123d"
+PRUSSIAN_LINE = "#7f9cff"
+CHALK = "#e8eeff"
 
-DISPLAY = "'Bricolage Grotesque','Arial Black',Arial,Helvetica,sans-serif"
-SANS = "'Instrument Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif"
+DISPLAY = "'Instrument Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif"
+SANS = DISPLAY
 MONO = "'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace"
 
 P = f"margin:0 0 16px;font-family:{SANS};font-size:15px;line-height:1.6;color:{INK_SOFT}"
 FONTS = (
-    "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800"
-    "&family=Instrument+Sans:wght@400;600&family=JetBrains+Mono:wght@500&display=swap"
+    "https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700"
+    "&family=JetBrains+Mono:wght@500&display=swap"
 )
 
 
@@ -176,8 +180,8 @@ def _layout(
         href = escape(url, quote=True)
         action = (
             '<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:8px 0 24px">'
-            f'<tr><td style="border-radius:999px;background:{COBALT}">'
-            f'<a href="{href}" target="_blank" style="display:inline-block;padding:13px 26px;border-radius:999px;'
+            f'<tr><td bgcolor="{COBALT}" style="border-radius:999px;background:{COBALT}">'
+            f'<a href="{href}" target="_blank" style="display:inline-block;padding:14px 28px;border-radius:999px;'
             f'font-family:{SANS};font-size:15px;font-weight:600;color:#ffffff;text-decoration:none">'
             f"{escape(text)} &rarr;</a></td></tr></table>"
             f'<p style="margin:0 0 16px;font-family:{SANS};font-size:12px;line-height:1.5;color:{MUTED}">'
@@ -186,6 +190,10 @@ def _layout(
         )
 
     site = settings.FRONTEND_URL.rstrip("/")
+    grid = (
+        "background-image:linear-gradient(rgba(127,156,255,0.14) 1px,transparent 1px),"
+        "linear-gradient(90deg,rgba(127,156,255,0.14) 1px,transparent 1px);background-size:32px 32px"
+    )
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -198,21 +206,23 @@ def _layout(
 </head>
 <body style="margin:0;padding:0;background:{PAPER}">
 <div style="display:none;max-height:0;overflow:hidden;opacity:0;color:{PAPER}">{escape(preheader or heading)}</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="{PAPER}" style="background-color:{PAPER};background-image:linear-gradient({GRID} 1px,transparent 1px),linear-gradient(90deg,{GRID} 1px,transparent 1px);background-size:24px 24px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="{PAPER}" style="background-color:{PAPER}">
 <tr><td align="center" style="padding:32px 16px 40px">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:580px">
-<tr><td style="padding:0 4px 18px">
-<a href="{escape(site, quote=True)}" style="font-family:{DISPLAY};font-size:24px;font-weight:800;letter-spacing:-0.5px;color:{INK};text-decoration:none">KleeLab</a>
-<span style="font-family:{MONO};font-size:10px;letter-spacing:1.6px;text-transform:uppercase;color:{MUTED};padding-left:8px">websites &amp; systems</span>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:580px;border-collapse:separate">
+<tr><td bgcolor="{PRUSSIAN}" style="background-color:{PRUSSIAN};{grid};border-radius:24px 24px 0 0;padding:28px 32px 34px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+<td><a href="{escape(site, quote=True)}" style="font-family:{DISPLAY};font-size:22px;font-weight:700;letter-spacing:-0.6px;color:{CHALK};text-decoration:none">Klee<span style="color:{SUN}">Lab</span></a></td>
+<td align="right" style="font-family:{MONO};font-size:10px;letter-spacing:1.6px;text-transform:uppercase;color:{PRUSSIAN_LINE}">websites &amp; systems</td>
+</tr></table>
+<p style="margin:36px 0 10px;font-family:{MONO};font-size:11px;font-weight:500;letter-spacing:2.2px;text-transform:uppercase;color:{PRUSSIAN_LINE}">{escape(label)}</p>
+<h1 style="margin:0;font-family:{DISPLAY};font-size:30px;line-height:1.12;font-weight:700;letter-spacing:-0.9px;color:#ffffff">{escape(heading)}</h1>
 </td></tr>
-<tr><td bgcolor="#ffffff" style="background:#ffffff;border:1.5px solid {INK};border-radius:16px;box-shadow:6px 6px 0 0 {INK};padding:32px 32px 16px">
-<p style="margin:0 0 10px;font-family:{MONO};font-size:11px;font-weight:500;letter-spacing:1.6px;text-transform:uppercase;color:{COBALT}">&mdash;&mdash; {escape(label)}</p>
-<h1 style="margin:0 0 18px;font-family:{DISPLAY};font-size:26px;line-height:1.2;font-weight:800;letter-spacing:-0.4px;color:{INK}">{escape(heading)}</h1>
+<tr><td bgcolor="#ffffff" style="background:#ffffff;border:1px solid {LINE};border-top:0;border-radius:0 0 24px 24px;padding:32px 32px 16px">
 {body}
 {action}
 {after}
 </td></tr>
-<tr><td style="padding:24px 4px 0;font-family:{SANS};font-size:12px;line-height:1.6;color:{MUTED}">
+<tr><td style="padding:24px 8px 0;font-family:{SANS};font-size:12px;line-height:1.6;color:{MUTED}">
 {escape(footer)}<br>
 <a href="{escape(site, quote=True)}" style="color:{MUTED}">kleelab.com</a> &middot; Websites and systems, built where you can see them.
 </td></tr>
@@ -224,11 +234,11 @@ def _layout(
 
 
 def _note(html: str) -> str:
-    """A highlighted aside, like a yellow sticky note on the drawing."""
+    """A highlighted aside, in the site's sun yellow."""
 
     return (
-        f'<p style="margin:0 0 16px;padding:12px 14px;background:{SUN_SOFT};border:1.5px dashed {INK};'
-        f'border-radius:10px;font-family:{SANS};font-size:13px;line-height:1.55;color:{INK}">{html}</p>'
+        f'<p style="margin:0 0 16px;padding:14px 16px;background:{SUN_SOFT};border:1px solid {SUN};'
+        f'border-radius:14px;font-family:{SANS};font-size:13px;line-height:1.55;color:{INK}">{html}</p>'
     )
 
 

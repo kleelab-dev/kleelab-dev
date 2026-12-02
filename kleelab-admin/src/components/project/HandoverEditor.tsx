@@ -116,7 +116,7 @@ export function HandoverEditor({ project, save }: { project: ProjectDetail; save
       <fieldset className="grid gap-3">
         <legend className="label">Details and links</legend>
         {rows.map((row, index) => (
-          <div key={index} className="grid gap-2 rounded-xl border-[1.5px] border-line bg-paper p-3">
+          <div key={index} className="grid gap-2 rounded-xl border border-ink/10 bg-paper p-3">
             <div className="flex items-center gap-2">
               <label htmlFor={`ho-label-${index}`} className="sr-only">Label</label>
               <input
@@ -135,7 +135,7 @@ export function HandoverEditor({ project, save }: { project: ProjectDetail; save
                   setSaved(false);
                   setRows((list) => list.filter((_, i) => i !== index));
                 }}
-                className="grid h-8 w-8 shrink-0 place-items-center rounded-full border-[1.5px] border-line bg-white hover:border-danger hover:text-danger"
+                className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-ink/10 bg-white hover:border-danger hover:text-danger"
               >
                 <TrashIcon className="h-3.5 w-3.5" />
               </button>
@@ -174,7 +174,7 @@ export function HandoverEditor({ project, save }: { project: ProjectDetail; save
         <p className="text-xs text-muted">Lines with only a label are left out. Never put passwords here: send those another way.</p>
       </fieldset>
 
-      <div className="flex flex-wrap items-center gap-2 border-t border-line pt-4">
+      <div className="flex flex-wrap items-center gap-2 border-t border-ink/10 pt-4">
         <Button type="button" variant="secondary" size="sm" onClick={saveDraft} disabled={busy || !dirty || (empty && !pack)}>
           {busy ? 'Saving…' : published ? 'Save changes' : 'Save draft'}
         </Button>

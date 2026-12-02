@@ -86,7 +86,7 @@ export function TodayView() {
       {error && <ErrorState message={error} onRetry={() => { setError(null); setStats(null); setItems(null); setAttempt((n) => n + 1); }} className="mt-8" />}
 
       {!user.two_step_enabled && (
-        <div className="mt-8 flex flex-wrap items-center gap-3 rounded-xl border-[1.5px] border-ink bg-sun-soft p-4 text-sm">
+        <div className="mt-8 flex flex-wrap items-center gap-3 rounded-xl border border-sun bg-sun-soft p-4 text-sm">
           <ShieldExclamationIcon className="h-6 w-6 shrink-0" aria-hidden />
           <p className="min-w-0 flex-1">
             <strong>Turn on two-step sign-in.</strong> Your account opens every client project and invoice; a code from your phone means a
@@ -132,7 +132,7 @@ export function TodayView() {
           <EmptyState title="All clear">Nothing is waiting on the team right now.</EmptyState>
         ) : (
           <>
-            <ul className="divide-y divide-line">
+            <ul className="divide-y divide-ink/10">
               {visible.map((item, index) => {
                 const kind = ATTENTION[item.kind] ?? { label: item.kind, tone: 'bg-line text-ink' };
                 return (

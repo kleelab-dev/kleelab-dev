@@ -70,7 +70,7 @@ export function TimePanel({ project, onLogged }: { project: ProjectDetail; onLog
 
       {time.entries.length > 0 ? (
         <>
-          <div className="grid gap-2 border-t border-line pt-4">
+          <div className="grid gap-2 border-t border-ink/10 pt-4">
             <p className="flex items-baseline justify-between">
               <span className="font-mono text-[10px] uppercase tracking-label text-muted">Total</span>
               <span className="font-display text-2xl font-extrabold">{formatMinutes(time.total_minutes)}</span>
@@ -80,7 +80,7 @@ export function TimePanel({ project, onLogged }: { project: ProjectDetail; onLog
           </div>
           <ul className="grid gap-1.5">
             {entries.map((entry) => (
-              <li key={entry.id} className="flex items-start gap-2 rounded-xl border-[1.5px] border-line bg-white p-2.5 text-sm">
+              <li key={entry.id} className="flex items-start gap-2 rounded-xl border border-ink/10 bg-white p-2.5 text-sm">
                 <span className="w-14 shrink-0 font-semibold">{formatMinutes(entry.minutes)}</span>
                 <span className="min-w-0 flex-1">
                   <span className="block text-xs text-muted">
@@ -96,7 +96,7 @@ export function TimePanel({ project, onLogged }: { project: ProjectDetail; onLog
                       aria-label="Change this entry"
                       title="Change"
                       onClick={() => setEditing(entry)}
-                      className="grid h-7 w-7 place-items-center rounded-full border-[1.5px] border-line bg-white hover:border-ink"
+                      className="grid h-7 w-7 place-items-center rounded-full border border-ink/10 bg-white hover:border-ink"
                     >
                       <PencilIcon className="h-3.5 w-3.5" />
                     </button>
@@ -109,7 +109,7 @@ export function TimePanel({ project, onLogged }: { project: ProjectDetail; onLog
                           apply(() => apiService.adminDeleteTime(entry.id));
                         }
                       }}
-                      className="grid h-7 w-7 place-items-center rounded-full border-[1.5px] border-line bg-white hover:border-danger hover:text-danger"
+                      className="grid h-7 w-7 place-items-center rounded-full border border-ink/10 bg-white hover:border-danger hover:text-danger"
                     >
                       <TrashIcon className="h-3.5 w-3.5" />
                     </button>

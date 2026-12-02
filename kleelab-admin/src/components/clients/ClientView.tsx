@@ -88,7 +88,7 @@ export function ClientView({ clientId }: { clientId: string }) {
             {client.invoices.length === 0 ? (
               <p className="mt-3 text-sm text-muted">No invoices yet. Send one from a project page.</p>
             ) : (
-              <ul className="card mt-3 divide-y divide-line overflow-hidden">
+              <ul className="card mt-3 divide-y divide-ink/10 overflow-hidden">
                 {client.invoices.map((invoice) => (
                   <InvoiceRow
                     key={invoice.id}
@@ -226,7 +226,7 @@ function Access({
           </Button>
           <p className="mt-1 text-xs text-muted">Emails a fresh link to set a password. The old password still works until they change it.</p>
 
-          <div className="mt-5 border-t border-line pt-4">
+          <div className="mt-5 border-t border-ink/10 pt-4">
             {confirming ? (
               <div className="rounded-xl bg-danger-soft p-3">
                 <p className="text-sm text-danger">

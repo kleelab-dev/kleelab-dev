@@ -59,8 +59,8 @@ export function MethodField({ value, onChange, error }: { value: PaymentMethod; 
           <label
             key={method}
             className={clsx(
-              'inline-flex cursor-pointer items-center gap-2 rounded-full border-[1.5px] px-3.5 py-1.5 text-sm has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-cobalt',
-              value === method ? 'border-ink bg-ink text-paper' : 'border-line bg-white hover:border-ink',
+              'inline-flex cursor-pointer items-center gap-2 rounded-full border px-3.5 py-1.5 text-sm has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-cobalt',
+              value === method ? 'border-ink bg-ink text-paper' : 'border-ink/10 bg-white hover:border-ink',
             )}
           >
             <input type="radio" name={name} value={method} checked={value === method} onChange={() => onChange(method)} className="sr-only" />
@@ -95,7 +95,7 @@ export function Notice({ children, className }: { children: React.ReactNode; cla
 
 /** A small outlined action, the same shape as the buttons in the Money rows. */
 export const chipClass =
-  'inline-flex min-h-10 items-center gap-1 rounded-full border-[1.5px] border-line px-3 py-1 text-xs font-semibold text-ink no-underline hover:border-ink disabled:opacity-50';
+  'inline-flex min-h-10 items-center gap-1 rounded-full border border-ink/10 px-3 py-1 text-xs font-semibold text-ink no-underline hover:border-ink disabled:opacity-50';
 
 /** The "team" tag and the one h1 each Money screen has. */
 export function PageHeading({ title, children }: { title: string; children?: React.ReactNode }) {

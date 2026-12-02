@@ -106,7 +106,7 @@ export function AttachmentPicker({ id, files, disabled }: { id: string; files: R
           {files.pending.map((item) => (
             <li
               key={item.key}
-              className={`relative overflow-hidden rounded-lg border-[1.5px] bg-white ${item.failed ? 'border-danger' : 'border-line'}`}
+              className={`relative overflow-hidden rounded-lg border bg-white ${item.failed ? 'border-danger' : 'border-ink/10'}`}
             >
               {item.preview ? (
                 // eslint-disable-next-line @next/next/no-img-element -- a local preview of the picked file
@@ -116,7 +116,7 @@ export function AttachmentPicker({ id, files, disabled }: { id: string; files: R
                   <DocumentIcon className="h-7 w-7 text-muted" aria-hidden />
                 </div>
               )}
-              <div className="border-t-[1.5px] border-line px-2 py-1.5">
+              <div className="border-t border-ink/10 px-2 py-1.5">
                 <p className="truncate text-xs font-semibold" title={item.name}>{item.name}</p>
                 <p className={`truncate text-[11px] ${item.failed ? 'text-danger' : 'text-muted'}`}>
                   {item.failed ?? (item.file ? formatSize(item.size) : 'Uploading…')}
@@ -125,7 +125,7 @@ export function AttachmentPicker({ id, files, disabled }: { id: string; files: R
               <button
                 type="button"
                 onClick={() => files.remove(item)}
-                className="absolute right-1.5 top-1.5 grid h-8 w-8 place-items-center rounded-full border-[1.5px] border-ink bg-white hover:bg-ink hover:text-paper"
+                className="absolute right-1.5 top-1.5 grid h-8 w-8 place-items-center rounded-full bg-ink/[0.07] hover:bg-ink hover:text-paper"
                 aria-label={`Remove ${item.name}`}
               >
                 <XMarkIcon className="h-4 w-4" />

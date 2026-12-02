@@ -127,7 +127,7 @@ export function TimeView() {
                 const minutes = byDay.get(day) ?? 0;
                 return (
                   <li key={day} className="grid justify-items-center gap-1.5 text-center">
-                    <div className="flex h-28 w-full items-end rounded-lg border-[1.5px] border-line bg-paper p-1">
+                    <div className="flex h-28 w-full items-end rounded-lg border border-ink/10 bg-paper p-1">
                       <div
                         className={clsx('w-full rounded', minutes ? 'bg-cobalt' : 'bg-transparent')}
                         style={{ height: `${(minutes / busiest) * 100}%` }}
@@ -143,11 +143,11 @@ export function TimeView() {
             </ol>
 
             {current.entries.length === 0 ? (
-              <EmptyState title="Nothing logged this week" className="mt-6 border-line">
+              <EmptyState title="Nothing logged this week" className="mt-6 border-ink/10">
                 Open a project and use the Time panel to log what you worked on.
               </EmptyState>
             ) : (
-              <ul className="mt-6 divide-y divide-line border-t border-line">
+              <ul className="mt-6 divide-y divide-ink/10 border-t border-ink/10">
                 {[...current.entries].reverse().map((entry) => (
                   <li key={entry.id} className="flex items-start gap-3 py-2.5 text-sm">
                     <span className="w-14 shrink-0 font-semibold">{formatMinutes(entry.minutes)}</span>

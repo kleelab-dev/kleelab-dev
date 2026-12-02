@@ -6,7 +6,7 @@ import type { Currency } from '@/types/api';
 import { draftAmount, draftsTotal, MAX_LINES, newLine, type LineDraft } from './helpers';
 
 const iconButton =
-  'rounded-full border-[1.5px] border-line p-1.5 text-ink hover:border-ink disabled:cursor-not-allowed disabled:opacity-40';
+  'rounded-full border border-ink/10 p-1.5 text-ink hover:border-ink disabled:cursor-not-allowed disabled:opacity-40';
 
 /**
  * Description, quantity and unit price for each line, with a live total.
@@ -55,7 +55,7 @@ export function LineItemsEditor({
           const amount = draftAmount(line);
           const n = index + 1;
           return (
-            <li key={line.key} className="grid gap-3 rounded-xl border-[1.5px] border-line bg-white p-3 sm:grid-cols-[minmax(0,1fr)_5rem_8rem_8rem_7.5rem] sm:items-center sm:border-0 sm:bg-transparent sm:p-0">
+            <li key={line.key} className="grid gap-3 rounded-xl border border-ink/10 bg-white p-3 sm:grid-cols-[minmax(0,1fr)_5rem_8rem_8rem_7.5rem] sm:items-center sm:border-0 sm:bg-transparent sm:p-0">
               <div className="min-w-0">
                 <label htmlFor={`${line.key}-d`} className="label sm:sr-only">
                   Line {n} description
@@ -130,7 +130,7 @@ export function LineItemsEditor({
           type="button"
           onClick={() => onChange([...lines, newLine()])}
           disabled={lines.length >= MAX_LINES}
-          className="inline-flex items-center gap-1 rounded-full border-[1.5px] border-ink px-3.5 py-1.5 text-sm font-semibold hover:bg-ink hover:text-paper disabled:opacity-50"
+          className="inline-flex items-center gap-1 rounded-full border border-ink/20 px-3.5 py-1.5 text-sm font-semibold hover:bg-ink hover:text-paper disabled:opacity-50"
         >
           <PlusIcon className="h-4 w-4" aria-hidden />
           Add a line

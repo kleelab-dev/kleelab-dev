@@ -34,6 +34,13 @@ module.exports = {
           soft: '#fff3c4',
         },
         mint: '#d9f5e5',
+        // Cyanotype: the original blueprint print. Prussian ground, chalk linework.
+        prussian: {
+          DEFAULT: '#0c2470',
+          deep: '#06123d',
+          line: '#7f9cff',
+        },
+        chalk: '#e8eeff',
         danger: {
           DEFAULT: '#b42318',
           soft: '#fde8e6',
@@ -47,10 +54,10 @@ module.exports = {
         mono: ['var(--font-mono)', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
       boxShadow: {
-        // The hard offset shadow is the house signature on cards that matter.
-        block: '6px 6px 0 0 #0e1530',
-        'block-sm': '3px 3px 0 0 #0e1530',
-        'block-cobalt': '6px 6px 0 0 #2340e8',
+        // Soft depth for cards that matter (Cyanotype replaced the hard offset).
+        block: '0 30px 60px -32px rgba(6, 18, 61, 0.35)',
+        'block-sm': '0 12px 28px -16px rgba(6, 18, 61, 0.35)',
+        'block-cobalt': '0 30px 60px -28px rgba(35, 64, 232, 0.45)',
       },
       maxWidth: {
         content: '1180px',

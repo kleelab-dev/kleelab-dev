@@ -4,7 +4,7 @@ import { Logo } from '@/components/ui/Logo';
 /** Centered card on graph paper, used by every sign-in style page. */
 export function AuthShell({ tag, title, intro, children }: { tag: string; title: string; intro?: React.ReactNode; children?: React.ReactNode }) {
   return (
-    <main className="bg-graph grid min-h-screen place-items-center px-5 py-12 text-ink">
+    <main className="bg-paper grid min-h-screen place-items-center px-5 py-12 text-ink">
       <div className="w-full max-w-md">
         <Link href="/" className="inline-block no-underline" aria-label="KleeLab home">
           <Logo className="text-2xl" />

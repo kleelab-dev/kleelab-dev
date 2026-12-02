@@ -17,13 +17,13 @@ export function MoneyTabs({ contactId }: { contactId?: string }) {
   const pathname = usePathname();
   const query = contactId ? `?contact=${encodeURIComponent(contactId)}` : '';
   return (
-    <div className="mt-6 flex flex-wrap items-center justify-between gap-x-4 gap-y-3 border-b-[1.5px] border-line pb-3">
+    <div className="mt-6 flex flex-wrap items-center justify-between gap-x-4 gap-y-3 border-b border-ink/10 pb-3">
       <nav aria-label="Money sections" className="flex flex-wrap gap-2">
         {TABS.map((tab) => {
           const current = tab.href === '/money' ? pathname === '/money' || pathname.startsWith('/money/offline') : pathname.startsWith(tab.href);
           const style = clsx(
             'inline-flex min-h-10 items-center rounded-full px-3.5 py-1.5 text-sm no-underline',
-            current ? 'bg-ink text-paper' : 'border-[1.5px] border-line bg-white text-ink hover:border-ink',
+            current ? 'bg-ink text-paper' : 'border border-ink/10 bg-white text-ink hover:border-ink',
           );
           // The page you are on is marked, not linked to itself.
           if (pathname === tab.href) {

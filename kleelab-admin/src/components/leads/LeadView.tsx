@@ -185,7 +185,7 @@ export function LeadView({ leadId }: { leadId: string }) {
                     onClick={() => update({ status: s.value }, `Marked as “${s.label}”.`)}
                     className={clsx(
                       'rounded-full px-3 py-1.5 text-xs font-medium',
-                      lead.status === s.value ? 'bg-ink text-paper' : 'border-[1.5px] border-line hover:border-ink disabled:opacity-40 disabled:hover:border-line',
+                      lead.status === s.value ? 'bg-ink text-paper' : 'border border-ink/10 hover:border-ink disabled:opacity-40 disabled:hover:border-ink/10',
                     )}
                   >
                     {s.label}
@@ -267,7 +267,7 @@ function Proposals({ lead, onError }: { lead: LeadDetail; onError: (message: str
             <li key={p.id}>
               <Link
                 href={`/proposals/${p.id}`}
-                className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border-[1.5px] border-line px-4 py-3 text-sm text-ink no-underline hover:border-ink"
+                className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-ink/10 px-4 py-3 text-sm text-ink no-underline hover:border-ink"
               >
                 <span className="font-mono text-xs text-muted">{p.reference}</span>
                 <span className="min-w-0 flex-1 truncate font-semibold">{p.title}</span>
@@ -320,7 +320,7 @@ function FollowUp({ lead, open, onSave }: { lead: LeadDetail; open: boolean; onS
             key={q.days}
             type="button"
             onClick={() => onSave(todayISO(q.days), `Follow-up set for ${formatDate(todayISO(q.days))}.`)}
-            className="rounded-full border-[1.5px] border-line px-3 py-1 text-xs hover:border-ink"
+            className="rounded-full border border-ink/10 px-3 py-1 text-xs hover:border-ink"
           >
             {q.label}
           </button>
@@ -468,13 +468,13 @@ function History({ lead, onAdded, onError }: { lead: LeadDetail; onAdded: (lead:
       </form>
 
       {entries.length > 0 && (
-        <ol className="mt-6 grid gap-4 border-t border-line pt-6">
+        <ol className="mt-6 grid gap-4 border-t border-ink/10 pt-6">
           {entries.map((entry) => (
             <li key={entry.id} className="flex gap-3">
               <span
                 className={clsx(
-                  'mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full border-[1.5px]',
-                  entry.kind === 'email' ? 'border-cobalt bg-cobalt-soft text-cobalt-dark' : 'border-line bg-paper text-muted',
+                  'mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full border',
+                  entry.kind === 'email' ? 'border-cobalt bg-cobalt-soft text-cobalt-dark' : 'border-ink/10 bg-paper text-muted',
                 )}
                 aria-hidden
               >

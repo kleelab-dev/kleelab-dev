@@ -70,7 +70,7 @@ export function FilesPanel({
       {files.length ? (
         <ul className="grid gap-2">
           {files.map((file) => (
-            <li key={file.id} className="flex items-center gap-3 rounded-xl border-[1.5px] border-line bg-white p-3">
+            <li key={file.id} className="flex items-center gap-3 rounded-xl border border-ink/10 bg-white p-3">
               <PaperClipIcon className="h-5 w-5 shrink-0 text-muted" aria-hidden />
               <div className="min-w-0 flex-1">
                 <button

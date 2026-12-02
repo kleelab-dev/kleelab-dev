@@ -63,7 +63,7 @@ export default function LeadsPage() {
       <p className="mt-3 text-muted">People who wrote to us through the contact form, the chat or by booking a call. Open one to reply, add notes or set a follow-up.</p>
 
       <div className="mt-8 flex flex-wrap items-center gap-2">
-        <div className="mr-2 inline-flex rounded-full border-[1.5px] border-ink bg-white p-0.5" role="group" aria-label="Layout">
+        <div className="mr-2 inline-flex rounded-full bg-ink/[0.07] p-0.5" role="group" aria-label="Layout">
           {([
             { value: 'board', label: 'Board', Icon: ViewColumnsIcon },
             { value: 'list', label: 'List', Icon: ListBulletIcon },
@@ -89,7 +89,7 @@ export default function LeadsPage() {
                 type="button"
                 aria-pressed={filter === value}
                 onClick={() => setFilter(value)}
-                className={clsx('rounded-full px-3.5 py-1.5 text-sm', filter === value ? 'bg-ink text-paper' : 'border-[1.5px] border-line bg-white hover:border-ink')}
+                className={clsx('rounded-full px-3.5 py-1.5 text-sm', filter === value ? 'bg-ink text-paper' : 'border border-ink/10 bg-white hover:border-ink')}
               >
                 {label}
                 {leads && value !== 'all' && <span className="ml-1.5 opacity-60">{count}</span>}

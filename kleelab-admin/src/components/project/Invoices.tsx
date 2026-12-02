@@ -30,7 +30,7 @@ export function InvoiceList({
         const status = INVOICE_STATUS[invoice.status];
         const late = isLate(invoice);
         return (
-          <li key={invoice.id} className="rounded-xl border-[1.5px] border-line bg-white p-3.5">
+          <li key={invoice.id} className="rounded-xl border border-ink/10 bg-white p-3.5">
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-sm font-semibold">{invoice.title}</span>
               <Pill tone={late ? 'bg-danger-soft text-danger' : status.tone}>{late ? 'Overdue' : status.label}</Pill>
@@ -186,7 +186,7 @@ export function AdminInvoices({ project, onChange }: { project: ProjectDetail; o
       {project.balance_due_cents ? <div className="mt-3"><BalanceDue project={project} /></div> : null}
       {error && <p role="alert" className="mt-3 text-sm text-danger">{error}</p>}
       {open ? (
-        <form onSubmit={create} className={project.invoices.length ? 'mt-5 grid gap-3 border-t border-line pt-5' : 'grid gap-3'}>
+        <form onSubmit={create} className={project.invoices.length ? 'mt-5 grid gap-3 border-t border-ink/10 pt-5' : 'grid gap-3'}>
           <div>
             <label htmlFor="inv-title" className="label">What it is for</label>
             <input id="inv-title" value={form.title} onChange={set('title')} className="field" placeholder="Deposit, 50% of the build" />
@@ -230,7 +230,7 @@ export function AdminInvoices({ project, onChange }: { project: ProjectDetail; o
 export function BalanceDue({ project }: { project: ProjectDetail }) {
   if (!project.balance_due_cents || !project.balance_currency) return null;
   return (
-    <p className="rounded-xl border-[1.5px] border-dashed border-line bg-paper p-3.5 text-sm">
+    <p className="rounded-xl border border-dashed border-ink/15 bg-paper p-3.5 text-sm">
       <span className="font-mono text-[10px] uppercase tracking-label text-muted">at hand-over</span>
       <span className="mt-0.5 block">
         <strong className="font-display text-lg font-extrabold">{formatMoney(project.balance_due_cents, project.balance_currency)}</strong>

@@ -72,7 +72,7 @@ export function ResetPasswordForm({ token }: { token: string }) {
           {busy ? 'Saving…' : 'Save and continue'}
         </Button>
       </form>
-      <p className="mt-6 border-t border-line pt-5 text-sm text-muted">
+      <p className="mt-6 border-t border-ink/10 pt-5 text-sm text-muted">
         Link not working?{' '}
         <Link href="/forgot-password" className="font-medium text-cobalt">
           Get a new one

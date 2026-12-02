@@ -102,7 +102,7 @@ export function CallCard({
         </button>
       )}
       {live && cancelling && (
-        <div className="mt-4 grid gap-3 border-t border-line pt-4">
+        <div className="mt-4 grid gap-3 border-t border-ink/10 pt-4">
           <div>
             <label htmlFor={`reason-${call.id}`} className="label">Reason (emailed to {firstName})</label>
             <textarea

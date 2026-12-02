@@ -207,7 +207,7 @@ function ClientBar({ project, staff, save }: { project: ProjectDetail; staff: St
   }
 
   return (
-    <div className="mt-6 flex flex-wrap items-end gap-x-8 gap-y-4 rounded-2xl border-[1.5px] border-line bg-white p-4">
+    <div className="mt-6 flex flex-wrap items-end gap-x-8 gap-y-4 rounded-2xl border border-ink/10 bg-white p-4">
       <div className="min-w-0">
         <p className="font-mono text-[10px] uppercase tracking-label text-muted">Client</p>
         {project.client_id ? (
@@ -264,7 +264,7 @@ function StageControls({ project, stage, save }: { project: ProjectDetail; stage
 
   if (editing) {
     return (
-      <form onSubmit={rename} className="grid gap-2 rounded-xl border-[1.5px] border-line bg-paper p-3">
+      <form onSubmit={rename} className="grid gap-2 rounded-xl border border-ink/10 bg-paper p-3">
         <div>
           <label htmlFor={`sn-${stage.id}`} className="label">Name</label>
           <input id={`sn-${stage.id}`} value={name} onChange={(e) => setName(e.target.value)} className="field py-1.5 text-sm" maxLength={80} />
@@ -281,7 +281,7 @@ function StageControls({ project, stage, save }: { project: ProjectDetail; stage
     );
   }
 
-  const icon = 'grid h-8 w-8 place-items-center rounded-full border-[1.5px] border-line bg-white hover:border-ink disabled:opacity-30 disabled:hover:border-line';
+  const icon = 'grid h-8 w-8 place-items-center rounded-full border border-ink/10 bg-white hover:border-ink disabled:opacity-30 disabled:hover:border-ink/10';
   return (
     <div className="flex flex-wrap items-center gap-2">
       <select
@@ -364,7 +364,7 @@ function AddStage({ project, save }: { project: ProjectDetail; save: Save }) {
     );
   }
   return (
-    <form onSubmit={submit} className="mt-5 grid gap-2 border-t border-line pt-5">
+    <form onSubmit={submit} className="mt-5 grid gap-2 border-t border-ink/10 pt-5">
       <div>
         <label htmlFor="new-step" className="label">New step (added at the end)</label>
         <input id="new-step" value={name} onChange={(e) => setName(e.target.value)} className="field" placeholder="Training" maxLength={80} />
@@ -409,7 +409,7 @@ function SaveAsTemplate({ project }: { project: ProjectDetail }) {
   if (!project.stages.length) return null;
   if (!open) {
     return (
-      <div className="mt-3 border-t border-line pt-3">
+      <div className="mt-3 border-t border-ink/10 pt-3">
         <button type="button" onClick={() => { setOpen(true); setSaved(null); }} className="text-xs font-semibold text-cobalt underline-offset-4 hover:underline">
           Save these steps as a template
         </button>
@@ -422,7 +422,7 @@ function SaveAsTemplate({ project }: { project: ProjectDetail }) {
     );
   }
   return (
-    <form onSubmit={submit} className="mt-3 grid gap-2 border-t border-line pt-3">
+    <form onSubmit={submit} className="mt-3 grid gap-2 border-t border-ink/10 pt-3">
       <div>
         <label htmlFor="tpl-name" className="label">Template name</label>
         <input id="tpl-name" value={name} onChange={(e) => setName(e.target.value)} maxLength={100} className="field" placeholder="Online shop" autoFocus />
@@ -495,9 +495,9 @@ function PostUpdate({ project, save }: { project: ProjectDetail; save: Save }) {
             className={
               form.kind === k.value
                 ? k.value === 'note'
-                  ? 'rounded-xl border-[1.5px] border-ink bg-sun-soft p-3 text-left'
-                  : 'rounded-xl border-[1.5px] border-cobalt bg-cobalt-soft p-3 text-left'
-                : 'rounded-xl border-[1.5px] border-line bg-white p-3 text-left hover:border-ink'
+                  ? 'rounded-xl border border-sun bg-sun-soft p-3 text-left'
+                  : 'rounded-xl border border-cobalt bg-cobalt-soft p-3 text-left'
+                : 'rounded-xl border border-ink/10 bg-white p-3 text-left hover:border-ink'
             }
           >
             <span className="block text-sm font-semibold">{k.label}</span>

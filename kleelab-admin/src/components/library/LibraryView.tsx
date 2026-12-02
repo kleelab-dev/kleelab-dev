@@ -127,7 +127,7 @@ function Templates() {
                   </div>
                   <ol className="mt-4 flex flex-wrap gap-1.5">
                     {template.stages.map((stage, index) => (
-                      <li key={index} className="rounded-md border border-line bg-paper px-2 py-0.5 text-xs" title={stage.description ?? undefined}>
+                      <li key={index} className="rounded-md border border-ink/10 bg-paper px-2 py-0.5 text-xs" title={stage.description ?? undefined}>
                         <span className="font-mono text-muted">{index + 1}</span> {stage.name}
                       </li>
                     ))}
@@ -254,7 +254,7 @@ function RowList({
       <legend className="label">{legend}</legend>
       <div className="grid gap-2">
         {rows.map((row, index) => (
-          <div key={index} className="flex gap-2 rounded-xl border-[1.5px] border-line p-2.5">
+          <div key={index} className="flex gap-2 rounded-xl border border-ink/10 p-2.5">
             <span className="mt-2 w-5 shrink-0 font-mono text-xs text-muted">{index + 1}</span>
             <div className="grid min-w-0 flex-1 gap-1.5 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
               <label htmlFor={`${id}-a-${index}`} className="sr-only">{nameLabel}</label>
@@ -435,7 +435,7 @@ function IconButton({ label, danger, onClick, children }: { label: string; dange
       aria-label={label}
       title={label}
       onClick={onClick}
-      className={`grid h-7 w-7 place-items-center rounded-full border-[1.5px] border-line bg-white hover:border-ink ${danger ? 'hover:border-danger hover:text-danger' : ''}`}
+      className={`grid h-7 w-7 place-items-center rounded-full border border-ink/10 bg-white hover:border-ink ${danger ? 'hover:border-danger hover:text-danger' : ''}`}
     >
       {children}
     </button>

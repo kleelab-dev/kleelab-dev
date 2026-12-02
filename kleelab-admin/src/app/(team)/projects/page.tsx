@@ -108,7 +108,7 @@ function Projects() {
               type="button"
               aria-pressed={filter === f.value}
               onClick={() => setFilter(f.value)}
-              className={clsx('rounded-full px-3.5 py-1.5 text-sm', filter === f.value ? 'bg-ink text-paper' : 'border-[1.5px] border-line bg-white hover:border-ink')}
+              className={clsx('rounded-full px-3.5 py-1.5 text-sm', filter === f.value ? 'bg-ink text-paper' : 'border border-ink/10 bg-white hover:border-ink')}
             >
               {f.label}
             </button>
@@ -118,7 +118,7 @@ function Projects() {
           type="button"
           aria-pressed={mine}
           onClick={() => setMine((v) => !v)}
-          className={clsx('rounded-full px-3.5 py-1.5 text-sm', mine ? 'bg-cobalt text-white' : 'border-[1.5px] border-line bg-white hover:border-ink')}
+          className={clsx('rounded-full px-3.5 py-1.5 text-sm', mine ? 'bg-cobalt text-white' : 'border border-ink/10 bg-white hover:border-ink')}
         >
           Only mine
         </button>

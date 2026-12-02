@@ -83,7 +83,7 @@ export function ContactList() {
               {contacts.length} {contacts.length === 1 ? 'contact' : 'contacts'}
               {archived ? ' (archived)' : ''}
             </p>
-            <ul className="divide-y divide-line rounded-2xl border-[1.5px] border-line bg-white">
+            <ul className="divide-y divide-ink/10 rounded-2xl border border-ink/10 bg-white">
               {contacts.map((contact) => (
                 <li key={contact.id}>
                   <Link href={`/money/contacts/${contact.id}`} className="flex flex-wrap items-center gap-x-4 gap-y-1 px-4 py-3 text-sm no-underline hover:bg-ink/5">

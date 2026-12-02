@@ -62,7 +62,7 @@ export default function ClientsPage() {
               type="button"
               aria-pressed={filter === value}
               onClick={() => setFilter(value)}
-              className={clsx('rounded-full px-3.5 py-1.5 text-sm', filter === value ? 'bg-ink text-paper' : 'border-[1.5px] border-line bg-white hover:border-ink')}
+              className={clsx('rounded-full px-3.5 py-1.5 text-sm', filter === value ? 'bg-ink text-paper' : 'border border-ink/10 bg-white hover:border-ink')}
             >
               {label}
               {clients && <span className="ml-1.5 opacity-60">{clients.filter((c) => matches(c, value)).length}</span>}

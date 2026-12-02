@@ -172,7 +172,7 @@ export function PortfolioEditor({ itemId }: { itemId: string }) {
                 </div>
                 <div>
                   <label htmlFor="p-slug" className="label">Web address</label>
-                  <div className="flex items-center rounded-xl border-[1.5px] border-line bg-white focus-within:border-ink">
+                  <div className="flex items-center rounded-xl border border-ink/10 bg-white focus-within:border-ink">
                     <span className="pl-3 font-mono text-xs text-muted">/portfolio/</span>
                     <input id="p-slug" value={form.slug ?? ''} onChange={(e) => set({ slug: e.target.value.toLowerCase() })} maxLength={80}
                       className="min-w-0 flex-1 bg-transparent px-1 py-2.5 font-mono text-sm outline-none" />
@@ -250,7 +250,7 @@ export function PortfolioEditor({ itemId }: { itemId: string }) {
                       placeholder={'Your logo and colours\nYour photos and menu\nPages added or removed'} />
                   </div>
                 </div>
-                <label className="flex gap-3 rounded-xl border-[1.5px] border-line p-3">
+                <label className="flex gap-3 rounded-xl border border-ink/10 p-3">
                   <input type="checkbox" checked={form.exclusive} onChange={(e) => set({ exclusive: e.target.checked })} className="mt-1" />
                   <span>
                     <span className="block font-semibold">Sold once only</span>
@@ -274,7 +274,7 @@ export function PortfolioEditor({ itemId }: { itemId: string }) {
             <fieldset className="grid gap-2">
               <legend className="sr-only">Status</legend>
               {(['draft', 'published', ...(forSale ? ['sold'] : []), 'archived'] as PortfolioStatus[]).map((value) => (
-                <label key={value} className={`flex cursor-pointer items-center gap-2 rounded-lg border-[1.5px] px-3 py-2 text-sm ${form.status === value ? 'border-ink bg-paper font-semibold' : 'border-line'}`}>
+                <label key={value} className={`flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-2 text-sm ${form.status === value ? 'border-ink bg-paper font-semibold' : 'border-ink/10'}`}>
                   <input type="radio" name="status" value={value} checked={form.status === value} onChange={() => set({ status: value })} />
                   {PORTFOLIO_STATUS[value].label}
                   <span className="ml-auto text-xs font-normal text-muted">
@@ -288,7 +288,7 @@ export function PortfolioEditor({ itemId }: { itemId: string }) {
               Featured: shown first
             </label>
             {!forSale && (
-              <label className={`mt-3 flex gap-2 rounded-lg border-[1.5px] p-3 text-sm ${form.client_permission ? 'border-line' : 'border-sun bg-sun-soft'}`}>
+              <label className={`mt-3 flex gap-2 rounded-lg border p-3 text-sm ${form.client_permission ? 'border-ink/10' : 'border-sun bg-sun-soft'}`}>
                 <input type="checkbox" checked={form.client_permission} onChange={(e) => set({ client_permission: e.target.checked })} className="mt-0.5" />
                 <span>The client agreed to have this site shown, with their name.</span>
               </label>
@@ -430,7 +430,7 @@ function Screenshots({ item, form, onChange, onUploaded }: {
         onDragOver={(e) => { e.preventDefault(); setOver(true); }}
         onDragLeave={() => setOver(false)}
         onDrop={(e) => { e.preventDefault(); setOver(false); upload(Array.from(e.dataTransfer.files)); }}
-        className={`grid place-items-center rounded-xl border-[1.5px] border-dashed p-6 text-center ${over ? 'border-cobalt bg-cobalt-soft' : 'border-line'}`}
+        className={`grid place-items-center rounded-xl border border-dashed p-6 text-center ${over ? 'border-cobalt bg-cobalt-soft' : 'border-ink/10'}`}
       >
         <PhotoIcon className="h-7 w-7 text-muted" aria-hidden />
         <p className="mt-2 text-sm">
@@ -447,7 +447,7 @@ function Screenshots({ item, form, onChange, onUploaded }: {
       {images.length > 0 && (
         <ol className="mt-4 grid gap-4 sm:grid-cols-2">
           {images.map((image, index) => (
-            <li key={image.url} className="rounded-xl border-[1.5px] border-line p-2">
+            <li key={image.url} className="rounded-xl border border-ink/10 p-2">
               <div className="relative aspect-[16/10] overflow-hidden rounded-lg bg-paper">
                 {/* eslint-disable-next-line @next/next/no-img-element -- an admin preview from Cloudinary */}
                 <img src={image.url} alt="" className="h-full w-full object-cover object-top" />

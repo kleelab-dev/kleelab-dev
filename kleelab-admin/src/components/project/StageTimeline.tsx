@@ -19,7 +19,7 @@ export function StageTimeline({ stages, renderControls, team = false }: { stages
             )}
             <span
               className={clsx(
-                'relative z-10 grid h-8 w-8 shrink-0 place-items-center rounded-full border-[1.5px] font-mono text-xs font-semibold',
+                'relative z-10 grid h-8 w-8 shrink-0 place-items-center rounded-full border font-mono text-xs font-semibold',
                 status.tone,
                 live && 'shadow-block-sm',
               )}

@@ -1,16 +1,11 @@
 import type { Metadata } from 'next';
-import { Bricolage_Grotesque, Instrument_Sans, JetBrains_Mono } from 'next/font/google';
+import { Instrument_Sans, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 
-// The same three type roles as the public site.
-const display = Bricolage_Grotesque({
-  subsets: ['latin'],
-  variable: '--font-display',
-  display: 'swap',
-  weight: ['500', '700', '800'],
-});
-
+// The same type roles as the public site: Instrument Sans for headlines and body,
+// JetBrains Mono for labels. The separate display variable keeps `font-display` working.
 const sans = Instrument_Sans({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
+const display = Instrument_Sans({ subsets: ['latin'], variable: '--font-display', display: 'swap' });
 
 const mono = JetBrains_Mono({
   subsets: ['latin'],

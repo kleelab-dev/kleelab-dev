@@ -23,7 +23,7 @@ export function RequestList({
   return (
     <ul className="grid gap-2">
       {ordered.map((request) => (
-        <li key={request.id} className="rounded-xl border-[1.5px] border-line bg-white p-3.5">
+        <li key={request.id} className="rounded-xl border border-ink/10 bg-white p-3.5">
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-sm font-semibold">{REQUEST_KIND[request.kind].label}</span>
             <Pill tone={REQUEST_STATUS[request.status].tone}>{team ? REQUEST_STATUS[request.status].teamLabel : REQUEST_STATUS[request.status].label}</Pill>
@@ -77,8 +77,8 @@ export function RequestForm({ onRequest }: { onRequest: (kind: RequestKind, mess
                 setSent(false);
               }}
               className={clsx(
-                'rounded-xl border-[1.5px] p-3 text-left transition-colors',
-                kind === option ? 'border-cobalt bg-cobalt-soft' : 'border-line bg-white hover:border-ink',
+                'rounded-xl border p-3 text-left transition-colors',
+                kind === option ? 'border-cobalt bg-cobalt-soft' : 'border-ink/10 bg-white hover:border-ink',
               )}
             >
               <span className="block text-sm font-semibold">{REQUEST_KIND[option].label}</span>

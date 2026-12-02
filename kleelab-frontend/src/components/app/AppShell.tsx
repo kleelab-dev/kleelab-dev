@@ -113,12 +113,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           aria-hidden
           className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[420px] [background-image:linear-gradient(rgba(35,64,232,0.07)_1px,transparent_1px),linear-gradient(90deg,rgba(35,64,232,0.07)_1px,transparent_1px)] [background-size:48px_48px] [mask-image:linear-gradient(to_bottom,#000,transparent)]"
         />
-        <header className="on-ink sticky top-0 z-30 overflow-hidden bg-prussian-deep text-chalk">
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-0 opacity-60 [background-image:linear-gradient(rgba(127,156,255,0.12)_1px,transparent_1px),linear-gradient(90deg,rgba(127,156,255,0.12)_1px,transparent_1px)] [background-size:48px_48px]"
-          />
-          <div aria-hidden className="pointer-events-none absolute -top-24 right-0 h-48 w-96 rounded-full bg-cobalt/40 blur-[80px]" />
+        <header className="on-ink sticky top-0 z-30 bg-prussian-deep text-chalk">
+          <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+            <div className="absolute inset-0 opacity-60 [background-image:linear-gradient(rgba(127,156,255,0.12)_1px,transparent_1px),linear-gradient(90deg,rgba(127,156,255,0.12)_1px,transparent_1px)] [background-size:48px_48px]"
+            />
+            <div className="absolute -top-24 right-0 h-48 w-96 rounded-full bg-cobalt/40 blur-[80px]" />
+          </div>
           <div className="relative mx-auto flex max-w-content items-center gap-3 px-4 py-3 sm:gap-6 sm:px-5">
             <Link href="/dashboard" className="shrink-0 no-underline" aria-label="Dashboard home">
               <Logo inverted />

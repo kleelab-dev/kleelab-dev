@@ -69,7 +69,7 @@ export function OfflineInvoiceRow({ invoice, onError }: { invoice: OfflineMoneyI
         {open && invoice.balance_cents > 0 && (
           <Link
             href={`/money/offline/${invoice.id}?pay=1`}
-            className="inline-flex min-h-10 items-center gap-1 rounded-full border-[1.5px] border-ink px-3 py-1 text-xs font-semibold text-ink no-underline hover:bg-ink hover:text-paper"
+            className="inline-flex min-h-10 items-center gap-1 rounded-full border border-ink/20 px-3 py-1 text-xs font-semibold text-ink no-underline hover:bg-ink hover:text-paper"
             aria-label={`Record a payment on ${invoice.number}`}
           >
             <BanknotesIcon className="h-3.5 w-3.5" aria-hidden />
@@ -80,7 +80,7 @@ export function OfflineInvoiceRow({ invoice, onError }: { invoice: OfflineMoneyI
           type="button"
           onClick={pdf}
           disabled={busy}
-          className="inline-flex min-h-10 items-center gap-1 rounded-full border-[1.5px] border-line px-3 py-1 text-xs font-semibold hover:border-ink disabled:opacity-50"
+          className="inline-flex min-h-10 items-center gap-1 rounded-full border border-ink/10 px-3 py-1 text-xs font-semibold hover:border-ink disabled:opacity-50"
           aria-label={`Download ${invoice.number} as a PDF`}
         >
           <ArrowDownTrayIcon className="h-3.5 w-3.5" aria-hidden />

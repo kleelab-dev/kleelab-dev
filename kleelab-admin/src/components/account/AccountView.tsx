@@ -227,7 +227,7 @@ function ScanForm({ setup, onCancel, onEnabled }: { setup: TwoStepSetup; onCance
   return (
     <form onSubmit={submit} className="grid gap-5 sm:grid-cols-[auto_1fr]" noValidate>
       {/* eslint-disable-next-line @next/next/no-img-element -- a data URI from the API, not a static asset */}
-      <img src={setup.qr_svg} alt="QR code to scan with your authenticator app" width={176} height={176} className="h-44 w-44 rounded-xl border-[1.5px] border-ink bg-white p-2" />
+      <img src={setup.qr_svg} alt="QR code to scan with your authenticator app" width={176} height={176} className="h-44 w-44 rounded-xl border border-ink/15 bg-white p-2" />
       <div className="grid content-start gap-3 text-sm">
         <ol className="list-decimal space-y-1 pl-5">
           <li>Open your authenticator app and add an account.</li>
@@ -282,7 +282,7 @@ function RecoveryCodes({ codes, fresh, onDone }: { codes: string[]; fresh: boole
         {fresh ? 'If you lose your phone, ' : 'Your old codes have stopped working. If you lose your phone, '}
         one of these codes signs you in instead. Each works once. <strong className="text-ink">This is the only time they are shown.</strong>
       </p>
-      <ul className="mt-4 grid grid-cols-2 gap-2 rounded-xl border-[1.5px] border-ink bg-white p-4 font-mono text-sm sm:grid-cols-5">
+      <ul className="mt-4 grid grid-cols-2 gap-2 rounded-xl border border-ink/15 bg-white p-4 font-mono text-sm sm:grid-cols-5">
         {codes.map((code) => (
           <li key={code} className="select-all">{code}</li>
         ))}
@@ -375,7 +375,7 @@ function Enabled({
       </dl>
 
       {step.kind === 'renew' && (
-        <form onSubmit={renew} className="mt-5 grid max-w-sm gap-3 border-t-[1.5px] border-line pt-5" noValidate>
+        <form onSubmit={renew} className="mt-5 grid max-w-sm gap-3 border-t border-ink/10 pt-5" noValidate>
           <p className="text-sm text-muted">New codes replace all the old ones. Type a code from your app to confirm.</p>
           <CodeInput id="renew-code" value={code} onChange={setCode} />
           {error && <p role="alert" className="text-sm text-danger">{error}</p>}
@@ -387,7 +387,7 @@ function Enabled({
       )}
 
       {step.kind === 'disable' && (
-        <form onSubmit={disable} className="mt-5 grid max-w-sm gap-3 border-t-[1.5px] border-line pt-5" noValidate>
+        <form onSubmit={disable} className="mt-5 grid max-w-sm gap-3 border-t border-ink/10 pt-5" noValidate>
           <p className="text-sm text-muted">Without it, your password alone signs you in, and you cannot add or switch off teammates.</p>
           <div>
             <label htmlFor="disable-password" className="label">Your password</label>

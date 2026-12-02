@@ -9,7 +9,7 @@ export const PORTFOLIO_STATUS: Record<PortfolioStatus, { label: string; tone: st
   draft: { label: 'Draft', tone: 'bg-line text-ink' },
   published: { label: 'On the site', tone: 'bg-mint text-ink' },
   sold: { label: 'Sold', tone: 'bg-sun text-ink' },
-  archived: { label: 'Archived', tone: 'bg-white text-muted border border-line' },
+  archived: { label: 'Archived', tone: 'bg-white text-muted border border-ink/10' },
 };
 
 export function blankItem(kind: PortfolioKind): PortfolioItemInput {

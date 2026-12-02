@@ -55,10 +55,10 @@ export const PROJECT_STATUS: Record<ProjectStatus, { label: string; tone: string
 };
 
 export const STAGE_STATUS: Record<StageStatus, { label: string; tone: string }> = {
-  upcoming: { label: 'Not started', tone: 'bg-white text-muted border-line' },
+  upcoming: { label: 'Not started', tone: 'bg-white text-muted border-ink/15' },
   in_progress: { label: 'Working on it', tone: 'bg-cobalt text-white border-cobalt' },
-  waiting_on_client: { label: 'Waiting for you', tone: 'bg-sun text-ink border-ink' },
-  done: { label: 'Done', tone: 'bg-mint text-ink border-ink' },
+  waiting_on_client: { label: 'Waiting for you', tone: 'bg-sun text-ink border-sun' },
+  done: { label: 'Done', tone: 'bg-mint text-ink border-ink/10' },
 };
 
 /** How a step reads to the team, where the client is "they", not "you". */

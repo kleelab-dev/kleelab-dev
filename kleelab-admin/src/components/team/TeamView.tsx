@@ -73,7 +73,7 @@ export function TeamView() {
       </div>
 
       {!secure && (
-        <div className="mt-8 flex flex-wrap items-center gap-3 rounded-xl border-[1.5px] border-ink bg-sun-soft p-4 text-sm">
+        <div className="mt-8 flex flex-wrap items-center gap-3 rounded-xl border border-sun bg-sun-soft p-4 text-sm">
           <ShieldExclamationIcon className="h-6 w-6 shrink-0" aria-hidden />
           <p className="min-w-0 flex-1">
             Turn on two-step sign-in to add teammates, switch them off or reset their two-step. It keeps a stolen password from being used to
@@ -251,7 +251,7 @@ function MemberCard({
       </p>
 
       {confirm && (
-        <div className="mt-4 rounded-xl border-[1.5px] border-ink bg-sun-soft p-4 text-sm">
+        <div className="mt-4 rounded-xl border border-sun bg-sun-soft p-4 text-sm">
           <p>
             {confirm === 'off'
               ? `${label} will be signed out straight away and cannot sign in until you switch them back on. Their projects keep them in charge until you change it.`
@@ -282,7 +282,7 @@ function MemberCard({
       )}
 
       {!confirm && !renaming && (
-        <div className="mt-4 flex flex-wrap gap-2 border-t-[1.5px] border-line pt-4">
+        <div className="mt-4 flex flex-wrap gap-2 border-t border-ink/10 pt-4">
           <Button size="sm" variant="ghost" onClick={() => setRenaming(true)}>Rename</Button>
           {member.is_active && neverSignedIn && (
             <Button

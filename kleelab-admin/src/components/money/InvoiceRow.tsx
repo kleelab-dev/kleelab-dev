@@ -113,7 +113,7 @@ export function InvoiceRow({
             type="button"
             onClick={markPaid}
             disabled={busy !== null}
-            className="inline-flex items-center gap-1 rounded-full border-[1.5px] border-ink px-3 py-1 text-xs font-semibold hover:bg-ink hover:text-paper disabled:opacity-50"
+            className="inline-flex items-center gap-1 rounded-full border border-ink/20 px-3 py-1 text-xs font-semibold hover:bg-ink hover:text-paper disabled:opacity-50"
           >
             <CheckIcon className="h-3.5 w-3.5" aria-hidden />
             {busy === 'paid' ? 'Saving…' : 'Mark paid'}
@@ -123,7 +123,7 @@ export function InvoiceRow({
           type="button"
           onClick={pdf}
           disabled={busy !== null}
-          className="inline-flex items-center gap-1 rounded-full border-[1.5px] border-line px-3 py-1 text-xs font-semibold hover:border-ink disabled:opacity-50"
+          className="inline-flex items-center gap-1 rounded-full border border-ink/10 px-3 py-1 text-xs font-semibold hover:border-ink disabled:opacity-50"
           aria-label={`Download ${invoice.number} as a PDF`}
         >
           <ArrowDownTrayIcon className="h-3.5 w-3.5" aria-hidden />

@@ -138,7 +138,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   if (state.kind === 'loading') {
     return (
-      <main className="bg-graph grid min-h-screen place-items-center">
+      <main className="grid min-h-screen place-items-center bg-paper">
         <p className="font-mono text-[11px] uppercase tracking-label text-muted">
           <span className="kl-dot mr-2 inline-block h-2 w-2 rounded-full bg-cobalt" />
           Loading the team dashboard
@@ -149,7 +149,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   if (state.kind === 'failed') {
     return (
-      <main className="bg-graph grid min-h-screen place-items-center px-5">
+      <main className="grid min-h-screen place-items-center bg-paper px-5">
         <div className="card max-w-md p-7 text-center">
           <p className="font-display text-2xl font-extrabold">We could not load your account</p>
           <p className="mt-2 text-sm text-muted">{state.message}</p>
@@ -167,16 +167,25 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <UserContext.Provider value={{ user, setUser }}>
-      <div className="bg-graph min-h-screen text-ink">
+      <div className="relative isolate min-h-screen bg-paper text-ink">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[420px] opacity-60 [background-image:linear-gradient(rgba(35,64,232,0.07)_1px,transparent_1px),linear-gradient(90deg,rgba(35,64,232,0.07)_1px,transparent_1px)] [background-size:48px_48px] [mask-image:linear-gradient(to_bottom,#000,transparent)]"
+        />
         <a href="#main" className="skip-link">
           Skip to content
         </a>
-        <header className="sticky top-0 z-30 border-b-[1.5px] border-ink bg-paper/95 backdrop-blur">
-          <div className="mx-auto flex max-w-content flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3 sm:gap-x-6 sm:px-5 sm:py-3.5">
+        <header className="on-ink sticky top-0 z-30 bg-prussian-deep text-chalk">
+          <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+            <div className="absolute inset-0 opacity-40 [background-image:linear-gradient(rgba(127,156,255,0.14)_1px,transparent_1px),linear-gradient(90deg,rgba(127,156,255,0.14)_1px,transparent_1px)] [background-size:48px_48px]"
+            />
+            <div className="absolute -right-24 -top-24 h-64 w-64 rounded-full bg-cobalt/40 blur-[90px]" />
+          </div>
+          <div className="relative mx-auto flex max-w-content flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3 sm:gap-x-6 sm:px-5 sm:py-3.5">
             <Link href="/" className="no-underline" aria-label="Team dashboard home">
-              <Logo />
+              <Logo inverted />
             </Link>
-            <span className="stamp hidden -rotate-2 sm:inline-block">Team</span>
+            <span className="hidden rounded-full border border-chalk/25 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-label text-sun sm:inline-block">Team</span>
             {staff && (
               <nav
                 ref={navRef}
@@ -192,7 +201,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                       aria-current={current ? 'page' : undefined}
                       className={clsx(
                         'shrink-0 rounded-full px-2.5 py-1.5 text-sm font-medium no-underline sm:px-3',
-                        current ? 'bg-ink text-paper' : 'text-ink-soft hover:bg-ink/5',
+                        current ? 'bg-sun text-ink' : 'text-chalk/70 hover:bg-chalk/10 hover:text-chalk',
                       )}
                     >
                       {item.label}
@@ -206,7 +215,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 <button
                   type="button"
                   onClick={() => setSearching(true)}
-                  className="flex items-center gap-2 rounded-full border-[1.5px] border-line bg-white px-3 py-1.5 text-sm text-muted hover:border-ink"
+                  className="flex items-center gap-2 rounded-full border border-chalk/20 bg-chalk/5 px-3 py-1.5 text-sm text-chalk/70 hover:border-chalk/50 hover:text-chalk"
                   aria-label="Search"
                   aria-keyshortcuts="Control+K Meta+K"
                 >
@@ -224,14 +233,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   aria-haspopup="menu"
                   aria-label={`Account menu for ${user.full_name || user.email}`}
                   className={clsx(
-                    'grid h-9 w-9 place-items-center rounded-full border-[1.5px] border-ink font-mono text-xs font-semibold',
-                    menuOpen ? 'bg-ink text-paper' : 'bg-sun',
+                    'grid h-9 w-9 place-items-center rounded-full font-mono text-xs font-semibold ring-1 ring-inset',
+                    menuOpen ? 'bg-sun text-ink ring-sun' : 'bg-chalk/10 text-chalk ring-chalk/20 hover:bg-chalk/20',
                   )}
                 >
                   {initials(user)}
                 </button>
                 {menuOpen && (
-                  <div role="menu" className="card absolute right-0 top-full z-40 mt-2 w-64 p-2 shadow-block">
+                  <div role="menu" className="absolute right-0 top-full z-40 mt-2 w-64 rounded-2xl border border-ink/10 bg-white p-2 text-ink shadow-block">
                     <div className="px-3 py-2">
                       <p className="truncate text-sm font-semibold">{user.full_name || 'No name yet'}</p>
                       <p className="truncate text-xs text-muted">{user.email}</p>
@@ -252,7 +261,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                           {item.label}
                         </Link>
                       ))}
-                    <button type="button" role="menuitem" onClick={signOut} className="mt-1 block w-full rounded-lg border-t-[1.5px] border-line px-3 py-2 text-left text-sm hover:bg-ink/5">
+                    <button type="button" role="menuitem" onClick={signOut} className="mt-1 block w-full rounded-lg border-t border-ink/10 px-3 py-2 text-left text-sm hover:bg-ink/5">
                       Sign out
                     </button>
                   </div>

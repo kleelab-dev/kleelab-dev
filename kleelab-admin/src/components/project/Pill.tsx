@@ -12,7 +12,7 @@ export function Progress({ done, total }: { done: number; total: number }) {
   const pct = total ? Math.round((done / total) * 100) : 0;
   return (
     <div>
-      <div className="h-2.5 overflow-hidden rounded-full border-[1.5px] border-ink bg-white" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="Project progress">
+      <div className="h-2.5 overflow-hidden rounded-full bg-ink/[0.07]" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="Project progress">
         <div className="h-full bg-cobalt transition-[width]" style={{ width: `${pct}%` }} />
       </div>
       <p className="mt-1.5 font-mono text-[10px] uppercase tracking-label text-muted">

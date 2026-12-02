@@ -228,7 +228,7 @@ export function MoneyView() {
               type="button"
               aria-pressed={filter === value}
               onClick={() => choose(value, source)}
-              className={clsx('rounded-full px-3.5 py-1.5 text-sm', filter === value ? 'bg-ink text-paper' : 'border-[1.5px] border-line bg-white hover:border-ink')}
+              className={clsx('rounded-full px-3.5 py-1.5 text-sm', filter === value ? 'bg-ink text-paper' : 'border border-ink/10 bg-white hover:border-ink')}
             >
               {label}
               {invoices && value !== 'all' && <span className="ml-1.5 opacity-60">{inSource.filter((i) => matches(i, value)).length}</span>}
@@ -242,7 +242,7 @@ export function MoneyView() {
               type="button"
               aria-pressed={source === value}
               onClick={() => choose(filter, value)}
-              className={clsx('rounded-full px-3.5 py-1.5 text-sm', source === value ? 'bg-cobalt text-white' : 'border-[1.5px] border-line bg-white hover:border-ink')}
+              className={clsx('rounded-full px-3.5 py-1.5 text-sm', source === value ? 'bg-cobalt text-white' : 'border border-ink/10 bg-white hover:border-ink')}
             >
               {label}
             </button>
@@ -270,7 +270,7 @@ export function MoneyView() {
       )}
 
       <div className="card mt-6 overflow-hidden">
-        <div className="hidden grid-cols-[minmax(0,1.5fr)_minmax(0,1.2fr)_9rem_8.5rem_auto] gap-x-4 border-b-[1.5px] border-ink bg-paper px-5 py-2.5 font-mono text-[10px] uppercase tracking-label text-muted md:grid">
+        <div className="hidden grid-cols-[minmax(0,1.5fr)_minmax(0,1.2fr)_9rem_8.5rem_auto] gap-x-4 border-b border-ink bg-paper px-5 py-2.5 font-mono text-[10px] uppercase tracking-label text-muted md:grid">
           <span>Invoice</span>
           <span>Client and project</span>
           <span className="text-right">Amount</span>
@@ -282,12 +282,12 @@ export function MoneyView() {
         ) : shown.length === 0 ? (
           <EmptyState
             title={needle ? 'No invoices match' : filter === 'overdue' ? 'Nothing is overdue' : all.length ? 'Nothing in this list' : 'No invoices yet'}
-            className="m-4 border-line"
+            className="m-4 border-ink/10"
           >
             {needle ? 'Try an invoice number, a client or a project.' : all.length ? 'Pick another filter above.' : 'Send an invoice from a project page, or press New invoice for work outside a project.'}
           </EmptyState>
         ) : (
-          <ul className="divide-y divide-line">
+          <ul className="divide-y divide-ink/10">
             {shown.map((invoice) =>
               invoice.source === 'offline' ? (
                 <OfflineInvoiceRow key={`offline-${invoice.id}`} invoice={invoice} onError={setError} />

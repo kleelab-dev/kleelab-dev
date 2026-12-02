@@ -127,8 +127,8 @@ export function ReceiptForm() {
               <label
                 key={value}
                 className={clsx(
-                  'inline-flex cursor-pointer items-center rounded-full border-[1.5px] px-3.5 py-1.5 text-sm has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-cobalt',
-                  mode === value ? 'border-ink bg-ink text-paper' : 'border-line bg-white hover:border-ink',
+                  'inline-flex cursor-pointer items-center rounded-full border px-3.5 py-1.5 text-sm has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-cobalt',
+                  mode === value ? 'border-ink bg-ink text-paper' : 'border-ink/10 bg-white hover:border-ink',
                 )}
               >
                 <input type="radio" name="receipt-mode" value={value} checked={mode === value} onChange={() => setMode(value)} className="sr-only" />

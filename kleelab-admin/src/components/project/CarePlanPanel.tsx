@@ -132,7 +132,7 @@ export function CarePlanPanel({ project, save }: { project: ProjectDetail; save:
               {formatMinutes(used)} of {formatMinutes(plan.minutes_included)}
             </span>
           </div>
-          <div className="mt-1.5 h-2 overflow-hidden rounded-full border-[1.5px] border-ink bg-white" aria-hidden>
+          <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-ink/[0.07]" aria-hidden>
             <div
               className={over ? 'h-full bg-danger' : 'h-full bg-cobalt'}
               style={{ width: `${Math.min(100, (used / plan.minutes_included) * 100)}%` }}
@@ -150,7 +150,7 @@ export function CarePlanPanel({ project, save }: { project: ProjectDetail; save:
           ))}
         </ul>
       )}
-      <div className="flex flex-wrap gap-2 border-t border-line pt-4">
+      <div className="flex flex-wrap gap-2 border-t border-ink/10 pt-4">
         <Button type="button" variant="secondary" size="sm" disabled={busy} onClick={() => setEditing(true)}>Edit</Button>
         {plan.status === 'active' ? (
           <Button type="button" variant="ghost" size="sm" disabled={busy} onClick={() => setStatus('paused')}>Pause</Button>
