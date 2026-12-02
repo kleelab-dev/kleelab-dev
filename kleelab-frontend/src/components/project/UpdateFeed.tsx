@@ -27,7 +27,7 @@ export function UpdateFeed({
   const stageName = new Map(stages.map((s) => [s.id, s.name]));
   const ordered = [...updates].sort((a, b) => b.created_at.localeCompare(a.created_at));
   if (!ordered.length) {
-    return <p className="rounded-xl border-[1.5px] border-dashed border-line p-5 text-sm text-muted">{empty ?? 'Nothing here yet.'}</p>;
+    return <p className="rounded-xl border border-dashed border-ink/15 p-5 text-sm text-muted">{empty ?? 'Nothing here yet.'}</p>;
   }
   return (
     <ol className="grid gap-3">
@@ -35,8 +35,8 @@ export function UpdateFeed({
         <li
           key={update.id}
           className={clsx(
-            'rounded-xl border-[1.5px] p-4',
-            update.kind === 'note' ? 'border-dashed border-ink/40 bg-sun-soft' : update.from_team ? 'border-line bg-white' : 'border-cobalt/40 bg-cobalt-soft/50',
+            'rounded-2xl border p-4',
+            update.kind === 'note' ? 'border-dashed border-sun bg-sun-soft' : update.from_team ? 'border-ink/10 bg-white' : 'border-cobalt/20 bg-cobalt-soft/50',
           )}
         >
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[10px] uppercase tracking-label text-muted">
@@ -113,7 +113,7 @@ export function ApprovalCard({
   }
 
   return (
-    <article className="rounded-xl border-[1.5px] border-ink bg-white p-5 shadow-block-sm">
+    <article className="rounded-2xl border border-ink/10 bg-white p-5 shadow-block-sm">
       <p className="font-mono text-[10px] uppercase tracking-label text-cobalt">
         Please approve{stageName ? ` · ${stageName}` : ''}
       </p>

@@ -54,10 +54,10 @@ module.exports = {
         mono: ['var(--font-mono)', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
       boxShadow: {
-        // The hard offset shadow is the house signature on cards that matter.
-        block: '6px 6px 0 0 #0e1530',
-        'block-sm': '3px 3px 0 0 #0e1530',
-        'block-cobalt': '6px 6px 0 0 #2340e8',
+        // Soft depth for cards that matter (Cyanotype replaced the hard offset).
+        block: '0 30px 60px -32px rgba(6, 18, 61, 0.35)',
+        'block-sm': '0 12px 28px -16px rgba(6, 18, 61, 0.35)',
+        'block-cobalt': '0 30px 60px -28px rgba(35, 64, 232, 0.45)',
       },
       maxWidth: {
         content: '1180px',

@@ -58,7 +58,7 @@ function ChecklistRow({ item, onTick }: { item: ChecklistItem; onTick: (itemId: 
   }
 
   return (
-    <li className={clsx('rounded-xl border-[1.5px] p-3', ticked ? 'border-line bg-paper' : 'border-ink bg-white')}>
+    <li className={clsx('rounded-2xl border p-3', ticked ? 'border-ink/5 bg-paper' : 'border-ink/10 bg-white')}>
       <div className="flex items-start gap-3">
         <button
           type="button"
@@ -73,7 +73,7 @@ function ChecklistRow({ item, onTick }: { item: ChecklistItem; onTick: (itemId: 
           <span
             aria-hidden
             className={clsx(
-              'mt-0.5 grid h-6 w-6 place-items-center rounded-md border-[1.5px] border-ink transition-colors',
+              'mt-0.5 grid h-6 w-6 place-items-center rounded-md border-[1.5px] border-ink/60 transition-colors',
               ticked ? 'bg-mint' : 'bg-white group-hover:bg-sun-soft',
             )}
           >

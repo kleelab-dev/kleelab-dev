@@ -37,24 +37,17 @@ body {
     background-size: 24px 24px;
   }
 
-  /* A mono label with a short leading rule, like an annotation on a drawing. */
+  /* A plain mono label above a heading. */
   .tag {
-    @apply inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-label text-cobalt;
-  }
-  .tag::before {
-    content: '';
-    width: 18px;
-    height: 1px;
-    background: currentColor;
+    @apply inline-flex items-center font-mono text-[11px] uppercase tracking-[0.22em] text-cobalt;
   }
 
-  /* The yellow highlighter on a headline word. */
+  /* The highlighted words in a line: cobalt on paper, sun on ink. */
   .mark {
-    display: inline-block;
-    background: rgb(var(--sun));
-    padding: 0 0.12em;
-    border-radius: 6px;
-    transform: rotate(-1.5deg);
+    color: rgb(var(--cobalt));
+  }
+  .on-ink .mark {
+    color: rgb(var(--sun));
   }
 
   /* A dimension line above a card: ---- label ---- */
@@ -71,16 +64,15 @@ body {
 
   /* The rotated approval stamp. */
   .stamp {
-    @apply inline-block rounded-md border-[1.5px] border-cobalt bg-paper px-2 py-1 font-mono text-[10px] font-semibold uppercase tracking-label text-cobalt;
-    transform: rotate(4deg);
+    @apply inline-block rounded-full border border-cobalt/40 bg-cobalt-soft px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-label text-cobalt;
   }
 
   .card {
-    @apply rounded-2xl border-[1.5px] border-ink bg-white;
+    @apply rounded-3xl border border-ink/10 bg-white;
   }
 
   .field {
-    @apply w-full rounded-xl border-[1.5px] border-line bg-white px-4 py-3 text-sm text-ink outline-none transition-colors placeholder:text-muted/70 focus:border-cobalt;
+    @apply w-full rounded-xl border border-ink/15 bg-white px-4 py-3 text-sm text-ink outline-none transition-colors placeholder:text-muted/70 focus:border-cobalt;
   }
 
   .label {
@@ -214,8 +206,8 @@ main[tabindex='-1']:focus-visible {
     box-shadow 220ms var(--ease-out);
 }
 .card-lift:hover {
-  transform: translate(-2px, -4px) rotate(-0.6deg);
-  box-shadow: 6px 6px 0 0 #0e1530;
+  transform: translateY(-4px);
+  box-shadow: 0 34px 60px -30px rgba(6, 18, 61, 0.4);
 }
 
 /* The "Built for" ticker: two copies of the list sliding as one strip. */
@@ -321,35 +313,8 @@ main[tabindex='-1']:focus-visible {
   }
 }
 
-/* The public site keeps the shared drawing-board pieces, in a quieter finish.
-   Scoped to .site so the client dashboard is unchanged. */
-.site .tag {
-  letter-spacing: 0.22em;
-}
-.site .tag::before {
-  display: none;
-}
-.site .mark {
-  background: none;
-  padding: 0;
-  border-radius: 0;
-  transform: none;
-  color: rgb(var(--cobalt));
-}
-.site .on-ink .mark {
-  color: rgb(var(--sun));
-}
-.site .card {
-  border-width: 1px;
-  border-color: rgb(var(--ink) / 0.1);
-  border-radius: 1.5rem;
-}
-.site .shadow-block,
-.site .shadow-block-sm,
-.site .shadow-block-cobalt {
-  box-shadow: 0 30px 60px -32px rgba(6, 18, 61, 0.35);
-}
-.site .card-lift:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 34px 60px -30px rgba(6, 18, 61, 0.4);
+
+/* Instrument Sans sets a narrow word space; tight headline tracking squeezes it further. */
+.font-display {
+  word-spacing: 0.05em;
 }

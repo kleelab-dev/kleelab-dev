@@ -79,7 +79,7 @@ export function FilesPanel({
         <ul className="grid gap-2">
           {links.map((update) =>
             update.link_url ? (
-              <li key={`link-${update.id}`} className="flex items-center gap-2 rounded-xl border-[1.5px] border-line bg-white p-2.5 sm:gap-3 sm:p-3">
+              <li key={`link-${update.id}`} className="flex items-center gap-2 rounded-2xl border border-ink/10 bg-white p-2.5 sm:gap-3 sm:p-3">
                 <LinkIcon className="h-5 w-5 shrink-0 text-muted" aria-hidden />
                 <div className="min-w-0 flex-1">
                   <a
@@ -110,7 +110,7 @@ export function FilesPanel({
             ) : null,
           )}
           {files.map((file) => (
-            <li key={file.id} className="flex items-center gap-2 rounded-xl border-[1.5px] border-line bg-white p-2.5 sm:gap-3 sm:p-3">
+            <li key={file.id} className="flex items-center gap-2 rounded-2xl border border-ink/10 bg-white p-2.5 sm:gap-3 sm:p-3">
               <PaperClipIcon className="h-5 w-5 shrink-0 text-muted" aria-hidden />
               <div className="min-w-0 flex-1">
                 <button

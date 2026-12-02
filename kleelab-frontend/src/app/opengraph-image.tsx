@@ -1,5 +1,5 @@
 import { ImageResponse } from 'next/og';
-import { bricolage, OG_COLORS, OG_SIZE } from '@/lib/og';
+import { displayFont, OG_COLORS, OG_SIZE } from '@/lib/og';
 
 /**
  * The picture shown when a page is shared on LinkedIn, WhatsApp, X and the
@@ -13,8 +13,8 @@ export const contentType = 'image/png';
 const { ink: INK, paper: PAPER, grid: GRID, cobalt: COBALT, sun: SUN } = OG_COLORS;
 
 export default async function Image() {
-  const display = await bricolage();
-  const heading = display ? 'Bricolage' : 'sans-serif';
+  const display = await displayFont();
+  const heading = display ? 'Instrument Sans' : 'sans-serif';
   return new ImageResponse(
     (
       <div
@@ -61,6 +61,6 @@ export default async function Image() {
         </div>
       </div>
     ),
-    { ...size, fonts: display ? [{ name: 'Bricolage', data: display, weight: 800, style: 'normal' }] : undefined },
+    { ...size, fonts: display ? [{ name: 'Instrument Sans', data: display, weight: 700, style: 'normal' }] : undefined },
   );
 }

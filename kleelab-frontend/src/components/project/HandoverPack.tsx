@@ -10,7 +10,7 @@ export function HandoverPack({ handover }: { handover: Handover }) {
       {handover.items.length > 0 && (
         <dl className="grid gap-2">
           {handover.items.map((item, index) => (
-            <div key={`${item.label}-${index}`} className="grid gap-0.5 rounded-xl border-[1.5px] border-line bg-paper p-3 sm:grid-cols-[minmax(0,180px)_1fr] sm:gap-4">
+            <div key={`${item.label}-${index}`} className="grid gap-0.5 rounded-2xl border border-ink/10 bg-paper p-3 sm:grid-cols-[minmax(0,180px)_1fr] sm:gap-4">
               <dt className="font-mono text-[11px] uppercase tracking-label text-muted sm:pt-0.5">{item.label}</dt>
               <dd className="min-w-0 break-words text-sm">
                 {item.value && <span className="whitespace-pre-line">{item.value}</span>}

@@ -136,7 +136,7 @@ export function MessageComposer({
           {pending.map((item) => (
             <li
               key={item.key}
-              className={`relative overflow-hidden rounded-lg border-[1.5px] bg-white ${item.failed ? 'border-danger' : 'border-line'}`}
+              className={`relative overflow-hidden rounded-lg border bg-white ${item.failed ? 'border-danger' : 'border-ink/10'}`}
             >
               {item.preview ? (
                 // eslint-disable-next-line @next/next/no-img-element -- a local preview of the picked file
@@ -155,7 +155,7 @@ export function MessageComposer({
               <button
                 type="button"
                 onClick={() => remove(item)}
-                className="absolute right-1.5 top-1.5 grid h-8 w-8 place-items-center rounded-full border-[1.5px] border-ink bg-white hover:bg-ink hover:text-paper"
+                className="absolute right-1.5 top-1.5 grid h-8 w-8 place-items-center rounded-full border border-ink/15 bg-white hover:bg-ink hover:text-paper"
                 aria-label={`Remove ${item.name}`}
               >
                 <XMarkIcon className="h-4 w-4" />

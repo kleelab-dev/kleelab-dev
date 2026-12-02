@@ -12,12 +12,12 @@ export const OG_COLORS = {
 } as const;
 
 /**
- * The display face, fetched as TrueType because ImageResponse cannot read the
+ * The headline face (Instrument Sans, bold), fetched as TrueType because ImageResponse cannot read the
  * woff2 files next/font serves. Without it the card falls back to a plain sans.
  */
-export async function bricolage(): Promise<ArrayBuffer | null> {
+export async function displayFont(): Promise<ArrayBuffer | null> {
   try {
-    const css = await fetch('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800').then((r) => r.text());
+    const css = await fetch('https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@700').then((r) => r.text());
     const url = css.match(/src: url\((.+?)\) format\('truetype'\)/)?.[1];
     return url ? await fetch(url).then((r) => r.arrayBuffer()) : null;
   } catch {

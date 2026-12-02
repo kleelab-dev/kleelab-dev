@@ -110,7 +110,7 @@ function NoProjects() {
       <ol className="mt-6 grid gap-4">
         {NEXT_STEPS.map((step, index) => (
           <li key={step.title} className="flex gap-3">
-            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border-[1.5px] border-ink bg-white font-mono text-xs font-semibold">
+            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-cobalt-soft font-mono text-xs font-semibold text-cobalt">
               {String(index + 1).padStart(2, '0')}
             </span>
             <div className="min-w-0 pt-0.5">

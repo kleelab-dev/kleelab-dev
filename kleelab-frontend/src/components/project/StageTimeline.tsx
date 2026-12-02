@@ -16,13 +16,13 @@ export function StageTimeline({ stages, renderControls, team = false }: { stages
         return (
           <li key={stage.id} className="relative flex gap-4 pb-6 last:pb-0">
             {index < ordered.length - 1 && (
-              <span aria-hidden className={clsx('absolute left-[15px] top-8 h-[calc(100%-2rem)] w-[1.5px]', stage.status === 'done' ? 'bg-ink' : 'bg-line')} />
+              <span aria-hidden className={clsx('absolute left-[15px] top-8 h-[calc(100%-2rem)] w-[1.5px]', stage.status === 'done' ? 'bg-cobalt' : 'bg-ink/10')} />
             )}
             <span
               className={clsx(
-                'relative z-10 grid h-8 w-8 shrink-0 place-items-center rounded-full border-[1.5px] font-mono text-xs font-semibold',
+                'relative z-10 grid h-8 w-8 shrink-0 place-items-center rounded-full border font-mono text-xs font-semibold',
                 status.tone,
-                live && 'shadow-block-sm',
+                live && 'shadow-[0_0_0_5px_rgba(35,64,232,0.14)]',
               )}
             >
               {stage.status === 'done' ? <CheckIcon className="h-4 w-4" /> : String(stage.position + 1).padStart(2, '0')}

@@ -70,7 +70,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   if (state.kind === 'loading') {
     return (
-      <main className="bg-graph grid min-h-screen place-items-center">
+      <main className="grid min-h-screen place-items-center bg-paper">
         <p role="status" className="font-mono text-[11px] uppercase tracking-label text-muted">
           <span className="kl-dot mr-2 inline-block h-2 w-2 rounded-full bg-cobalt" />
           Loading your dashboard
@@ -81,7 +81,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   if (state.kind === 'failed') {
     return (
-      <main className="bg-graph grid min-h-screen place-items-center px-4 sm:px-5">
+      <main className="grid min-h-screen place-items-center bg-paper px-4 sm:px-5">
         <div role="alert" className="card max-w-md p-7 text-center">
           <p className="font-display text-2xl font-extrabold">We could not load your account</p>
           <p className="mt-2 text-sm text-muted">{state.message}</p>
@@ -104,14 +104,24 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <UserContext.Provider value={{ user, setUser }}>
-      <div className="bg-graph min-h-screen text-ink">
+      <div className="relative isolate min-h-screen bg-paper text-ink">
         <a href="#main" className="skip-link">
           Skip to content
         </a>
-        <header className="sticky top-0 z-30 border-b-[1.5px] border-ink bg-paper/95 backdrop-blur">
-          <div className="mx-auto flex max-w-content items-center gap-3 px-4 py-2.5 sm:gap-6 sm:px-5">
+        {/* The blueprint grid runs out from under the header and fades into the paper. */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[420px] [background-image:linear-gradient(rgba(35,64,232,0.07)_1px,transparent_1px),linear-gradient(90deg,rgba(35,64,232,0.07)_1px,transparent_1px)] [background-size:48px_48px] [mask-image:linear-gradient(to_bottom,#000,transparent)]"
+        />
+        <header className="on-ink sticky top-0 z-30 overflow-hidden bg-prussian-deep text-chalk">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0 opacity-60 [background-image:linear-gradient(rgba(127,156,255,0.12)_1px,transparent_1px),linear-gradient(90deg,rgba(127,156,255,0.12)_1px,transparent_1px)] [background-size:48px_48px]"
+          />
+          <div aria-hidden className="pointer-events-none absolute -top-24 right-0 h-48 w-96 rounded-full bg-cobalt/40 blur-[80px]" />
+          <div className="relative mx-auto flex max-w-content items-center gap-3 px-4 py-3 sm:gap-6 sm:px-5">
             <Link href="/dashboard" className="shrink-0 no-underline" aria-label="Dashboard home">
-              <Logo />
+              <Logo inverted />
             </Link>
             <nav className="flex min-w-0 flex-1 items-center gap-1" aria-label="Dashboard">
               <NavLink href="/dashboard" current={onProjects}>
@@ -140,7 +150,7 @@ function NavLink({ href, current, className, children }: { href: string; current
       aria-current={current ? 'page' : undefined}
       className={clsx(
         'inline-flex min-h-11 items-center whitespace-nowrap rounded-full px-3 text-sm font-medium no-underline',
-        current ? 'bg-ink text-paper' : 'text-ink-soft hover:bg-ink/5',
+        current ? 'bg-sun text-ink' : 'text-chalk/70 hover:bg-chalk/10 hover:text-chalk',
         className,
       )}
     >
@@ -193,14 +203,14 @@ function AccountMenu({ user, onSignOut }: { user: User; onSignOut: () => void })
         aria-expanded={open}
         aria-controls={menuId}
         onClick={() => setOpen((value) => !value)}
-        className="grid h-11 w-11 place-items-center rounded-full border-[1.5px] border-ink bg-white font-mono text-xs font-semibold hover:bg-sun-soft"
+        className="grid h-11 w-11 place-items-center rounded-full bg-chalk/10 font-mono text-xs font-semibold text-chalk ring-1 ring-inset ring-chalk/20 transition-colors hover:bg-chalk/20"
       >
         <span aria-hidden>{initials(user)}</span>
         <span className="sr-only">Account menu</span>
       </button>
       {open && (
-        <div id={menuId} className="absolute right-0 top-full mt-2 w-64 max-w-[calc(100vw-2rem)] rounded-2xl border-[1.5px] border-ink bg-paper p-2 shadow-block">
-          <div className="border-b border-line px-3 pb-3 pt-2">
+        <div id={menuId} className="absolute right-0 top-full mt-2 w-64 max-w-[calc(100vw-2rem)] rounded-2xl border border-ink/10 bg-white p-2 text-ink shadow-block">
+          <div className="border-b border-ink/10 px-3 pb-3 pt-2">
             {user.full_name && <p className="truncate text-sm font-semibold">{user.full_name}</p>}
             <p className="truncate text-xs text-muted">{user.email}</p>
           </div>

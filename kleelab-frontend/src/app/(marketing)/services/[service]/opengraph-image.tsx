@@ -1,6 +1,6 @@
 import { ImageResponse } from 'next/og';
 import { services } from '@/content/services';
-import { bricolage, OG_COLORS, OG_SIZE } from '@/lib/og';
+import { displayFont, OG_COLORS, OG_SIZE } from '@/lib/og';
 
 /**
  * The share card for a service page: the home card's layout with the service
@@ -16,8 +16,8 @@ const { ink: INK, paper: PAPER, grid: GRID, cobalt: COBALT, sun: SUN } = OG_COLO
 export default async function Image({ params }: { params: Promise<{ service: string }> }) {
   const { service: path } = await params;
   const service = services.find((s) => s.path === path) ?? services[0];
-  const display = await bricolage();
-  const heading = display ? 'Bricolage' : 'sans-serif';
+  const display = await displayFont();
+  const heading = display ? 'Instrument Sans' : 'sans-serif';
   return new ImageResponse(
     (
       <div
@@ -64,6 +64,6 @@ export default async function Image({ params }: { params: Promise<{ service: str
         </div>
       </div>
     ),
-    { ...size, fonts: display ? [{ name: 'Bricolage', data: display, weight: 800, style: 'normal' }] : undefined },
+    { ...size, fonts: display ? [{ name: 'Instrument Sans', data: display, weight: 700, style: 'normal' }] : undefined },
   );
 }

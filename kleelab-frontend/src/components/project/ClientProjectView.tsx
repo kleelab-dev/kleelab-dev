@@ -113,7 +113,7 @@ export function ClientProjectView({ projectId }: { projectId: string }) {
 
       {/* 1. Over to you: only while something is waiting on the client. */}
       {needsYou && (
-        <section className="mt-8 rounded-2xl border-[1.5px] border-ink bg-sun-soft p-4 sm:mt-10 sm:p-6" aria-labelledby="needs-you">
+        <section className="mt-8 rounded-3xl border border-sun bg-sun-soft p-4 sm:mt-10 sm:p-6" aria-labelledby="needs-you">
           <p className="tag text-ink">waiting for you</p>
           <h2 id="needs-you" className="mt-1 font-display text-2xl font-extrabold tracking-tight">
             Over to you
@@ -137,7 +137,7 @@ export function ClientProjectView({ projectId }: { projectId: string }) {
             </div>
           )}
           {stillNeeded.length > 0 && (
-            <div className="mt-5 border-t-[1.5px] border-ink/15 pt-5">
+            <div className="mt-5 border-t border-ink/10 pt-5">
               <h3 className="font-display text-lg font-extrabold tracking-tight">What we need to get started</h3>
               <div className="mt-2">
                 <Checklist items={project.checklist} onTick={tick} />
@@ -254,7 +254,7 @@ function AfterLaunch({ project, onRequest }: { project: ProjectDetail; onRequest
   };
 
   return (
-    <Panel tag="after launch" title="Looking after your site" className={project.handover ? 'border-ink bg-sun-soft' : undefined}>
+    <Panel tag="after launch" title="Looking after your site" className={project.handover ? 'border-sun bg-sun-soft' : undefined}>
       <div className="grid gap-6">
         {project.handover && (
           <div>

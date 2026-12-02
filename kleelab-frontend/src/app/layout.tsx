@@ -1,25 +1,19 @@
 import type { Metadata } from 'next';
-import { Bricolage_Grotesque, Instrument_Sans, JetBrains_Mono } from 'next/font/google';
+import { Instrument_Sans, JetBrains_Mono } from 'next/font/google';
 import Script from 'next/script';
 import { SITE_URL } from '@/lib/site';
 import './globals.css';
 
 /**
- * Three type roles.
+ * Two typefaces, three roles.
  *
- * - Bricolage Grotesque is the display face: heavy, tight and a little quirky,
- *   which carries the playful half of the brand.
- * - Instrument Sans carries body and interface copy.
+ * - Instrument Sans carries headlines (bold, tight) and body and interface copy.
  * - JetBrains Mono marks labels, references and dimensions: the technical half.
  */
-const display = Bricolage_Grotesque({
-  subsets: ['latin'],
-  variable: '--font-display',
-  display: 'swap',
-  weight: ['500', '700', '800'],
-});
-
 const sans = Instrument_Sans({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
+
+// Headlines use the same face; the separate variable keeps `font-display` working.
+const display = Instrument_Sans({ subsets: ['latin'], variable: '--font-display', display: 'swap' });
 
 const mono = JetBrains_Mono({
   subsets: ['latin'],

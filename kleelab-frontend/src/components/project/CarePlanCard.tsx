@@ -36,7 +36,7 @@ export function CarePlanCard({ plan }: { plan: CarePlan }) {
             <span>Hours used</span>
             <span className="text-muted">{hours(used)} of {hours(plan.minutes_included)}</span>
           </div>
-          <div className="mt-1.5 h-2 overflow-hidden rounded-full border-[1.5px] border-ink bg-white" aria-hidden>
+          <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-ink/[0.07]" aria-hidden>
             <div className="h-full bg-cobalt" style={{ width: `${Math.min(100, (used / plan.minutes_included) * 100)}%` }} />
           </div>
           <p className="mt-1 text-xs text-muted">Since {formatDate(plan.period_start)}. Unused hours don&apos;t carry over.</p>
