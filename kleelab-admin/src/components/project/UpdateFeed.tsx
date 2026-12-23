@@ -27,7 +27,7 @@ export function UpdateFeed({
   const stageName = new Map(stages.map((s) => [s.id, s.name]));
   const ordered = [...updates].sort((a, b) => b.created_at.localeCompare(a.created_at));
   if (!ordered.length) {
-    return <p className="rounded-xl border border-dashed border-ink/15 p-5 text-sm text-muted">{empty ?? 'Nothing here yet.'}</p>;
+    return <p className="rounded-tl-[20px] p-5 text-sm text-muted bg-grid/50">{empty ?? 'Nothing here yet.'}</p>;
   }
   return (
     <ol className="grid gap-3">
@@ -35,11 +35,11 @@ export function UpdateFeed({
         <li
           key={update.id}
           className={clsx(
-            'rounded-xl border p-4',
-            update.kind === 'note' ? 'border-dashed border-ink/40 bg-sun-soft' : update.from_team ? 'border-ink/10 bg-white' : 'border-cobalt/40 bg-cobalt-soft/50',
+            'rounded-tl-[24px] p-5',
+            update.kind === 'note' ? 'bg-sun-soft' : update.from_team ? 'bg-grid/50' : 'bg-cobalt-soft',
           )}
         >
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[10px] uppercase tracking-label text-muted">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted">
             <span className={clsx('font-semibold', update.from_team ? 'text-cobalt' : 'text-ink')}>
               {update.from_team ? `KleeLab${update.author_name ? ` · ${update.author_name}` : ''}` : update.author_name || (team ? 'The client' : 'You')}
             </span>
@@ -59,7 +59,7 @@ export function UpdateFeed({
           {update.link_url && <UpdateLink update={update} />}
           {update.kind === 'approval' && update.approval_status && (
             <p className="mt-3 text-sm">
-              <span className={clsx('stamp', update.approval_status === 'approved' && 'border-ink text-ink', update.approval_status === 'changes_requested' && 'border-danger text-danger')}>
+              <span className={clsx('stamp', update.approval_status === 'approved' && 'bg-mint text-ink', update.approval_status === 'changes_requested' && 'bg-danger-soft text-danger')}>
                 {APPROVAL_STATUS[update.approval_status]}
               </span>
               {update.approval_note && <span className="ml-3 text-muted">“{update.approval_note}”</span>}
@@ -113,11 +113,11 @@ export function ApprovalCard({
   }
 
   return (
-    <article className="rounded-xl border border-ink/15 bg-white p-5 shadow-block-sm">
-      <p className="font-mono text-[10px] uppercase tracking-label text-cobalt">
+    <article className="rounded-tl-[20px] bg-white p-5">
+      <p className="text-xs text-cobalt">
         Please approve{stageName ? ` · ${stageName}` : ''}
       </p>
-      <h3 className="mt-1.5 break-words font-display text-lg font-extrabold">{update.title || 'Ready for you to look at'}</h3>
+      <h3 className="mt-1.5 break-words font-display text-lg font-semibold">{update.title || 'Ready for you to look at'}</h3>
       <p className="mt-1.5 whitespace-pre-line break-words text-sm leading-6 text-ink-soft">{update.body}</p>
       <Attachments projectId={projectId} files={update.attachments ?? []} />
       <UpdateLink update={update} />

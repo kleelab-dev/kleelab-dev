@@ -50,7 +50,7 @@ export function SavedReplyPicker({ id, words, onPick }: { id: string; words: Rep
 
   return (
     <div className="flex items-center gap-2">
-      <label htmlFor={id} className="shrink-0 font-mono text-[10px] uppercase tracking-label text-muted">Saved reply</label>
+      <label htmlFor={id} className="shrink-0 text-xs text-muted">Saved reply</label>
       <select
         id={id}
         value=""

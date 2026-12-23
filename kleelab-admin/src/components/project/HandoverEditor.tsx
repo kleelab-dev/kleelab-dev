@@ -116,7 +116,7 @@ export function HandoverEditor({ project, save }: { project: ProjectDetail; save
       <fieldset className="grid gap-3">
         <legend className="label">Details and links</legend>
         {rows.map((row, index) => (
-          <div key={index} className="grid gap-2 rounded-xl border border-ink/10 bg-paper p-3">
+          <div key={index} className="grid gap-2 rounded-tl-[20px] bg-paper p-3">
             <div className="flex items-center gap-2">
               <label htmlFor={`ho-label-${index}`} className="sr-only">Label</label>
               <input
@@ -135,7 +135,7 @@ export function HandoverEditor({ project, save }: { project: ProjectDetail; save
                   setSaved(false);
                   setRows((list) => list.filter((_, i) => i !== index));
                 }}
-                className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-ink/10 bg-white hover:border-danger hover:text-danger"
+                className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-grid hover:border-danger hover:text-danger"
               >
                 <TrashIcon className="h-3.5 w-3.5" />
               </button>

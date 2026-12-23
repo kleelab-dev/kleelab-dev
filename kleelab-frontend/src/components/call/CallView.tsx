@@ -40,9 +40,8 @@ export function CallView({ token }: { token: string }) {
   if (missing) {
     return (
       <Shell>
-        <section className="card p-7 shadow-block sm:p-8">
-          <div className="dim">link problem</div>
-          <h1 className="font-display text-3xl font-extrabold tracking-tight">We cannot find this call</h1>
+        <section className="card p-7 sm:p-8">
+          <h1 className="font-display text-3xl font-semibold tracking-tight">We cannot find this call</h1>
           <p className="mt-3 text-sm leading-6 text-muted">
             Open the link from your confirmation email exactly as it was sent. You can also{' '}
             <Link href="/book" className="font-semibold text-cobalt">book a new time</Link>.
@@ -56,7 +55,7 @@ export function CallView({ token }: { token: string }) {
     return (
       <Shell>
         {loadError ? (
-          <div role="alert" className="flex flex-wrap items-center gap-4 rounded-xl bg-danger-soft p-4 text-sm text-danger">
+          <div role="alert" className="flex flex-wrap items-center gap-4 rounded-tl-[20px] bg-danger-soft p-4 text-sm text-danger">
             <span className="flex-1">{loadError}</span>
             <button type="button" onClick={() => { setLoadError(null); setAttempt((n) => n + 1); }} className="font-semibold underline underline-offset-2">
               Try again
@@ -84,13 +83,12 @@ export function CallView({ token }: { token: string }) {
 
   return (
     <Shell>
-      <section className="card relative p-7 shadow-block sm:p-8">
-        <span className={clsx('stamp absolute right-5 top-5', cancelled && 'text-danger')}>
+      <section className="card relative p-7 sm:p-8">
+        <span className={clsx('stamp mb-4', cancelled && 'text-danger')}>
           {cancelled ? 'Cancelled' : call.past ? 'Done' : 'Booked'}
         </span>
-        <div className="dim">free first call</div>
-        <p className="font-mono text-[11px] uppercase tracking-label text-cobalt">Your call with KleeLab</p>
-        <h1 className={clsx('mt-2 font-display text-3xl font-extrabold tracking-tight', cancelled && 'text-muted line-through')}>
+        <p className="font-semibold text-cobalt">Your call with KleeLab</p>
+        <h1 className={clsx('mt-2 font-display text-3xl font-semibold tracking-tight', cancelled && 'text-muted line-through')}>
           {callWhen(call.starts_at)}
         </h1>
         <p className="mt-1 text-sm text-muted">
@@ -99,10 +97,10 @@ export function CallView({ token }: { token: string }) {
             ` · ${teamTime(call.starts_at, call.utc_offset_minutes)} ${call.timezone_label}`}
         </p>
 
-        {notice && <p role="status" className="mt-5 rounded-xl bg-mint px-4 py-3 text-sm">{notice}</p>}
+        {notice && <p role="status" className="mt-5 rounded-tl-[20px] bg-mint px-4 py-3 text-sm">{notice}</p>}
 
         {cancelled && (
-          <div className="mt-5 rounded-xl bg-paper p-4 text-sm leading-6">
+          <div className="mt-5 rounded-tl-[20px] bg-paper p-4 text-sm leading-6">
             {call.cancelled_by === 'team' ? (
               <>
                 <p>We had to cancel this call, sorry.</p>
@@ -126,8 +124,8 @@ export function CallView({ token }: { token: string }) {
         {live && mode === 'view' && (
           <>
             {call.notes && (
-              <div className="mt-5 rounded-xl bg-paper p-4 text-sm leading-6">
-                <p className="font-mono text-[11px] uppercase tracking-label text-muted">You want to talk about</p>
+              <div className="mt-5 rounded-tl-[20px] bg-paper p-4 text-sm leading-6">
+                <p className="text-xs text-muted">You want to talk about</p>
                 <p className="mt-1 whitespace-pre-line">{call.notes}</p>
               </div>
             )}
@@ -215,7 +213,7 @@ function MoveCall({ token, call, onDone, onBack }: { token: string; call: Public
       ) : (
         !error && <p role="status" className="text-sm text-muted">Loading open times…</p>
       )}
-      {error && <p role="alert" className="rounded-xl bg-danger-soft px-4 py-3 text-sm text-danger">{error}</p>}
+      {error && <p role="alert" className="rounded-tl-[20px] bg-danger-soft px-4 py-3 text-sm text-danger">{error}</p>}
       <div className="flex flex-wrap items-center gap-3">
         <Button onClick={save} disabled={saving || !slot || slot === call.starts_at}>
           {saving ? 'Moving…' : 'Move the call'}
@@ -259,7 +257,7 @@ function CancelCall({ token, onDone, onBack }: { token: string; onDone: (call: P
           placeholder="e.g. we have decided to wait until next quarter"
         />
       </div>
-      {error && <p role="alert" className="rounded-xl bg-danger-soft px-4 py-3 text-sm text-danger">{error}</p>}
+      {error && <p role="alert" className="rounded-tl-[20px] bg-danger-soft px-4 py-3 text-sm text-danger">{error}</p>}
       <div className="flex flex-wrap items-center gap-3">
         <Button variant="danger" onClick={cancel} disabled={saving}>
           {saving ? 'Cancelling…' : 'Cancel the call'}
@@ -274,10 +272,10 @@ function CancelCall({ token, onDone, onBack }: { token: string; onDone: (call: P
 
 function Shell({ children }: { children: React.ReactNode }) {
   return (
-    <main className="bg-graph min-h-screen px-4 py-10 text-ink sm:px-5 sm:py-12">
+    <main className="bg-paper min-h-screen px-4 py-10 text-ink sm:px-5 sm:py-12">
       <div className="mx-auto grid w-full max-w-xl gap-6">
         <Link href="/" className="inline-block w-fit no-underline" aria-label="KleeLab home">
-          <Logo className="text-2xl" />
+          <Logo className="h-[30px]" />
         </Link>
         {children}
       </div>

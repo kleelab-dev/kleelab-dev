@@ -34,7 +34,7 @@ export function ErrorState({
 }) {
   return (
     <div role="alert" className={clsx('card max-w-xl p-6 sm:p-7', className)}>
-      <p className="font-display text-2xl font-extrabold">{title}</p>
+      <p className="font-display text-2xl font-semibold">{title}</p>
       <p className="mt-2 text-sm leading-6 text-muted">{message}</p>
       <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
         {onRetry && (

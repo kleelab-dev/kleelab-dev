@@ -130,19 +130,19 @@ export function PortfolioEditor({ itemId }: { itemId: string }) {
 
   return (
     <div>
-      <Link href="/portfolio" className="font-mono text-[11px] uppercase tracking-label text-muted hover:text-ink">← Portfolio</Link>
+      <Link href="/portfolio" className="text-xs text-muted hover:text-ink">← Portfolio</Link>
       <div className="mt-3 flex flex-wrap items-start justify-between gap-4">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
             <Pill tone={status.tone}>{status.label}</Pill>
-            <span className="font-mono text-[10px] uppercase tracking-label text-muted">{KIND_LABEL[item.kind]}</span>
+            <span className="text-xs text-muted">{KIND_LABEL[item.kind]}</span>
             {item.project_id && item.project_reference && (
-              <Link href={`/projects/${item.project_id}`} className="font-mono text-[10px] uppercase tracking-label text-cobalt hover:underline">
+              <Link href={`/projects/${item.project_id}`} className="text-xs text-cobalt hover:underline">
                 from {item.project_reference}
               </Link>
             )}
           </div>
-          <h1 className="mt-2 font-display text-3xl font-extrabold tracking-tight sm:text-4xl">{item.title}</h1>
+          <h1 className="mt-2 font-display text-3xl font-semibold tracking-tight sm:text-4xl">{item.title}</h1>
           <p className="mt-1 text-sm text-muted">
             {item.view_count} views · {item.demo_clicks} demo clicks · {item.enquiries} {item.enquiries === 1 ? 'enquiry' : 'enquiries'} · changed {timeAgo(item.updated_at)}
           </p>
@@ -163,7 +163,7 @@ export function PortfolioEditor({ itemId }: { itemId: string }) {
 
       <form onSubmit={(e) => save(e)} className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="grid min-w-0 gap-6">
-          <Panel tag="what visitors read" title="Details">
+          <Panel title="Details">
             <div className="grid gap-4">
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
@@ -172,17 +172,17 @@ export function PortfolioEditor({ itemId }: { itemId: string }) {
                 </div>
                 <div>
                   <label htmlFor="p-slug" className="label">Web address</label>
-                  <div className="flex items-center rounded-xl border border-ink/10 bg-white focus-within:border-ink">
-                    <span className="pl-3 font-mono text-xs text-muted">/portfolio/</span>
+                  <div className="flex items-center rounded-tl-[20px] bg-grid/50 focus-within:bg-grid">
+                    <span className="pl-3 tabular-nums text-xs text-muted">/portfolio/</span>
                     <input id="p-slug" value={form.slug ?? ''} onChange={(e) => set({ slug: e.target.value.toLowerCase() })} maxLength={80}
-                      className="min-w-0 flex-1 bg-transparent px-1 py-2.5 font-mono text-sm outline-none" />
+                      className="min-w-0 flex-1 bg-transparent px-1 py-2.5 tabular-nums text-sm outline-none" />
                   </div>
                 </div>
               </div>
               <div>
                 <label htmlFor="p-summary" className="label">Summary (one or two sentences, shown on the card)</label>
                 <textarea id="p-summary" rows={2} value={form.summary} onChange={(e) => set({ summary: e.target.value })} maxLength={300} className="field" />
-                <p className="mt-1 text-right font-mono text-[10px] text-muted">{form.summary.length}/300</p>
+                <p className="mt-1 text-right tabular-nums text-xs text-muted">{form.summary.length}/300</p>
               </div>
               <div>
                 <label htmlFor="p-body" className="label">The story (what the client needed, what we built, how it turned out)</label>
@@ -219,7 +219,7 @@ export function PortfolioEditor({ itemId }: { itemId: string }) {
           }} />
 
           {forSale && (
-            <Panel tag="for buyers" title="Price and what they get">
+            <Panel title="Price and what they get">
               <div className="grid gap-4">
                 <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_7rem_minmax(0,1fr)]">
                   <div>
@@ -250,7 +250,7 @@ export function PortfolioEditor({ itemId }: { itemId: string }) {
                       placeholder={'Your logo and colours\nYour photos and menu\nPages added or removed'} />
                   </div>
                 </div>
-                <label className="flex gap-3 rounded-xl border border-ink/10 p-3">
+                <label className="flex gap-3 rounded-tl-[20px] p-3 bg-grid/50">
                   <input type="checkbox" checked={form.exclusive} onChange={(e) => set({ exclusive: e.target.checked })} className="mt-1" />
                   <span>
                     <span className="block font-semibold">Sold once only</span>
@@ -270,11 +270,11 @@ export function PortfolioEditor({ itemId }: { itemId: string }) {
         </div>
 
         <aside className="grid content-start gap-6">
-          <Panel tag="where it shows" title="Status">
+          <Panel title="Status">
             <fieldset className="grid gap-2">
               <legend className="sr-only">Status</legend>
               {(['draft', 'published', ...(forSale ? ['sold'] : []), 'archived'] as PortfolioStatus[]).map((value) => (
-                <label key={value} className={`flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-2 text-sm ${form.status === value ? 'border-ink bg-paper font-semibold' : 'border-ink/10'}`}>
+                <label key={value} className={`flex cursor-pointer items-center gap-2 rounded-full border px-4 py-2 text-sm ${form.status === value ? 'border-ink bg-paper font-semibold' : 'border-ink/10'}`}>
                   <input type="radio" name="status" value={value} checked={form.status === value} onChange={() => set({ status: value })} />
                   {PORTFOLIO_STATUS[value].label}
                   <span className="ml-auto text-xs font-normal text-muted">
@@ -288,7 +288,7 @@ export function PortfolioEditor({ itemId }: { itemId: string }) {
               Featured: shown first
             </label>
             {!forSale && (
-              <label className={`mt-3 flex gap-2 rounded-lg border p-3 text-sm ${form.client_permission ? 'border-ink/10' : 'border-sun bg-sun-soft'}`}>
+              <label className={`mt-3 flex gap-2 rounded-tl-[20px] p-4 text-sm ${form.client_permission ? 'bg-grid/50' : 'bg-sun-soft'}`}>
                 <input type="checkbox" checked={form.client_permission} onChange={(e) => set({ client_permission: e.target.checked })} className="mt-0.5" />
                 <span>The client agreed to have this site shown, with their name.</span>
               </label>
@@ -355,7 +355,7 @@ function DemoPanel({ item, url, onUrl, onChecked }: {
   }
 
   return (
-    <Panel tag="live demo" title="Demo link">
+    <Panel title="Demo link">
       <label htmlFor="p-demo" className="label">Address of the working site</label>
       <input id="p-demo" value={url ?? ''} onChange={(e) => onUrl(e.target.value.trim() || null)} maxLength={500} className="field" placeholder="demo-bakery.kleelab.com" />
       <p className="mt-2 text-xs text-muted">Visitors see the screenshots and an &ldquo;Open live demo&rdquo; button. We check the link every day.</p>
@@ -425,12 +425,12 @@ function Screenshots({ item, form, onChange, onUploaded }: {
   }
 
   return (
-    <Panel tag="the first is the cover" title="Screenshots">
+    <Panel title="Screenshots">
       <div
         onDragOver={(e) => { e.preventDefault(); setOver(true); }}
         onDragLeave={() => setOver(false)}
         onDrop={(e) => { e.preventDefault(); setOver(false); upload(Array.from(e.dataTransfer.files)); }}
-        className={`grid place-items-center rounded-xl border border-dashed p-6 text-center ${over ? 'border-cobalt bg-cobalt-soft' : 'border-ink/10'}`}
+        className={`grid place-items-center rounded-tl-[20px] border-2 border-dashed p-6 text-center ${over ? 'border-cobalt bg-cobalt-soft' : 'border-cobalt/40'}`}
       >
         <PhotoIcon className="h-7 w-7 text-muted" aria-hidden />
         <p className="mt-2 text-sm">
@@ -447,11 +447,11 @@ function Screenshots({ item, form, onChange, onUploaded }: {
       {images.length > 0 && (
         <ol className="mt-4 grid gap-4 sm:grid-cols-2">
           {images.map((image, index) => (
-            <li key={image.url} className="rounded-xl border border-ink/10 p-2">
-              <div className="relative aspect-[16/10] overflow-hidden rounded-lg bg-paper">
+            <li key={image.url} className="rounded-tl-[20px] p-2 bg-grid/50">
+              <div className="relative aspect-[16/10] overflow-hidden rounded-tl-[16px] bg-paper">
                 {/* eslint-disable-next-line @next/next/no-img-element -- an admin preview from Cloudinary */}
                 <img src={image.url} alt="" className="h-full w-full object-cover object-top" />
-                {index === 0 && <span className="absolute left-2 top-2 rounded-full bg-ink px-2 py-0.5 font-mono text-[10px] uppercase tracking-label text-paper">Cover</span>}
+                {index === 0 && <span className="absolute left-2 top-2 rounded-full bg-ink px-2 py-0.5 text-xs text-paper">Cover</span>}
               </div>
               <label htmlFor={`p-alt-${index}`} className="sr-only">Describe screenshot {index + 1}</label>
               <input id={`p-alt-${index}`} value={image.alt} maxLength={200} placeholder="Describe it: Home page with the order button"

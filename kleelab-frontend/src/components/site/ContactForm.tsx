@@ -1,9 +1,9 @@
 'use client';
 
-import { useState } from 'react';
-import { CheckIcon } from '@heroicons/react/24/outline';
+import { useEffect, useState } from 'react';
 import { budgets, projectTypes } from '@/content/site';
 import { apiService } from '@/services/api';
+import { NEED_KEY } from '@/components/site/NeedForm';
 import { Button } from '@/components/ui/Button';
 
 type Budget = (typeof budgets)[number]['value'] | 'own';
@@ -27,6 +27,18 @@ export function ContactForm() {
   const [website, setWebsite] = useState('');
   const [state, setState] = useState<'idle' | 'sending' | 'sent'>('idle');
   const [error, setError] = useState<string | null>(null);
+
+  // Carry over what was typed on the line at the foot of another page.
+  useEffect(() => {
+    try {
+      const need = sessionStorage.getItem(NEED_KEY);
+      if (!need) return;
+      sessionStorage.removeItem(NEED_KEY);
+      queueMicrotask(() => setMessage((was) => was || need));
+    } catch {
+      // Storage is off: start with an empty form.
+    }
+  }, []);
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -57,13 +69,10 @@ export function ContactForm() {
 
   if (state === 'sent') {
     return (
-      <div className="card relative p-8 shadow-block">
-        <span className="stamp absolute right-5 top-5">Received</span>
-        <span className="grid h-12 w-12 place-items-center rounded-full bg-sun">
-          <CheckIcon className="h-6 w-6" />
-        </span>
-        <h2 className="mt-5 font-display text-3xl font-extrabold tracking-tight">Thanks, we have it.</h2>
-        <p className="mt-3 max-w-md leading-relaxed text-muted">
+      <div>
+        <span aria-hidden className="block h-2.5 w-24 rounded-full bg-cobalt" />
+        <h2 className="mt-8 font-display text-[length:var(--t-2)] font-semibold tracking-[-0.035em]">Thanks, we have it.</h2>
+        <p className="mt-4 max-w-[46ch] text-lg leading-relaxed text-[var(--soft)]">
           Someone from the team will reply within one working day to set up a short first call. No sales script,
           just questions about what you need.
         </p>
@@ -72,8 +81,7 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={submit} className="card relative grid gap-5 p-6 shadow-block sm:p-8" noValidate>
-      <div className="dim">enquiry form</div>
+    <form onSubmit={submit} className="grid content-start gap-9" noValidate>
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor="c-name" className="label">Your name</label>
@@ -99,8 +107,8 @@ export function ContactForm() {
               onClick={() => setProjectType(type)}
               className={
                 projectType === type
-                  ? 'rounded-full border-[1.5px] border-ink bg-ink px-3.5 py-1.5 text-sm text-paper'
-                  : 'rounded-full border-[1.5px] border-line bg-white px-3.5 py-1.5 text-sm hover:border-ink'
+                  ? 'rounded-full bg-cobalt px-4 py-2 text-sm font-semibold text-white'
+                  : 'rounded-full bg-grid px-4 py-2 text-sm font-semibold transition-colors hover:bg-ink hover:text-paper'
               }
             >
               {type}
@@ -136,8 +144,8 @@ export function ContactForm() {
               onClick={() => setBudget(option.value)}
               className={
                 budget === option.value
-                  ? 'rounded-full border-[1.5px] border-ink bg-sun px-3.5 py-1.5 text-sm'
-                  : 'rounded-full border-[1.5px] border-line bg-white px-3.5 py-1.5 text-sm hover:border-ink'
+                  ? 'rounded-full bg-cobalt px-4 py-2 text-sm font-semibold text-white'
+                  : 'rounded-full bg-grid px-4 py-2 text-sm font-semibold transition-colors hover:bg-ink hover:text-paper'
               }
             >
               {option.label}
@@ -149,21 +157,21 @@ export function ContactForm() {
             onClick={() => setBudget('own')}
             className={
               budget === 'own'
-                ? 'rounded-full border-[1.5px] border-ink bg-sun px-3.5 py-1.5 text-sm'
-                : 'rounded-full border-[1.5px] border-dashed border-cobalt bg-cobalt-soft px-3.5 py-1.5 text-sm text-cobalt hover:border-solid'
+                ? 'rounded-full bg-cobalt px-4 py-2 text-sm font-semibold text-white'
+                : 'rounded-full bg-grid px-4 py-2 text-sm font-semibold transition-colors hover:bg-ink hover:text-paper'
             }
           >
-            + Type my own budget
+            Type my own budget
           </button>
         </div>
         {budget === 'own' && (
           <div className="mt-3 max-w-xs">
             <label htmlFor="c-budget" className="sr-only">Your budget in naira</label>
             <div className="relative">
-              <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 font-semibold text-ink">₦</span>
+              <span className="pointer-events-none absolute left-1 top-1/2 -translate-y-1/2 font-semibold text-ink">₦</span>
               <input
                 id="c-budget"
-                className="field pl-9"
+                className="field pl-7"
                 inputMode="numeric"
                 autoFocus
                 placeholder="e.g. 750,000"
@@ -194,7 +202,7 @@ export function ContactForm() {
         <Button type="submit" size="lg" disabled={state === 'sending'}>
           {state === 'sending' ? 'Sending…' : 'Send enquiry'}
         </Button>
-        <p className="font-mono text-[11px] uppercase tracking-label text-muted">Reply within one working day</p>
+        <p className="text-xs text-muted">Reply within one working day</p>
       </div>
     </form>
   );

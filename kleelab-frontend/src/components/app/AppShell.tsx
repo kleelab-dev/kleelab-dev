@@ -71,7 +71,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   if (state.kind === 'loading') {
     return (
       <main className="grid min-h-screen place-items-center bg-paper">
-        <p role="status" className="font-mono text-[11px] uppercase tracking-label text-muted">
+        <p role="status" className="text-xs text-muted">
           <span className="kl-dot mr-2 inline-block h-2 w-2 rounded-full bg-cobalt" />
           Loading your dashboard
         </p>
@@ -83,7 +83,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     return (
       <main className="grid min-h-screen place-items-center bg-paper px-4 sm:px-5">
         <div role="alert" className="card max-w-md p-7 text-center">
-          <p className="font-display text-2xl font-extrabold">We could not load your account</p>
+          <p className="font-display text-2xl font-semibold">We could not load your account</p>
           <p className="mt-2 text-sm text-muted">{state.message}</p>
           <button
             type="button"
@@ -108,20 +108,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <a href="#main" className="skip-link">
           Skip to content
         </a>
-        {/* The blueprint grid runs out from under the header and fades into the paper. */}
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[420px] [background-image:linear-gradient(rgba(35,64,232,0.07)_1px,transparent_1px),linear-gradient(90deg,rgba(35,64,232,0.07)_1px,transparent_1px)] [background-size:48px_48px] [mask-image:linear-gradient(to_bottom,#000,transparent)]"
-        />
         <header className="on-ink sticky top-0 z-30 bg-prussian-deep text-chalk">
-          <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
-            <div className="absolute inset-0 opacity-60 [background-image:linear-gradient(rgba(127,156,255,0.12)_1px,transparent_1px),linear-gradient(90deg,rgba(127,156,255,0.12)_1px,transparent_1px)] [background-size:48px_48px]"
-            />
-            <div className="absolute -top-24 right-0 h-48 w-96 rounded-full bg-cobalt/40 blur-[80px]" />
-          </div>
           <div className="relative mx-auto flex max-w-content items-center gap-3 px-4 py-3 sm:gap-6 sm:px-5">
             <Link href="/dashboard" className="shrink-0 no-underline" aria-label="Dashboard home">
-              <Logo inverted />
+              <Logo tone="navy" className="h-[26px]" />
             </Link>
             <nav className="flex min-w-0 flex-1 items-center gap-1" aria-label="Dashboard">
               <NavLink href="/dashboard" current={onProjects}>
@@ -192,7 +182,7 @@ function AccountMenu({ user, onSignOut }: { user: User; onSignOut: () => void })
     };
   }, [open]);
 
-  const item = 'flex min-h-11 w-full items-center rounded-lg px-3 text-left text-sm font-medium text-ink no-underline hover:bg-ink/5';
+  const item = 'flex min-h-11 w-full items-center rounded-full px-3 text-left text-sm font-medium text-ink no-underline hover:bg-ink/5';
 
   return (
     <div ref={root} className="relative shrink-0">
@@ -203,13 +193,13 @@ function AccountMenu({ user, onSignOut }: { user: User; onSignOut: () => void })
         aria-expanded={open}
         aria-controls={menuId}
         onClick={() => setOpen((value) => !value)}
-        className="grid h-11 w-11 place-items-center rounded-full bg-chalk/10 font-mono text-xs font-semibold text-chalk ring-1 ring-inset ring-chalk/20 transition-colors hover:bg-chalk/20"
+        className="grid h-11 w-11 place-items-center rounded-full bg-chalk/10 tabular-nums text-xs font-semibold text-chalk transition-colors hover:bg-chalk/20"
       >
         <span aria-hidden>{initials(user)}</span>
         <span className="sr-only">Account menu</span>
       </button>
       {open && (
-        <div id={menuId} className="absolute right-0 top-full mt-2 w-64 max-w-[calc(100vw-2rem)] rounded-2xl border border-ink/10 bg-white p-2 text-ink shadow-block">
+        <div id={menuId} className="absolute right-0 top-full mt-2 w-64 max-w-[calc(100vw-2rem)] rounded-tl-[24px] bg-white p-2 text-ink shadow-block">
           <div className="border-b border-ink/10 px-3 pb-3 pt-2">
             {user.full_name && <p className="truncate text-sm font-semibold">{user.full_name}</p>}
             <p className="truncate text-xs text-muted">{user.email}</p>

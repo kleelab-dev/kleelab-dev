@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { studio } from '@/content/site';
 import { AskButton } from '@/components/site/AskButton';
 import { ContactForm } from '@/components/site/ContactForm';
-import { PageHero } from '@/components/site/Section';
+import { PageHero, Section } from '@/components/site/Section';
 import { QuoteMock } from '@/components/site/QuoteMock';
 import { StepRail } from '@/components/site/StepRail';
 import { ButtonLink } from '@/components/ui/Button';
@@ -21,57 +21,44 @@ const NEXT_STEPS = [
   'We email you a link to choose a password, and your project dashboard is ready the same day. There is nothing to sign up for.',
 ];
 
+const ASIDE = 'font-display text-[length:var(--t-2)] font-semibold leading-none tracking-[-0.035em]';
+
 export default function ContactPage() {
   return (
     <>
       <PageHero
-        tag="Start a project"
-        title={
-          <>
-            Let’s get <span className="mark">started.</span>
-          </>
-        }
+        title="Let’s get started."
         intro="A few lines is plenty. Tell us what you are hoping to build and we will take it from there."
       />
-      <section className="px-5 pb-24 sm:px-8">
-        <div className="mx-auto grid max-w-content gap-12 lg:grid-cols-[1.4fr_1fr]">
+      <Section tone="white">
+        <div className="grid gap-x-[clamp(40px,7vw,130px)] gap-y-20 lg:grid-cols-[1.35fr_1fr]">
           <ContactForm />
-          <aside className="grid content-start gap-8">
+          <aside className="grid content-start gap-14">
             <div>
-              <p className="tag">What happens next</p>
-              <StepRail steps={NEXT_STEPS} stamp="Dashboard ready" className="mt-5" />
+              <h2 className={ASIDE}>What happens next</h2>
+              <StepRail steps={NEXT_STEPS} className="mt-7" />
             </div>
-            <div className="overflow-x-clip px-1 pb-2 pt-4">
-              <QuoteMock size="sm" />
-            </div>
-            <div className="rounded-2xl border-[1.5px] border-ink bg-sun-soft p-6">
-              <p className="tag">Rather talk first?</p>
-              <p className="mt-3 leading-relaxed text-muted">
-                Skip the form and pick a time for a free 30-minute call with the team.
-              </p>
-              <ButtonLink href="/book" variant="sun" className="mt-4">
-                Book a free call
-              </ButtonLink>
-            </div>
-            <div className="rounded-2xl border-[1.5px] border-dashed border-ink p-6">
-              <p className="tag">Rather just ask?</p>
-              <p className="mt-3 leading-relaxed text-muted">
-                The assistant can answer questions about how we work right now, and pass you to the team when you are
-                ready.
-              </p>
-              <AskButton className="mt-4" variant="sun">
-                Open the chat
-              </AskButton>
-            </div>
+            <QuoteMock size="sm" />
             <div>
-              <p className="tag">Email</p>
-              <a href={`mailto:${studio.email}`} className="mt-3 block w-fit break-all font-display text-lg font-bold text-cobalt underline-offset-4 hover:underline sm:text-xl">
+              <h2 className={ASIDE}>Rather talk first?</h2>
+              <p className="mt-3 text-lg leading-relaxed text-[var(--soft)]">
+                Skip the form and pick a time for a free 30-minute call with the team. Or ask the assistant how we work right now;
+                it can pass you to the team when you are ready.
+              </p>
+              <div className="mt-6 flex flex-wrap items-center gap-3">
+                <ButtonLink href="/book">Book a free call</ButtonLink>
+                <AskButton variant="secondary">Open the chat</AskButton>
+              </div>
+            </div>
+            <p className="text-lg">
+              Or email{' '}
+              <a href={`mailto:${studio.email}`} className="txt break-all">
                 {studio.email}
               </a>
-            </div>
+            </p>
           </aside>
         </div>
-      </section>
+      </Section>
     </>
   );
 }

@@ -28,8 +28,7 @@ export default function DashboardPage() {
 
   return (
     <div>
-      <p className="tag">your dashboard</p>
-      <h1 className="mt-2 break-words font-display text-4xl font-extrabold tracking-tightest sm:text-5xl">
+      <h1 className="break-words font-display text-4xl font-semibold leading-none sm:text-6xl">
         {firstName ? `Hello, ${firstName}.` : 'Hello.'}
       </h1>
       <p className="mt-3 max-w-measure text-muted">
@@ -99,8 +98,7 @@ const NEXT_STEPS = [
 function NoProjects() {
   return (
     <section className="card max-w-2xl p-6 sm:p-7" aria-labelledby="no-projects">
-      <p className="tag">nothing here yet</p>
-      <h2 id="no-projects" className="mt-1 font-display text-2xl font-extrabold">
+      <h2 id="no-projects" className="font-display text-2xl font-semibold">
         No projects yet
       </h2>
       <p className="mt-2 text-sm leading-6 text-muted">
@@ -110,7 +108,7 @@ function NoProjects() {
       <ol className="mt-6 grid gap-4">
         {NEXT_STEPS.map((step, index) => (
           <li key={step.title} className="flex gap-3">
-            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-cobalt-soft font-mono text-xs font-semibold text-cobalt">
+            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-cobalt-soft tabular-nums text-xs font-semibold text-cobalt">
               {String(index + 1).padStart(2, '0')}
             </span>
             <div className="min-w-0 pt-0.5">

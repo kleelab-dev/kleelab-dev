@@ -14,7 +14,7 @@ export function AskButton({
 }: {
   question?: string;
   children?: React.ReactNode;
-  variant?: 'primary' | 'secondary' | 'sun' | 'ghost';
+  variant?: 'primary' | 'secondary' | 'sun' | 'paper' | 'ghost';
   size?: 'sm' | 'md' | 'lg';
   className?: string;
 }) {

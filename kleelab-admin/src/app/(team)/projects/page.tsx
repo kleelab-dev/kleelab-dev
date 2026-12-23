@@ -23,7 +23,7 @@ const FILTERS: { value: ProjectStatus | 'all'; label: string }[] = [
 
 export default function ProjectsPage() {
   return (
-    <Suspense fallback={<p className="font-mono text-[11px] uppercase tracking-label text-muted">Loading…</p>}>
+    <Suspense fallback={<p className="text-xs text-muted">Loading…</p>}>
       <Projects />
     </Suspense>
   );
@@ -83,8 +83,7 @@ function Projects() {
     <div>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="tag">team</p>
-          <h1 className="mt-2 font-display text-4xl font-extrabold tracking-tightest sm:text-5xl">Projects</h1>
+          <h1 className="font-display text-4xl font-semibold leading-none sm:text-6xl">Projects</h1>
         </div>
         <Button onClick={() => setCreating((v) => !v)} variant={creating ? 'secondary' : 'primary'}>
           {creating ? 'Close' : 'New project'}
@@ -108,7 +107,7 @@ function Projects() {
               type="button"
               aria-pressed={filter === f.value}
               onClick={() => setFilter(f.value)}
-              className={clsx('rounded-full px-3.5 py-1.5 text-sm', filter === f.value ? 'bg-ink text-paper' : 'border border-ink/10 bg-white hover:border-ink')}
+              className={clsx('rounded-full px-3.5 py-1.5 text-sm', filter === f.value ? 'bg-ink text-paper' : 'bg-white hover:bg-grid')}
             >
               {f.label}
             </button>
@@ -118,7 +117,7 @@ function Projects() {
           type="button"
           aria-pressed={mine}
           onClick={() => setMine((v) => !v)}
-          className={clsx('rounded-full px-3.5 py-1.5 text-sm', mine ? 'bg-cobalt text-white' : 'border border-ink/10 bg-white hover:border-ink')}
+          className={clsx('rounded-full px-3.5 py-1.5 text-sm', mine ? 'bg-cobalt text-white' : 'bg-white hover:bg-grid')}
         >
           Only mine
         </button>
@@ -202,9 +201,9 @@ function CreateProject({ lead, staff, defaultOwner }: { lead: Lead | null; staff
   }
 
   return (
-    <Panel tag={lead ? 'from an enquiry' : 'new project'} title="Start a client project" className="mt-8 shadow-block">
+    <Panel note={lead ? 'From an enquiry' : undefined} title="Start a client project" className="mt-8">
       {lead && (
-        <p className="mb-4 rounded-xl bg-paper p-3 text-sm text-muted">
+        <p className="mb-4 rounded-tl-[20px] bg-paper p-3 text-sm text-muted">
           Filled in from the enquiry by <strong className="text-ink">{lead.name || lead.email}</strong>. The enquiry is marked as &ldquo;Became a client&rdquo; when you create the project.
         </p>
       )}

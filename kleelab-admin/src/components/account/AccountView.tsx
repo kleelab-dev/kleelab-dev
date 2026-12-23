@@ -47,36 +47,34 @@ export function AccountView() {
 
   return (
     <div>
-      <p className="tag">you</p>
-      <h1 className="mt-2 font-display text-4xl font-extrabold tracking-tightest sm:text-5xl">Your account</h1>
+      <h1 className="font-display text-4xl font-semibold leading-none sm:text-6xl">Your account</h1>
       <p className="mt-3 text-muted">How you sign in to the team dashboard, and which emails you get.</p>
 
       <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_2fr]">
-        <Panel tag="details" title={user.full_name || 'No name yet'} className="self-start">
+        <Panel title={user.full_name || 'No name yet'} className="self-start">
           <dl className="grid gap-3 text-sm">
             <div>
-              <dt className="font-mono text-[10px] uppercase tracking-label text-muted">Email</dt>
+              <dt className="text-xs text-muted">Email</dt>
               <dd className="mt-0.5 break-all">{user.email}</dd>
             </div>
             <div>
-              <dt className="font-mono text-[10px] uppercase tracking-label text-muted">On the team since</dt>
+              <dt className="text-xs text-muted">On the team since</dt>
               <dd className="mt-0.5">{formatDate(user.created_at)}</dd>
             </div>
           </dl>
           <p className="mt-4 text-xs text-muted">To change your password, sign out and use “Forgot it?” on the sign-in page.</p>
         </Panel>
 
-        <Panel tag="emails" title="Emails you get" className="self-start lg:order-last lg:col-span-2">
+        <Panel title="Emails you get" className="self-start lg:order-last lg:col-span-2">
           <EmailChoices />
         </Panel>
 
         <Panel
-          tag="security"
           title="Two-step sign-in"
           action={status && <Pill tone={status.enabled ? 'bg-mint text-ink' : 'bg-sun text-ink'}>{status.enabled ? 'On' : 'Off'}</Pill>}
         >
           {notice && (
-            <p role="status" className="mb-4 flex items-center gap-2 rounded-xl bg-mint p-3 text-sm">
+            <p role="status" className="mb-4 flex items-center gap-2 rounded-tl-[20px] bg-mint p-3 text-sm">
               <CheckCircleIcon className="h-5 w-5 shrink-0" aria-hidden />
               {notice}
             </p>
@@ -133,7 +131,7 @@ function SetUp({ step, setStep, onEnabled }: { step: Step; setStep: (s: Step) =>
   if (step.kind === 'scan') return <ScanForm setup={step.setup} onCancel={() => setStep({ kind: 'idle' })} onEnabled={onEnabled} />;
   return (
     <div>
-      <div className="flex gap-3 rounded-xl bg-sun-soft p-4 text-sm">
+      <div className="flex gap-3 rounded-tl-[20px] bg-sun-soft p-4 text-sm">
         <ShieldCheckIcon className="h-6 w-6 shrink-0" aria-hidden />
         <p>
           Two-step sign-in asks for a code from an app on your phone as well as your password, so a leaked password alone cannot get anyone into
@@ -197,7 +195,7 @@ function CodeInput({ id, value, onChange, label = 'Code from the app', allowReco
         autoCapitalize="off"
         spellCheck={false}
         placeholder={allowRecovery ? '123456 or xxxx-xxxx' : '123456'}
-        className="field max-w-[14rem] font-mono tracking-[0.2em]"
+        className="field max-w-[14rem] tabular-nums"
       />
     </div>
   );
@@ -227,7 +225,7 @@ function ScanForm({ setup, onCancel, onEnabled }: { setup: TwoStepSetup; onCance
   return (
     <form onSubmit={submit} className="grid gap-5 sm:grid-cols-[auto_1fr]" noValidate>
       {/* eslint-disable-next-line @next/next/no-img-element -- a data URI from the API, not a static asset */}
-      <img src={setup.qr_svg} alt="QR code to scan with your authenticator app" width={176} height={176} className="h-44 w-44 rounded-xl border border-ink/15 bg-white p-2" />
+      <img src={setup.qr_svg} alt="QR code to scan with your authenticator app" width={176} height={176} className="h-44 w-44 rounded-tl-[20px] bg-grid/50 p-2" />
       <div className="grid content-start gap-3 text-sm">
         <ol className="list-decimal space-y-1 pl-5">
           <li>Open your authenticator app and add an account.</li>
@@ -235,8 +233,8 @@ function ScanForm({ setup, onCancel, onEnabled }: { setup: TwoStepSetup; onCance
           <li>Type the 6-digit code the app shows.</li>
         </ol>
         <div>
-          <p className="font-mono text-[10px] uppercase tracking-label text-muted">Key</p>
-          <p className="mt-0.5 select-all break-all font-mono text-sm">{grouped}</p>
+          <p className="text-xs text-muted">Key</p>
+          <p className="mt-0.5 select-all break-all tabular-nums text-sm">{grouped}</p>
         </div>
         <CodeInput id="enable-code" value={code} onChange={setCode} />
         {error && <p role="alert" className="text-danger">{error}</p>}
@@ -282,7 +280,7 @@ function RecoveryCodes({ codes, fresh, onDone }: { codes: string[]; fresh: boole
         {fresh ? 'If you lose your phone, ' : 'Your old codes have stopped working. If you lose your phone, '}
         one of these codes signs you in instead. Each works once. <strong className="text-ink">This is the only time they are shown.</strong>
       </p>
-      <ul className="mt-4 grid grid-cols-2 gap-2 rounded-xl border border-ink/15 bg-white p-4 font-mono text-sm sm:grid-cols-5">
+      <ul className="mt-4 grid grid-cols-2 gap-2 rounded-tl-[20px] bg-grid/50 p-4 tabular-nums text-sm sm:grid-cols-5">
         {codes.map((code) => (
           <li key={code} className="select-all">{code}</li>
         ))}
@@ -363,11 +361,11 @@ function Enabled({
     <div>
       <dl className="grid gap-3 text-sm sm:grid-cols-2">
         <div>
-          <dt className="font-mono text-[10px] uppercase tracking-label text-muted">On since</dt>
+          <dt className="text-xs text-muted">On since</dt>
           <dd className="mt-0.5">{formatDate(status.enabled_at)}</dd>
         </div>
         <div>
-          <dt className="font-mono text-[10px] uppercase tracking-label text-muted">Recovery codes left</dt>
+          <dt className="text-xs text-muted">Recovery codes left</dt>
           <dd className={low ? 'mt-0.5 font-semibold text-danger' : 'mt-0.5'}>
             {status.recovery_codes_left} of 10{low && ' · make new ones soon'}
           </dd>

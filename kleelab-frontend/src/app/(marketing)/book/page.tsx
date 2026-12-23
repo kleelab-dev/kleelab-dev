@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { BookCall } from '@/components/call/BookCall';
-import { PageHero } from '@/components/site/Section';
+import { PageHero, Section } from '@/components/site/Section';
 import { StepRail } from '@/components/site/StepRail';
 
 export const metadata: Metadata = {
@@ -17,38 +17,35 @@ const ON_THE_CALL = [
   'Afterwards we send a written plan with dates and a fixed price.',
 ];
 
+const ASIDE = 'font-display text-[length:var(--t-2)] font-semibold leading-none tracking-[-0.035em]';
+
 export default function BookPage() {
   return (
     <>
       <PageHero
-        tag="Free first call"
-        title={
-          <>
-            Let’s <span className="mark">talk it through.</span>
-          </>
-        }
+        title="Let’s talk it through."
         intro="Thirty minutes with the people who would build it. Pick a time that suits you; we send the details by email."
       />
-      <section className="px-5 pb-24 sm:px-8">
-        <div className="mx-auto grid max-w-content gap-12 lg:grid-cols-[1.4fr_1fr]">
+      <Section tone="white">
+        <div className="grid gap-x-[clamp(40px,7vw,130px)] gap-y-20 lg:grid-cols-[1.35fr_1fr]">
           <BookCall />
-          <aside className="grid content-start gap-8">
+          <aside className="grid content-start gap-14">
             <div>
-              <p className="tag">What we cover</p>
-              <StepRail steps={ON_THE_CALL} stamp="In writing" className="mt-5" />
+              <h2 className={ASIDE}>What we cover</h2>
+              <StepRail steps={ON_THE_CALL} className="mt-7" />
             </div>
-            <div className="rounded-2xl border-[1.5px] border-dashed border-ink p-6">
-              <p className="tag">Rather write it down?</p>
-              <p className="mt-3 leading-relaxed text-muted">
+            <div>
+              <h2 className={ASIDE}>Rather write it down?</h2>
+              <p className="mt-3 text-lg leading-relaxed text-[var(--soft)]">
                 Send us a few lines instead and we will reply within one working day.
               </p>
-              <Link href="/contact" className="mt-4 inline-block font-semibold text-cobalt underline-offset-4 hover:underline">
+              <Link href="/contact" className="txt mt-5 inline-block">
                 Send an enquiry
               </Link>
             </div>
           </aside>
         </div>
-      </section>
+      </Section>
     </>
   );
 }

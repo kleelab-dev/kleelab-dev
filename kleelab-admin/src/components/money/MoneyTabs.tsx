@@ -23,7 +23,7 @@ export function MoneyTabs({ contactId }: { contactId?: string }) {
           const current = tab.href === '/money' ? pathname === '/money' || pathname.startsWith('/money/offline') : pathname.startsWith(tab.href);
           const style = clsx(
             'inline-flex min-h-10 items-center rounded-full px-3.5 py-1.5 text-sm no-underline',
-            current ? 'bg-ink text-paper' : 'border border-ink/10 bg-white text-ink hover:border-ink',
+            current ? 'bg-ink text-paper' : 'bg-white text-ink hover:bg-grid',
           );
           // The page you are on is marked, not linked to itself.
           if (pathname === tab.href) {

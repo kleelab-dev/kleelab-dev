@@ -19,7 +19,7 @@ export function CarePlanCard({ plan }: { plan: CarePlan }) {
         <span className="text-sm font-semibold">{plan.name}</span>
         {paused && <Pill tone="bg-sun-soft text-ink">Paused</Pill>}
       </div>
-      <p className="font-display text-2xl font-extrabold">
+      <p className="font-display text-2xl font-semibold">
         {formatMoney(plan.amount_cents, plan.currency)}
         <span className="ml-1 text-sm font-normal text-muted">{plan.interval === 'year' ? 'a year' : 'a month'}</span>
       </p>

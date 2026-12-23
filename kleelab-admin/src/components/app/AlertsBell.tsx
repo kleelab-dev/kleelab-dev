@@ -145,7 +145,7 @@ export function AlertsBell() {
         <BellIcon className="h-5 w-5" aria-hidden />
         {unread > 0 && (
           <span
-            className="absolute -right-1.5 -top-1.5 grid h-[18px] min-w-[18px] place-items-center rounded-full border-2 border-prussian-deep bg-danger px-1 font-mono text-[10px] font-semibold leading-none text-white"
+            className="absolute -right-1.5 -top-1.5 grid h-[18px] min-w-[18px] place-items-center rounded-full border-2 border-prussian-deep bg-danger px-1 tabular-nums text-xs font-semibold leading-none text-white"
             aria-hidden
           >
             {count}
@@ -160,7 +160,7 @@ export function AlertsBell() {
           className="card absolute inset-x-4 top-full z-40 mt-2 flex text-ink max-h-[min(32rem,75vh)] flex-col overflow-hidden shadow-block sm:inset-x-auto sm:right-0 sm:w-96"
         >
           <div className="flex items-center justify-between gap-3 border-b border-ink/10 px-4 py-3">
-            <p className="font-mono text-[11px] uppercase tracking-label text-muted">Alerts</p>
+            <p className="text-xs text-muted">Alerts</p>
             <button
               type="button"
               onClick={() => markSeen(true)}
@@ -195,7 +195,7 @@ export function AlertsBell() {
                       href={alertHref(alert)}
                       onClick={() => setOpen(false)}
                       className={clsx(
-                        'flex gap-3 rounded-lg px-3 py-2.5 text-ink no-underline hover:bg-ink/5',
+                        'flex gap-3 rounded-full px-3 py-2.5 text-ink no-underline hover:bg-ink/5',
                         alert.unread && 'bg-cobalt-soft hover:bg-cobalt-soft/70',
                       )}
                     >

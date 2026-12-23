@@ -19,7 +19,7 @@ export function Skeleton({ rows = 3, className, card = true }: { rows?: number; 
 /** What an empty list says, with an optional next step. */
 export function EmptyState({ title, children, action, className }: { title: string; children?: React.ReactNode; action?: React.ReactNode; className?: string }) {
   return (
-    <div className={clsx('rounded-2xl border border-dashed border-ink/15 bg-white/60 px-5 py-8 text-center', className)}>
+    <div className={clsx('rounded-tl-[20px] bg-grid/50 px-5 py-8 text-center', className)}>
       <p className="font-semibold text-ink">{title}</p>
       {children && <p className="mx-auto mt-1 max-w-md text-sm text-muted">{children}</p>}
       {action && <div className="mt-4 flex justify-center">{action}</div>}
@@ -30,7 +30,7 @@ export function EmptyState({ title, children, action, className }: { title: stri
 /** A failed load, with a way to try again without reloading the page. */
 export function ErrorState({ message, onRetry, className }: { message: string; onRetry?: () => void; className?: string }) {
   return (
-    <div role="alert" className={clsx('flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl bg-danger-soft p-4 text-sm text-danger', className)}>
+    <div role="alert" className={clsx('flex flex-wrap items-center gap-x-4 gap-y-2 rounded-tl-[20px] bg-danger-soft p-4 text-sm text-danger', className)}>
       <span className="min-w-0 flex-1">{message}</span>
       {onRetry && (
         <button type="button" onClick={onRetry} className="font-semibold underline underline-offset-2">

@@ -31,9 +31,9 @@ export function OfflineInvoiceRow({ invoice, onError }: { invoice: OfflineMoneyI
   return (
     <li className="grid gap-x-4 gap-y-2 px-4 py-4 sm:px-5 md:grid-cols-[minmax(0,1.5fr)_minmax(0,1.2fr)_9rem_8.5rem_auto] md:items-center">
       <div className="min-w-0">
-        <p className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] uppercase tracking-label text-cobalt">
+        <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-cobalt">
           {invoice.number}
-          <span className="rounded-full border border-ink bg-sun-soft px-2 py-px text-[10px] font-semibold text-ink">Offline</span>
+          <span className="rounded-full bg-sun-soft px-2 py-px text-xs font-semibold text-ink">Offline</span>
         </p>
         <Link href={`/money/offline/${invoice.id}`} className="block truncate text-sm font-semibold text-ink no-underline hover:text-cobalt">
           {invoice.title}
@@ -46,7 +46,7 @@ export function OfflineInvoiceRow({ invoice, onError }: { invoice: OfflineMoneyI
         {invoice.client_company && <p className="truncate text-muted">{invoice.client_company}</p>}
       </div>
       <div className="md:text-right">
-        <p className={clsx('font-display text-lg font-extrabold', invoice.status === 'cancelled' && 'text-muted line-through')}>
+        <p className={clsx('font-display text-lg font-semibold', invoice.status === 'cancelled' && 'text-muted line-through')}>
           {formatMoney(invoice.amount_cents, invoice.currency)}
         </p>
         {invoice.status === 'part_paid' && <p className="text-xs text-muted">{formatMoney(invoice.balance_cents, invoice.currency)} left</p>}
@@ -69,7 +69,7 @@ export function OfflineInvoiceRow({ invoice, onError }: { invoice: OfflineMoneyI
         {open && invoice.balance_cents > 0 && (
           <Link
             href={`/money/offline/${invoice.id}?pay=1`}
-            className="inline-flex min-h-10 items-center gap-1 rounded-full border border-ink/20 px-3 py-1 text-xs font-semibold text-ink no-underline hover:bg-ink hover:text-paper"
+            className="inline-flex min-h-10 items-center gap-1 rounded-full bg-grid px-3 py-1 text-xs font-semibold text-ink no-underline hover:bg-ink hover:text-paper"
             aria-label={`Record a payment on ${invoice.number}`}
           >
             <BanknotesIcon className="h-3.5 w-3.5" aria-hidden />
@@ -80,7 +80,7 @@ export function OfflineInvoiceRow({ invoice, onError }: { invoice: OfflineMoneyI
           type="button"
           onClick={pdf}
           disabled={busy}
-          className="inline-flex min-h-10 items-center gap-1 rounded-full border border-ink/10 px-3 py-1 text-xs font-semibold hover:border-ink disabled:opacity-50"
+          className="inline-flex min-h-10 items-center gap-1 rounded-full bg-grid px-3 py-1 text-xs font-semibold hover:border-ink disabled:opacity-50"
           aria-label={`Download ${invoice.number} as a PDF`}
         >
           <ArrowDownTrayIcon className="h-3.5 w-3.5" aria-hidden />

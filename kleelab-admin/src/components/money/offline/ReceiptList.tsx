@@ -91,7 +91,7 @@ export function ReceiptList({ contactId }: { contactId?: string } = {}) {
                 setReceipts(null);
                 setLimit(PAGE);
               }}
-              className={clsx('inline-flex min-h-10 items-center rounded-full px-3.5 py-1.5 text-sm', kind === value ? 'bg-ink text-paper' : 'border border-ink/10 bg-white hover:border-ink')}
+              className={clsx('inline-flex min-h-10 items-center rounded-full px-3.5 py-1.5 text-sm', kind === value ? 'bg-ink text-paper' : 'bg-white hover:bg-grid')}
             >
               {label}
             </button>
@@ -141,7 +141,7 @@ export function ReceiptList({ contactId }: { contactId?: string } = {}) {
           </EmptyState>
         ) : (
           <>
-            <ul className="divide-y divide-ink/10 rounded-2xl border border-ink/10 bg-white">
+            <ul className="divide-y divide-ink/10 rounded-tl-[20px] bg-grid/50">
               {shown.slice(0, limit).map((receipt) => {
                 const voided = Boolean(receipt.voided_at);
                 return (
@@ -149,7 +149,7 @@ export function ReceiptList({ contactId }: { contactId?: string } = {}) {
                     <div className={clsx('min-w-0 flex-1 basis-56', voided && 'text-muted')}>
                       <p className={clsx('font-semibold', voided && 'line-through')}>
                         {receipt.number}
-                        {voided && <span className="ml-2 rounded-full bg-danger-soft px-2 py-px font-mono text-[10px] uppercase tracking-label text-danger no-underline">Void</span>}
+                        {voided && <span className="ml-2 rounded-full bg-danger-soft px-2 py-px text-xs text-danger no-underline">Void</span>}
                       </p>
                       <p className="truncate text-xs text-muted">
                         <Link href={`/money/contacts/${receipt.contact_id}`} className="text-ink underline underline-offset-2">

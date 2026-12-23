@@ -129,5 +129,5 @@ async def bill_due(db: AsyncSession, today: date | None = None) -> int:
         raised.append((project, await bill(db, plan, project, None)))
     await db.commit()
     for project, invoice in raised:
-        project_svc.notify_client(project, invoice_notice(invoice))
+        project_svc.notify_client(project, invoice_notice(invoice), about="invoice")
     return len(raised)

@@ -115,8 +115,7 @@ export function ActivityView() {
 
   return (
     <div>
-      <p className="tag">team</p>
-      <h1 className="mt-2 font-display text-4xl font-extrabold tracking-tightest sm:text-5xl">Activity</h1>
+      <h1 className="font-display text-4xl font-semibold leading-none sm:text-6xl">Activity</h1>
       <p className="mt-3 text-muted">Who changed what, and when. Clients’ messages and approvals show here too.</p>
 
       <div className="mt-8 grid gap-3 sm:flex sm:flex-wrap sm:items-end">
@@ -166,7 +165,7 @@ export function ActivityView() {
         <div className="grid gap-8">
           {days.map((day) => (
             <section key={day.label} aria-labelledby={`day-${day.label}`}>
-              <h2 id={`day-${day.label}`} className="font-mono text-[11px] uppercase tracking-label text-muted">{day.label}</h2>
+              <h2 id={`day-${day.label}`} className="text-xs text-muted">{day.label}</h2>
               <ol className="card mt-3 divide-y-[1.5px] divide-ink/10">
                 {day.events.map((event) => (
                   <li key={event.id} className="flex gap-3 px-4 py-3 sm:px-5">
@@ -182,7 +181,7 @@ export function ActivityView() {
                         </Link>
                       )}
                     </div>
-                    <time dateTime={event.created_at} className="shrink-0 font-mono text-[11px] text-muted">
+                    <time dateTime={event.created_at} className="shrink-0 tabular-nums text-xs text-muted">
                       {TIME.format(new Date(event.created_at))}
                     </time>
                   </li>

@@ -1,18 +1,11 @@
 import type { Metadata } from 'next';
-import { Instrument_Sans, JetBrains_Mono } from 'next/font/google';
+import { Familjen_Grotesk, Instrument_Sans } from 'next/font/google';
 import './globals.css';
 
-// The same type roles as the public site: Instrument Sans for headlines and body,
-// JetBrains Mono for labels. The separate display variable keeps `font-display` working.
+// The same two typefaces as the public site: Familjen Grotesk for headlines,
+// Instrument Sans for everything else.
 const sans = Instrument_Sans({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
-const display = Instrument_Sans({ subsets: ['latin'], variable: '--font-display', display: 'swap' });
-
-const mono = JetBrains_Mono({
-  subsets: ['latin'],
-  variable: '--font-mono',
-  display: 'swap',
-  weight: ['400', '500', '600'],
-});
+const display = Familjen_Grotesk({ subsets: ['latin'], variable: '--font-display', display: 'swap' });
 
 export const metadata: Metadata = {
   title: {
@@ -28,7 +21,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${display.variable} ${sans.variable} ${mono.variable}`}>
+    <html lang="en" className={`${display.variable} ${sans.variable}`}>
       <body className="font-sans">{children}</body>
     </html>
   );

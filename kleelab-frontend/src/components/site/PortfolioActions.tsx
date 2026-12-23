@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { ArrowTopRightOnSquareIcon, CheckIcon } from '@heroicons/react/24/outline';
+import { ArrowTopRightOnSquareIcon } from '@heroicons/react/24/outline';
 import { apiService } from '@/services/api';
 import { Button, buttonClass } from '@/components/ui/Button';
 
@@ -28,7 +28,7 @@ export function DemoButton({ slug, url, count }: { slug: string; url: string; co
       target="_blank"
       rel="noopener"
       onClick={() => count && apiService.portfolioEvent(slug, 'demo')}
-      className={buttonClass('sun', 'lg')}
+      className={buttonClass('paper', 'lg')}
     >
       Open live demo <ArrowTopRightOnSquareIcon className="h-4 w-4" aria-hidden />
     </a>
@@ -69,11 +69,9 @@ export function PortfolioEnquiry({ slug, title, forSale }: { slug: string; title
 
   if (state === 'sent') {
     return (
-      <div className="card relative p-7 shadow-block">
-        <span className="grid h-11 w-11 place-items-center rounded-full bg-sun">
-          <CheckIcon className="h-5 w-5" aria-hidden />
-        </span>
-        <h3 className="mt-4 font-display text-2xl font-extrabold tracking-tight">Thanks, we have it.</h3>
+      <div className="card p-8">
+        <span aria-hidden className="block h-2 w-16 rounded-full bg-cobalt" />
+        <h3 className="mt-6 font-display text-2xl font-semibold tracking-tight">Thanks, we have it.</h3>
         <p className="mt-2 leading-relaxed text-muted">
           We will reply within one working day{forSale ? ' with what we would change and an exact price' : ''}.
         </p>
@@ -82,12 +80,11 @@ export function PortfolioEnquiry({ slug, title, forSale }: { slug: string; title
   }
 
   return (
-    <form onSubmit={submit} className="card relative grid gap-4 p-6 shadow-block sm:p-7" noValidate>
-      <div className="dim">enquiry</div>
-      <h3 className="font-display text-2xl font-extrabold tracking-tight">
+    <form onSubmit={submit} className="card grid gap-5 p-7 sm:p-9" noValidate>
+      <h3 className="font-display text-2xl font-semibold tracking-tight">
         {forSale ? 'I want this site' : 'I want something like this'}
       </h3>
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-5">
         <div>
           <label htmlFor="p-name" className="label">Your name</label>
           <input id="p-name" className="field" value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" />
@@ -116,7 +113,7 @@ export function PortfolioEnquiry({ slug, title, forSale }: { slug: string; title
       <Button type="submit" size="lg" disabled={state === 'sending'}>
         {state === 'sending' ? 'Sending…' : 'Send enquiry'}
       </Button>
-      <p className="font-mono text-[11px] uppercase tracking-label text-muted">Reply within one working day</p>
+      <p className="text-xs text-muted">Reply within one working day</p>
     </form>
   );
 }

@@ -41,15 +41,15 @@ function check(label, ok, detail = '') {
  * `min` counts elements by CSS selector.
  */
 const PAGES = [
-  // The home page's own mocks were there before this change and are out of its scope,
-  // so they are counted but not held to the new "nothing readable inside" rule.
-  { path: '/', min: { 'svg.sketch': 3 }, figures: ['Example of a client dashboard', 'Example of the client dashboard'], legacy: true },
+  // The home page's dashboard example is readable text on purpose, so it is counted
+  // but not held to the "nothing readable inside" rule.
+  { path: '/', min: {}, figures: ['Example of a client dashboard'], legacy: true },
   { path: '/services', min: { 'svg.sketch': 7 }, figures: ['Example of the written plan you get'] },
   { path: '/services/website-design', min: { 'svg.sketch': 1 }, figures: [/^Example (project|of a)/] },
   { path: '/services/online-shops', min: { 'svg.sketch': 1 }, figures: [/^Example (project|of a)/] },
   { path: '/services/web-apps', min: { 'svg.sketch': 1 }, figures: [/^Example (project|of a)/] },
   { path: '/services/internal-systems', min: { 'svg.sketch': 1 }, figures: [/^Example (project|of a)/] },
-  { path: '/how-we-build', min: { 'svg[viewBox="0 0 200 112"]': 6 }, figures: [] },
+  { path: '/how-we-build', min: { 'svg.stage-sketch': 6 }, figures: [] },
   { path: '/about', min: {}, figures: ['Example: a project without and with a dashboard'] },
   { path: '/care', min: { 'svg.sketch': 3 }, figures: ['Example of a monthly care report'] },
   { path: '/contact', min: { ol: 1 }, figures: ['Example of the written plan you get'] },

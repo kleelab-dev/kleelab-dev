@@ -195,8 +195,7 @@ export function MoneyView() {
     <div>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="tag">team</p>
-          <h1 className="mt-2 font-display text-4xl font-extrabold tracking-tightest sm:text-5xl">Money</h1>
+          <h1 className="font-display text-4xl font-semibold leading-none sm:text-6xl">Money</h1>
           <p className="mt-3 text-muted">Every invoice, from projects and offline work.</p>
         </div>
         <Button type="button" variant="secondary" disabled={!shown.length} onClick={() => downloadCsv(shown)}>
@@ -228,7 +227,7 @@ export function MoneyView() {
               type="button"
               aria-pressed={filter === value}
               onClick={() => choose(value, source)}
-              className={clsx('rounded-full px-3.5 py-1.5 text-sm', filter === value ? 'bg-ink text-paper' : 'border border-ink/10 bg-white hover:border-ink')}
+              className={clsx('rounded-full px-3.5 py-1.5 text-sm', filter === value ? 'bg-ink text-paper' : 'bg-white hover:bg-grid')}
             >
               {label}
               {invoices && value !== 'all' && <span className="ml-1.5 opacity-60">{inSource.filter((i) => matches(i, value)).length}</span>}
@@ -242,7 +241,7 @@ export function MoneyView() {
               type="button"
               aria-pressed={source === value}
               onClick={() => choose(filter, value)}
-              className={clsx('rounded-full px-3.5 py-1.5 text-sm', source === value ? 'bg-cobalt text-white' : 'border border-ink/10 bg-white hover:border-ink')}
+              className={clsx('rounded-full px-3.5 py-1.5 text-sm', source === value ? 'bg-cobalt text-white' : 'bg-white hover:bg-grid')}
             >
               {label}
             </button>
@@ -263,14 +262,14 @@ export function MoneyView() {
 
       {error && <ErrorState message={error} onRetry={!loaded ? () => { setError(null); setInvoices(null); setReceipts(null); setAttempt((n) => n + 1); } : undefined} className="mt-6" />}
       {notice && !error && (
-        <p role="status" className="mt-6 flex items-center gap-2 rounded-xl bg-mint p-3 text-sm text-ink">
+        <p role="status" className="mt-6 flex items-center gap-2 rounded-tl-[20px] bg-mint p-3 text-sm text-ink">
           <CheckIcon className="h-4 w-4" aria-hidden />
           {notice}
         </p>
       )}
 
       <div className="card mt-6 overflow-hidden">
-        <div className="hidden grid-cols-[minmax(0,1.5fr)_minmax(0,1.2fr)_9rem_8.5rem_auto] gap-x-4 border-b border-ink bg-paper px-5 py-2.5 font-mono text-[10px] uppercase tracking-label text-muted md:grid">
+        <div className="hidden grid-cols-[minmax(0,1.5fr)_minmax(0,1.2fr)_9rem_8.5rem_auto] gap-x-4 border-b border-ink bg-paper px-5 py-2.5 text-xs text-muted md:grid">
           <span>Invoice</span>
           <span>Client and project</span>
           <span className="text-right">Amount</span>
@@ -330,9 +329,9 @@ function Total({
   warning?: boolean;
 }) {
   return (
-    <div className={clsx('card p-5', highlight && 'shadow-block')}>
-      <p className="font-mono text-[11px] uppercase tracking-label text-muted">{label}</p>
-      <div className={clsx('mt-2 font-display text-2xl font-extrabold tracking-tight', warning ? 'text-danger' : 'text-ink')}>
+    <div className={clsx('card p-5', highlight && '')}>
+      <p className="text-xs text-muted">{label}</p>
+      <div className={clsx('mt-2 font-display text-2xl font-semibold tracking-tight', warning ? 'text-danger' : 'text-ink')}>
         {value === null ? (
           <span className="text-line">—</span>
         ) : value.length === 0 ? (

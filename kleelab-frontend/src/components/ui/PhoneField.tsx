@@ -49,9 +49,9 @@ export function PhoneField({
       <div className="flex gap-2">
         <div className="relative shrink-0">
           {/* The select is see-through over the short code, so the list still opens natively. */}
-          <span aria-hidden className="field pointer-events-none flex w-32 items-center justify-between gap-1 whitespace-nowrap font-mono">
+          <span aria-hidden className="field pointer-events-none flex w-32 items-center justify-between gap-1 whitespace-nowrap tabular-nums">
             <span>
-              <span className="text-[11px] text-muted">{country.iso}</span> +{country.dial}
+              <span className="text-xs text-muted">{country.iso}</span> +{country.dial}
             </span>
             <ChevronDownIcon className="h-4 w-4 text-muted" />
           </span>

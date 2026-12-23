@@ -27,7 +27,7 @@ export default function ForgotPasswordPage() {
 
   if (state === 'sent') {
     return (
-      <AuthShell tag="check your inbox" title="Link on its way" intro="If that address has an account, a reset link is in your inbox. It works for 15 minutes.">
+      <AuthShell title="Link on its way" intro="If that address has an account, a reset link is in your inbox. It works for 15 minutes.">
         <Link href="/login" className="mt-6 inline-block text-sm font-medium text-cobalt">
           ← Back to sign in
         </Link>
@@ -36,7 +36,7 @@ export default function ForgotPasswordPage() {
   }
 
   return (
-    <AuthShell tag="reset password" title="Forgot your password?" intro="Enter your email and we will send you a link to set a new one.">
+    <AuthShell title="Forgot your password?" intro="Enter your email and we will send you a link to set a new one.">
       <form className="mt-7 grid gap-4" onSubmit={submit} noValidate>
         <div>
           <label htmlFor="email" className="label">Email</label>

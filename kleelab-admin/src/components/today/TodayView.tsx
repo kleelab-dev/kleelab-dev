@@ -66,7 +66,7 @@ export function TodayView() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="tag">{LONG_DATE.format(new Date())}</p>
-          <h1 className="mt-2 font-display text-4xl font-extrabold tracking-tightest sm:text-5xl">
+          <h1 className="mt-2 font-display text-4xl font-semibold leading-none sm:text-6xl">
             {greeting()}, {firstName}
           </h1>
           <p className="mt-3 text-muted">
@@ -86,7 +86,7 @@ export function TodayView() {
       {error && <ErrorState message={error} onRetry={() => { setError(null); setStats(null); setItems(null); setAttempt((n) => n + 1); }} className="mt-8" />}
 
       {!user.two_step_enabled && (
-        <div className="mt-8 flex flex-wrap items-center gap-3 rounded-xl border border-sun bg-sun-soft p-4 text-sm">
+        <div className="mt-8 flex flex-wrap items-center gap-3 rounded-tl-[20px] bg-sun-soft p-4 text-sm">
           <ShieldExclamationIcon className="h-6 w-6 shrink-0" aria-hidden />
           <p className="min-w-0 flex-1">
             <strong>Turn on two-step sign-in.</strong> Your account opens every client project and invoice; a code from your phone means a
@@ -125,7 +125,7 @@ export function TodayView() {
         />
       </div>
 
-      <Panel tag={items === null ? 'checking' : list.length ? `${list.length} waiting` : 'all clear'} title="Needs attention" className="mt-8">
+      <Panel note={items === null ? 'Checking' : list.length ? `${list.length} waiting` : 'All clear'} title="Needs attention" className="mt-8">
         {items === null ? (
           error ? <p className="text-sm text-muted">Could not check right now.</p> : <Skeleton rows={3} card={false} />
         ) : list.length === 0 ? (
@@ -137,7 +137,7 @@ export function TodayView() {
                 const kind = ATTENTION[item.kind] ?? { label: item.kind, tone: 'bg-line text-ink' };
                 return (
                   <li key={`${item.kind}-${item.project_id ?? item.lead_id}-${index}`}>
-                    <Link href={attentionHref(item)} className="group flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg px-2 py-3 no-underline hover:bg-paper">
+                    <Link href={attentionHref(item)} className="group flex flex-wrap items-center gap-x-3 gap-y-1 rounded-tl-[20px] px-2 py-3 no-underline hover:bg-paper">
                       <Pill tone={kind.tone}>{kind.label}</Pill>
                       <span className="min-w-0 flex-1 text-sm">
                         <span className="font-medium text-ink">{item.text}</span>
@@ -182,8 +182,8 @@ function Stat({
 }) {
   const body = (
     <>
-      <p className="font-mono text-[11px] uppercase tracking-label text-muted">{label}</p>
-      <p className="mt-2 truncate font-display text-3xl font-extrabold tracking-tight text-ink">
+      <p className="text-xs text-muted">{label}</p>
+      <p className="mt-2 truncate font-display text-3xl font-semibold tracking-tight text-ink">
         {value === undefined || value === null ? <span className="text-line">—</span> : value}
       </p>
       {note && (
@@ -194,7 +194,7 @@ function Stat({
       )}
     </>
   );
-  const className = clsx('card block p-5 no-underline', highlight && 'shadow-block', href && 'transition-transform hover:-translate-y-0.5');
+  const className = clsx('card block p-5 no-underline', highlight && '', href && 'transition-transform hover:-translate-y-0.5');
   return href ? (
     <Link href={href} className={className}>
       {body}

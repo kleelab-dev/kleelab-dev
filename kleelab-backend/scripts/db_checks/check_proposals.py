@@ -25,7 +25,7 @@ def fake_proposal(email, name, title, reference, url, total, valid_until, sender
 
 email_svc.send_proposal_email = fake_proposal
 email_svc.send_team_notice = lambda subject, lines, project_id=None, also_to=None: team.append((subject, also_to)) or True
-email_svc.send_client_project_notice = lambda email, pid, title, headline: notices.append((email, headline)) or True
+email_svc.send_client_project_notice = lambda email, pid, title, headline, **_: notices.append((email, headline)) or True
 project_svc.send_invite = lambda client, project: invites.append((client.email, project.title)) or True
 
 async def token_of(pid):

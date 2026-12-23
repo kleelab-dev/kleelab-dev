@@ -47,7 +47,7 @@ export function PaymentReturn({ reference }: { reference: string }) {
   }, [reference]);
 
   if (view.kind === 'loading') {
-    return <p className="font-mono text-[11px] uppercase tracking-label text-muted">Checking your payment…</p>;
+    return <p className="text-xs text-muted">Checking your payment…</p>;
   }
 
   if (view.kind === 'error') {
@@ -110,7 +110,7 @@ function Card({ icon, title, children }: { icon: React.ReactNode; title: string;
   return (
     <div className="card max-w-md p-7">
       {icon}
-      <p className="mt-3 font-display text-2xl font-extrabold">{title}</p>
+      <p className="mt-3 font-display text-2xl font-semibold">{title}</p>
       {children}
     </div>
   );

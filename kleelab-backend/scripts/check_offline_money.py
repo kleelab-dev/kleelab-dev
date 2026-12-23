@@ -426,12 +426,12 @@ check("50 long lines still render (pages break)", invoice_pdf.render_offline_inv
 # --- The online invoice PDF is untouched (criterion 26) ----------------------------------------
 
 print("\n-- online invoice PDF, byte for byte --")
-# Recorded after the Cyanotype redesign (2026-12-02), with the fixed creation date above,
+# Recorded after the "one line" redesign (2026-12-23), with the fixed creation date above,
 # the payment details set above, and this fixture. Re-record them on any deliberate design change.
 GOLDEN = {
-    "unpaid": "6037a55a19d2c01c25027d01c5a9df30a21e242eca4a9d8963ac51dc4b6af083",
-    "paid": "3eb863d3eb6b32de40b7b1bbdcebb4e263495ba4f2e6dfa078d0afa2b7c7f7d2",
-    "cancelled": "040e61c30982c4d444cb2caf070904ca4c70f7d578c0077fbce66f37ce7922a5",
+    "unpaid": "db0b158f4625f88d745e850011e397cd8f869ca0aa526b72bd97254090ac7518",
+    "paid": "bd2154eb4b2006a8831972a48f1f69c07c8572d3b778a6018d99c950fea29952",
+    "cancelled": "ffccad2dab3e7e1e0cefb0cc262c3240fc91077ecf7a9a6120443e62e1c4dfd3",
 }
 
 

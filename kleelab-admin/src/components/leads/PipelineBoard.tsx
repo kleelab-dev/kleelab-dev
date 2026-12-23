@@ -55,11 +55,11 @@ export function PipelineBoard({ leads, onChange }: { leads: Lead[]; onChange: (l
   return (
     <div>
       {message && (
-        <p role={message.tone === 'error' ? 'alert' : 'status'} className={clsx('mb-4 rounded-xl p-3 text-sm', message.tone === 'error' ? 'bg-danger-soft text-danger' : 'bg-mint text-ink')}>
+        <p role={message.tone === 'error' ? 'alert' : 'status'} className={clsx('mb-4 rounded-tl-[20px] p-3 text-sm', message.tone === 'error' ? 'bg-danger-soft text-danger' : 'bg-mint text-ink')}>
           {message.text}
         </p>
       )}
-      <div className="-mx-4 overflow-x-auto px-4 pb-4 sm:-mx-0 sm:px-0">
+      <div className="relative -mx-4 overflow-x-auto px-4 pb-4 sm:-mx-0 sm:px-0">
         <div className="grid min-w-[1380px] grid-cols-6 gap-3">
           {LEAD_STATUSES.map((status) => {
             const column = leads.filter((l) => l.status === status);
@@ -85,15 +85,15 @@ export function PipelineBoard({ leads, onChange }: { leads: Lead[]; onChange: (l
                   if (lead) void move(lead, status);
                 }}
                 className={clsx(
-                  'flex min-h-[420px] flex-col rounded-2xl border p-2.5 transition-colors',
-                  target ? 'border-dashed border-cobalt bg-cobalt-soft' : 'border-ink/10 bg-paper',
+                  'flex min-h-[420px] flex-col rounded-tl-[20px] border p-2.5 transition-colors',
+                  target ? 'border-dashed border-cobalt bg-cobalt-soft' : 'border-transparent bg-white',
                 )}
               >
                 <header className="px-1.5 pb-2.5 pt-1">
                   <div className="flex items-center gap-2">
-                    <span className={clsx('h-2.5 w-2.5 rounded-full border border-ink', LEAD_STATUS[status].tone.split(' ')[0])} aria-hidden />
+                    <span className={clsx('h-2.5 w-2.5 rounded-full', LEAD_STATUS[status].tone.split(' ')[0])} aria-hidden />
                     <h2 className="text-sm font-semibold">{LEAD_STATUS[status].label}</h2>
-                    <span className="ml-auto font-mono text-[11px] text-muted">{column.length}</span>
+                    <span className="ml-auto tabular-nums text-xs text-muted">{column.length}</span>
                   </div>
                   <p className="mt-0.5 text-xs text-muted">{HINT[status]}</p>
                 </header>
@@ -113,7 +113,7 @@ export function PipelineBoard({ leads, onChange }: { leads: Lead[]; onChange: (l
                     />
                   ))}
                   {column.length === 0 && (
-                    <li className="rounded-xl border border-dashed border-ink/15 px-3 py-6 text-center text-xs text-muted">
+                    <li className="rounded-tl-[20px] px-3 py-6 text-center text-xs text-muted bg-grid/50">
                       {dragging ? 'Drop here' : 'Nothing here'}
                     </li>
                   )}
@@ -154,7 +154,7 @@ function Card({
       }}
       onDragEnd={onDragEnd}
       className={clsx(
-        'cursor-grab rounded-xl border border-ink/15 bg-white p-3 active:cursor-grabbing',
+        'cursor-grab rounded-tl-[20px] bg-grid/50 p-3 active:cursor-grabbing',
         dragging && 'opacity-40',
         busy && 'opacity-60',
       )}
@@ -168,7 +168,7 @@ function Card({
           {[lead.interest, budget].filter(Boolean).join(' · ')}
         </p>
       )}
-      <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-muted">
+      <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted">
         <span title={formatDate(lead.created_at)}>{timeAgo(lead.created_at)}</span>
         {lead.follow_up_on && leadIsOpen(lead.status) && (
           <span className={clsx('inline-flex items-center gap-1', due && 'font-semibold text-danger')}>
@@ -183,7 +183,7 @@ function Card({
           value={lead.status}
           disabled={busy}
           onChange={(e) => onMove(e.target.value as LeadStatus)}
-          className="w-full rounded-lg border border-ink/10 bg-paper px-2 py-1 text-xs text-ink-soft hover:border-ink"
+          className="w-full rounded-tl-[20px] bg-paper px-2 py-1 text-xs text-ink-soft hover:bg-grid"
         >
           {LEAD_STATUSES.map((s) => (
             <option key={s} value={s} disabled={s === 'won' && !lead.project_id}>

@@ -46,7 +46,7 @@ async def no_network(*args, **kwargs):
 paystack.initialize_transaction = fake_initialize
 paystack.verify_transaction = fake_verify
 paystack._call = no_network
-email_svc.send_client_project_notice = lambda email, pid, title, headline: client_notices.append((email, headline)) or True
+email_svc.send_client_project_notice = lambda email, pid, title, headline, **_: client_notices.append((email, headline)) or True
 email_svc.send_team_notice = lambda subject, lines, project_id=None, also_to=None: team_notices.append(subject) or True
 
 

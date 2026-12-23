@@ -39,9 +39,8 @@ export function ProposalView({ token }: { token: string }) {
   if (missing) {
     return (
       <Shell>
-        <section className="card p-7 shadow-block sm:p-8">
-          <div className="dim">link problem</div>
-          <h1 className="font-display text-3xl font-extrabold tracking-tight">We cannot find this proposal</h1>
+        <section className="card p-7 sm:p-8">
+          <h1 className="font-display text-3xl font-semibold tracking-tight">We cannot find this proposal</h1>
           <p className="mt-3 text-sm leading-6 text-muted">Open the link from your email exactly as it was sent. If it still does not work, reply to that email and we will send it again.</p>
         </section>
       </Shell>
@@ -52,7 +51,7 @@ export function ProposalView({ token }: { token: string }) {
     return (
       <Shell>
         {loadError ? (
-          <div role="alert" className="flex flex-wrap items-center gap-4 rounded-xl bg-danger-soft p-4 text-sm text-danger">
+          <div role="alert" className="flex flex-wrap items-center gap-4 rounded-tl-[20px] bg-danger-soft p-4 text-sm text-danger">
             <span className="flex-1">{loadError}</span>
             <button type="button" onClick={() => { setLoadError(null); reload(); }} className="font-semibold underline underline-offset-2">Try again</button>
           </div>
@@ -74,23 +73,20 @@ export function ProposalView({ token }: { token: string }) {
   const p = proposal;
   const scope = (p.scope ?? '').split('\n').map((line) => line.replace(/^\s*[-•*]\s*/, '').trim()).filter(Boolean);
   const balance = p.total_cents - p.deposit_cents;
-  // Sections are numbered as shown, so a missing one leaves no gap.
-  let section = 0;
-  const nextTag = () => String(++section).padStart(2, '0');
 
   return (
     <Shell wide>
       <StatusBanner proposal={p} />
 
-      <article className="card overflow-hidden shadow-block">
-        <header className="border-b-[1.5px] border-ink bg-paper px-6 py-8 sm:px-10">
-          <div className="flex flex-wrap items-center justify-between gap-3 font-mono text-[11px] uppercase tracking-label text-muted">
+      <article className="card overflow-hidden">
+        <header className="on-ink bg-cobalt px-7 py-9 text-paper sm:px-12 sm:py-12">
+          <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
             <span>Proposal {p.reference}</span>
             {p.valid_until && <span>Open until {formatDate(p.valid_until)}</span>}
           </div>
-          <h1 className="mt-4 font-display text-4xl font-extrabold leading-tight tracking-tightest sm:text-5xl">{p.title}</h1>
-          <p className="mt-3 text-sm text-muted">
-            {p.client_name ? <>For <strong className="text-ink">{p.client_name}</strong></> : 'For you'}
+          <h1 className="mt-4 font-display text-4xl font-semibold leading-tight sm:text-5xl">{p.title}</h1>
+          <p className="mt-4 text-paper/90">
+            {p.client_name ? <>For <strong>{p.client_name}</strong></> : 'For you'}
             {p.prepared_by && <> · prepared by {p.prepared_by} at KleeLab</>}
             {p.sent_at && <> · {formatDate(p.sent_at)}</>}
           </p>
@@ -98,13 +94,13 @@ export function ProposalView({ token }: { token: string }) {
 
         <div className="grid gap-10 px-6 py-8 sm:px-10">
           {p.summary && (
-            <Part tag={nextTag()} title="What you need">
+            <Part title="What you need">
               <p className="whitespace-pre-line text-base leading-7 text-ink-soft">{p.summary}</p>
             </Part>
           )}
 
           {scope.length > 0 && (
-            <Part tag={nextTag()} title="What is included">
+            <Part title="What is included">
               <ul className="grid gap-2">
                 {scope.map((line, i) => (
                   <li key={i} className="flex gap-3 text-sm leading-6 text-ink-soft">
@@ -116,20 +112,20 @@ export function ProposalView({ token }: { token: string }) {
             </Part>
           )}
 
-          <Part tag={nextTag()} title="Price">
+          <Part title="Price">
             <table className="w-full text-sm">
               <tbody>
                 {p.items.map((item, i) => (
                   <tr key={i} className="border-b border-line">
                     <td className="py-3 pr-4 text-ink-soft">{item.description}</td>
-                    <td className="whitespace-nowrap py-3 text-right font-mono">{formatMoney(item.amount_cents, p.currency)}</td>
+                    <td className="whitespace-nowrap py-3 text-right tabular-nums">{formatMoney(item.amount_cents, p.currency)}</td>
                   </tr>
                 ))}
               </tbody>
               <tfoot>
                 <tr>
-                  <th scope="row" className="pt-4 text-left font-display text-lg font-extrabold">Total</th>
-                  <td className="whitespace-nowrap pt-4 text-right font-display text-2xl font-extrabold">{formatMoney(p.total_cents, p.currency)}</td>
+                  <th scope="row" className="pt-4 text-left font-display text-lg font-semibold">Total</th>
+                  <td className="whitespace-nowrap pt-4 text-right font-display text-2xl font-semibold">{formatMoney(p.total_cents, p.currency)}</td>
                 </tr>
               </tfoot>
             </table>
@@ -142,12 +138,14 @@ export function ProposalView({ token }: { token: string }) {
           </Part>
 
           {p.stages.length > 0 && (
-            <Part tag={nextTag()} title={p.duration_weeks ? `How it runs · about ${p.duration_weeks} ${p.duration_weeks === 1 ? 'week' : 'weeks'}` : 'How it runs'}>
+            <Part title={p.duration_weeks ? `How it runs · about ${p.duration_weeks} ${p.duration_weeks === 1 ? 'week' : 'weeks'}` : 'How it runs'}>
               <ol className="grid gap-0">
                 {p.stages.map((stage, i) => (
-                  <li key={i} className="relative flex gap-4 pb-5 last:pb-0">
-                    {i < p.stages.length - 1 && <span className="absolute left-[13px] top-7 h-[calc(100%-1.25rem)] w-px bg-line" aria-hidden />}
-                    <span className="relative grid h-7 w-7 shrink-0 place-items-center rounded-full border-[1.5px] border-ink bg-white font-mono text-xs">{i + 1}</span>
+                  <li key={i} className="relative pb-6 pl-7 last:pb-0">
+                    <span
+                      className={clsx('absolute bottom-0 left-0 top-0 w-2 bg-sun', i === 0 && 'rounded-t-full', i === p.stages.length - 1 && 'rounded-b-full')}
+                      aria-hidden
+                    />
                     <div className="min-w-0 pt-0.5">
                       <p className="font-semibold">{stage.name}</p>
                       {stage.description && <p className="mt-0.5 text-sm leading-6 text-muted">{stage.description}</p>}
@@ -159,7 +157,7 @@ export function ProposalView({ token }: { token: string }) {
           )}
 
           {p.terms && (
-            <Part tag={nextTag()} title="Terms">
+            <Part title="Terms">
               <p className="whitespace-pre-line text-sm leading-6 text-muted">{p.terms}</p>
             </Part>
           )}
@@ -174,10 +172,10 @@ export function ProposalView({ token }: { token: string }) {
 
 function Shell({ children, wide = false }: { children: React.ReactNode; wide?: boolean }) {
   return (
-    <main className="bg-graph min-h-screen px-4 py-10 text-ink sm:px-5 sm:py-12">
+    <main className="bg-paper min-h-screen px-4 py-10 text-ink sm:px-5 sm:py-12">
       <div className={clsx('mx-auto grid w-full gap-6', wide ? 'max-w-3xl' : 'max-w-md')}>
         <Link href="/" className="inline-block w-fit no-underline" aria-label="KleeLab home">
-          <Logo className="text-2xl" />
+          <Logo className="h-[30px]" />
         </Link>
         {children}
       </div>
@@ -185,11 +183,10 @@ function Shell({ children, wide = false }: { children: React.ReactNode; wide?: b
   );
 }
 
-function Part({ tag, title, children }: { tag: string; title: string; children: React.ReactNode }) {
+function Part({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section>
-      <p className="font-mono text-[11px] uppercase tracking-label text-cobalt">{tag}</p>
-      <h2 className="mt-1 font-display text-2xl font-extrabold tracking-tight">{title}</h2>
+      <h2 className="mt-1 font-display text-2xl font-semibold tracking-tight">{title}</h2>
       <div className="mt-4">{children}</div>
     </section>
   );
@@ -197,9 +194,9 @@ function Part({ tag, title, children }: { tag: string; title: string; children: 
 
 function Money({ label, value, strong = false }: { label: string; value: string; strong?: boolean }) {
   return (
-    <div className={clsx('rounded-xl border-[1.5px] p-4', strong ? 'border-ink bg-sun-soft' : 'border-line bg-paper')}>
-      <p className="font-mono text-[10px] uppercase tracking-label text-muted">{label}</p>
-      <p className="mt-1 font-display text-xl font-extrabold">{value}</p>
+    <div className={clsx('rounded-tl-[20px] p-5', strong ? 'bg-sun' : 'bg-grid/50')}>
+      <p className={clsx('text-sm', !strong && 'text-muted')}>{label}</p>
+      <p className="mt-1 font-display text-xl font-semibold">{value}</p>
     </div>
   );
 }
@@ -214,7 +211,7 @@ function StatusBanner({ proposal }: { proposal: PublicProposal }) {
   }[proposal.status];
   if (!banner) return null;
   return (
-    <div role="status" className={clsx('flex flex-wrap items-center gap-3 rounded-xl border-[1.5px] border-ink p-4 text-sm', banner.tone)}>
+    <div role="status" className={clsx('flex flex-wrap items-center gap-3 rounded-tl-[20px] p-5 text-sm', banner.tone)}>
       <span className="flex-1">{banner.text}</span>
       {proposal.status === 'accepted' && <Link href="/dashboard" className={buttonClass('secondary', 'sm')}>Open your dashboard</Link>}
     </div>
@@ -281,9 +278,8 @@ function Answer({
   }
 
   return (
-    <section className="card p-6 shadow-block sm:p-8" aria-labelledby="answer-title">
-      <div className="dim">your answer</div>
-      <h2 id="answer-title" className="font-display text-3xl font-extrabold tracking-tight">Happy to go ahead?</h2>
+    <section className="card p-6 sm:p-8" aria-labelledby="answer-title">
+      <h2 id="answer-title" className="font-display text-3xl font-semibold tracking-tight">Happy to go ahead?</h2>
       <p className="mt-2 text-sm leading-6 text-muted">
         Accepting sets up your project on your KleeLab dashboard
         {firstInvoice > 0 && <> and sends your first invoice, for <strong className="text-ink">{formatMoney(firstInvoice, proposal.currency)}</strong></>}.
@@ -358,7 +354,7 @@ function Answer({
 
 function PayOption({ checked, onChange, title, detail }: { checked: boolean; onChange: () => void; title: string; detail: string }) {
   return (
-    <label className={clsx('flex cursor-pointer items-start gap-3 rounded-xl border-[1.5px] p-4 text-sm transition-colors',
+    <label className={clsx('flex cursor-pointer items-start gap-3 rounded-tl-[20px] border-2 p-4 text-sm transition-colors',
       checked ? 'border-ink bg-sun-soft' : 'border-line bg-paper hover:border-ink')}>
       <input type="radio" name="payment" checked={checked} onChange={onChange} className="mt-1 h-4 w-4 accent-cobalt" />
       <span>
@@ -377,23 +373,22 @@ function AcceptedScreen({ result }: { result: ProposalAccepted }) {
   const rest = full ? 0 : p.total_cents - p.deposit_cents;
   return (
     <Shell>
-      <section className="card p-7 shadow-block sm:p-8">
-        <div className="dim">accepted</div>
-        <span className="mt-2 grid h-12 w-12 place-items-center rounded-full border-[1.5px] border-ink bg-mint" aria-hidden>
+      <section className="card p-7 sm:p-8">
+        <span className="mt-2 grid h-12 w-12 place-items-center rounded-full bg-sun" aria-hidden>
           <CheckIcon className="h-6 w-6" />
         </span>
-        <h1 className="mt-4 font-display text-3xl font-extrabold tracking-tight">Thank you. We are on it.</h1>
+        <h1 className="mt-4 font-display text-3xl font-semibold tracking-tight">Thank you. We are on it.</h1>
         <p className="mt-3 text-sm leading-6 text-muted">
           Your project is set up
           {first > 0 && <> and {full ? 'your invoice' : 'the deposit invoice'} for {formatMoney(first, p.currency)} is waiting on your dashboard</>}.
           {rest > 0 && <> The rest, {formatMoney(rest, p.currency)}, is billed when we hand the project over.</>}
         </p>
         {result.invited && result.invite_sent ? (
-          <p className="mt-4 rounded-xl bg-sun-soft p-4 text-sm leading-6">
+          <p className="mt-4 rounded-tl-[20px] bg-sun-soft p-4 text-sm leading-6">
             Check <strong>{result.email}</strong>. We sent a link to choose your password and open your dashboard. It works for 7 days.
           </p>
         ) : result.invited ? (
-          <div className="mt-4 rounded-xl bg-sun-soft p-4 text-sm leading-6">
+          <div className="mt-4 rounded-tl-[20px] bg-sun-soft p-4 text-sm leading-6">
             <p>We could not email you a sign-in link just now. Set a password for <strong>{result.email}</strong> and you can open your dashboard straight away.</p>
             <Link href="/forgot-password" className={buttonClass('primary', 'sm', 'mt-3')}>Set your password</Link>
           </div>

@@ -1,9 +1,12 @@
 import type { Metadata } from 'next';
-import { CheckIcon } from '@heroicons/react/24/outline';
-import { addOns, pricingModel, services } from '@/content/services';
+import { clsx } from 'clsx';
+import { pricingModel, services } from '@/content/services';
 import { ButtonLink } from '@/components/ui/Button';
 import { CallToAction } from '@/components/site/CallToAction';
-import { PageHero, Section, SectionHeading } from '@/components/site/Section';
+import { AddOnStrip } from '@/components/site/AddOnStrip';
+import { Ticks } from '@/components/site/Ticks';
+import css from '@/components/site/site.module.css';
+import { PageHero, Section } from '@/components/site/Section';
 import { Reveal } from '@/components/site/Reveal';
 import { ServiceSketch } from '@/components/site/ServiceSketch';
 import { QuoteMock } from '@/components/site/QuoteMock';
@@ -14,119 +17,65 @@ export const metadata: Metadata = {
   alternates: { canonical: '/services' },
 };
 
+const lowerFirst = (text: string) => text.charAt(0).toLowerCase() + text.slice(1);
+
 export default function ServicesPage() {
   return (
     <>
       <PageHero
-        tag="Services"
-        title={
-          <>
-            We build it. <span className="mark">You</span> run the show.
-          </>
-        }
+        long
+        title="We build it. You run the show."
         intro="Four kinds of thing we build, and three ways we can look after them afterwards. Every project comes with a client dashboard as standard."
       />
 
-      <Section tone="white">
-        {/* Open rows split by a rule, not a stack of boxed cards: the page read as four cages. */}
-        <div className="grid">
-          {services.map((service) => (
-            <article
-              id={service.slug}
-              key={service.slug}
-              className="grid scroll-mt-24 gap-10 border-t-[1.5px] border-line py-14 first:border-t-0 first:pt-0 last:pb-0 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16"
-            >
-              <Reveal>
-                <span className="font-mono text-xs text-cobalt">
-                  {service.code} / {String(services.length).padStart(2, '0')}
-                </span>
-                <h2 className="mt-3 font-display text-4xl font-extrabold tracking-tightest sm:text-5xl">{service.name}</h2>
-                <p className="mt-4 max-w-md text-lg leading-relaxed text-muted">{service.summary}</p>
-                <dl className="mt-6 grid gap-3 font-mono text-xs">
-                  <div className="flex gap-3">
-                    <dt className="w-20 shrink-0 uppercase tracking-label text-muted">Best for</dt>
-                    <dd className="font-sans text-sm text-ink">{service.bestFor}</dd>
-                  </div>
-                  <div className="flex gap-3">
-                    <dt className="w-20 shrink-0 uppercase tracking-label text-muted">Timeline</dt>
-                    <dd className="font-sans text-sm text-ink">{service.timeline}</dd>
-                  </div>
-                </dl>
-                <ButtonLink href={`/services/${service.path}`} variant="secondary" className="mt-8">
-                  More about {service.name.toLowerCase()}
-                </ButtonLink>
-              </Reveal>
-              <Reveal delay={120}>
-                <ServiceSketch slug={service.slug} className="max-w-md" />
-                <p className="mt-8 font-mono text-[11px] uppercase tracking-label text-muted">What is included</p>
-                <ul className="mt-4 grid gap-x-8 gap-y-4 sm:grid-cols-2">
-                  {service.includes.map((item) => (
-                    <li key={item} className="flex gap-3 text-sm leading-relaxed">
-                      <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-sun">
-                        <CheckIcon className="h-3.5 w-3.5" aria-hidden />
-                      </span>
-                      {item}
-                    </li>
-                  ))}
-                  <li className="flex gap-3 text-sm leading-relaxed text-cobalt">
-                    <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-cobalt text-white">
-                      <CheckIcon className="h-3.5 w-3.5" aria-hidden />
-                    </span>
-                    Your own project dashboard, start to handover
-                  </li>
-                </ul>
-              </Reveal>
-            </article>
-          ))}
+      <div className="overflow-x-clip py-[clamp(80px,9vw,150px)]">
+        <div className={clsx(css.in, 'grid gap-[clamp(90px,11vw,180px)]')}>
+          {services.map((service, index) => {
+            const flip = index % 2 === 1;
+            return (
+              <article id={service.slug} key={service.slug} className="grid scroll-mt-24 items-end gap-x-[clamp(40px,8vw,140px)] gap-y-12 lg:grid-cols-2">
+                <div className={clsx('max-w-[300px] sm:max-w-[440px] lg:max-w-none', flip && 'max-lg:ml-auto lg:order-2')}>
+                  <ServiceSketch slug={service.slug} run={flip ? 'right' : 'left'} />
+                </div>
+                <div>
+                  <h2 className={css.h}>{service.name}</h2>
+                  <p className="mt-6 max-w-[42ch] text-[length:var(--t-3)] leading-snug">{service.summary}</p>
+                  <Ticks className="mt-8" items={[...service.includes, 'Your own project dashboard, start to handover']} />
+                  <p className="mt-8 leading-relaxed text-[var(--soft)]">
+                    Best for {lowerFirst(service.bestFor)}
+                    <br />
+                    <span className="font-semibold text-ink">{service.timeline}</span>
+                  </p>
+                  <ButtonLink href={`/services/${service.path}`} variant="secondary" className="mt-8">
+                    More about {service.name.toLowerCase()}
+                  </ButtonLink>
+                </div>
+              </article>
+            );
+          })}
         </div>
-      </Section>
+      </div>
 
-      <Section>
-        <SectionHeading
-          tag="Optional extras"
-          title="Deploy, host, maintain."
-          intro="Add any of these to a project, or ask for them on their own for a site you already have."
-        />
-        <div className="mt-12 grid gap-5 md:grid-cols-3">
-          {addOns.map((addOn, index) => (
-            <Reveal key={addOn.slug} delay={index * 90}>
-              <div className="card card-lift h-full p-7">
-                <ServiceSketch slug={addOn.slug} className="mb-6" />
-                <span className="font-mono text-[11px] text-cobalt">{addOn.code}</span>
-                <h3 className="mt-4 font-display text-2xl font-extrabold tracking-tight">{addOn.name}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted">{addOn.summary}</p>
-                <ul className="mt-5 grid gap-2 border-t border-line pt-5 text-sm">
-                  {addOn.includes.map((item) => (
-                    <li key={item} className="flex gap-2">
-                      <span className="text-cobalt" aria-hidden>→</span>
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-        <ButtonLink href="/care" variant="secondary" className="mt-10">
+      <AddOnStrip title="Deploy, host, maintain." intro="Add any of these to a project, or ask for them on their own for a site you already have.">
+        <ButtonLink href="/care" variant="paper" size="lg">
           More about care plans
         </ButtonLink>
-      </Section>
+      </AddOnStrip>
 
-      <Section tone="white" className="overflow-x-clip">
-        <SectionHeading tag="Pricing" title="Clear numbers, agreed up front." />
-        <div className="mt-12 grid gap-12 lg:grid-cols-[1fr_1fr] lg:items-start lg:gap-14">
-          <div className="grid gap-5">
-            {pricingModel.map((item, index) => (
-              <Reveal key={item.heading} delay={index * 90}>
-                <div className="card-lift h-full rounded-2xl border-[1.5px] border-dashed border-ink bg-paper p-6">
-                  <span className="font-mono text-xs text-cobalt">{String(index + 1).padStart(2, '0')}</span>
-                  <h3 className="mt-3 font-display text-xl font-bold">{item.heading}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted">{item.body}</p>
+      <Section tone="white">
+        <div className="grid gap-x-[clamp(40px,8vw,140px)] gap-y-16 lg:grid-cols-2">
+          <div>
+            <h2 className={css.h}>Clear numbers, agreed up front.</h2>
+            <dl className="mt-12 grid gap-9">
+              {pricingModel.map((item) => (
+                <div key={item.heading}>
+                  <dt className="font-display text-[length:var(--t-3)] font-semibold tracking-[-0.02em]">{item.heading}</dt>
+                  <dd className="mt-2 max-w-[48ch] text-lg leading-relaxed text-[var(--soft)]">{item.body}</dd>
                 </div>
-              </Reveal>
-            ))}
+              ))}
+            </dl>
           </div>
-          <Reveal delay={120}>
+          <Reveal className="lg:self-end">
             <QuoteMock />
           </Reveal>
         </div>

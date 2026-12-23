@@ -60,7 +60,7 @@ export function MethodField({ value, onChange, error }: { value: PaymentMethod; 
             key={method}
             className={clsx(
               'inline-flex cursor-pointer items-center gap-2 rounded-full border px-3.5 py-1.5 text-sm has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-cobalt',
-              value === method ? 'border-ink bg-ink text-paper' : 'border-ink/10 bg-white hover:border-ink',
+              value === method ? 'border-ink bg-ink text-paper' : 'border-transparent bg-white hover:bg-grid',
             )}
           >
             <input type="radio" name={name} value={method} checked={value === method} onChange={() => onChange(method)} className="sr-only" />
@@ -77,7 +77,7 @@ export function MethodField({ value, onChange, error }: { value: PaymentMethod; 
 export function FormError({ message }: { message: string | null }) {
   if (!message) return null;
   return (
-    <p role="alert" className="rounded-xl bg-danger-soft p-3 text-sm text-danger">
+    <p role="alert" className="rounded-tl-[20px] bg-danger-soft p-3 text-sm text-danger">
       {message}
     </p>
   );
@@ -86,7 +86,7 @@ export function FormError({ message }: { message: string | null }) {
 /** The mint "it worked" line the rest of Money uses. */
 export function Notice({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
-    <p role="status" className={clsx('flex flex-wrap items-center gap-x-2 gap-y-1 rounded-xl bg-mint p-3 text-sm text-ink', className)}>
+    <p role="status" className={clsx('flex flex-wrap items-center gap-x-2 gap-y-1 rounded-tl-[20px] bg-mint p-3 text-sm text-ink', className)}>
       <CheckIcon className="h-4 w-4 shrink-0" aria-hidden />
       {children}
     </p>
@@ -95,14 +95,13 @@ export function Notice({ children, className }: { children: React.ReactNode; cla
 
 /** A small outlined action, the same shape as the buttons in the Money rows. */
 export const chipClass =
-  'inline-flex min-h-10 items-center gap-1 rounded-full border border-ink/10 px-3 py-1 text-xs font-semibold text-ink no-underline hover:border-ink disabled:opacity-50';
+  'inline-flex min-h-10 items-center gap-1 rounded-full bg-grid px-3 py-1 text-xs font-semibold text-ink no-underline hover:border-ink disabled:opacity-50';
 
 /** The "team" tag and the one h1 each Money screen has. */
 export function PageHeading({ title, children }: { title: string; children?: React.ReactNode }) {
   return (
     <div>
-      <p className="tag">team</p>
-      <h1 className="mt-2 font-display text-4xl font-extrabold tracking-tightest sm:text-5xl">{title}</h1>
+      <h1 className="font-display text-4xl font-semibold leading-none sm:text-6xl">{title}</h1>
       {children && <p className="mt-3 text-muted">{children}</p>}
     </div>
   );

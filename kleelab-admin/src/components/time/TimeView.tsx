@@ -82,8 +82,7 @@ export function TimeView() {
 
   return (
     <div>
-      <p className="tag">team</p>
-      <h1 className="mt-2 font-display text-4xl font-extrabold tracking-tightest sm:text-5xl">Time</h1>
+      <h1 className="font-display text-4xl font-semibold leading-none sm:text-6xl">Time</h1>
       <p className="mt-3 text-muted">What the team logged each week. Log time from a project page.</p>
 
       <div className="mt-8 flex flex-wrap items-center gap-2">
@@ -119,21 +118,21 @@ export function TimeView() {
         <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
           <section className="card p-5 sm:p-6">
             <div className="flex items-baseline justify-between">
-              <p className="tag">this week</p>
-              <p className="font-display text-3xl font-extrabold">{formatMinutes(current.total_minutes)}</p>
+              <p className="tag">This week</p>
+              <p className="font-display text-3xl font-semibold">{formatMinutes(current.total_minutes)}</p>
             </div>
             <ol className="mt-5 grid grid-cols-7 gap-2" aria-label="Time by day">
               {days.map((day) => {
                 const minutes = byDay.get(day) ?? 0;
                 return (
                   <li key={day} className="grid justify-items-center gap-1.5 text-center">
-                    <div className="flex h-28 w-full items-end rounded-lg border border-ink/10 bg-paper p-1">
+                    <div className="flex h-28 w-full items-end rounded-tl-[16px] bg-paper p-1">
                       <div
                         className={clsx('w-full rounded', minutes ? 'bg-cobalt' : 'bg-transparent')}
                         style={{ height: `${(minutes / busiest) * 100}%` }}
                       />
                     </div>
-                    <span className={clsx('font-mono text-[10px] uppercase tracking-label', day === today ? 'text-cobalt' : 'text-muted')}>
+                    <span className={clsx('text-xs', day === today ? 'text-cobalt' : 'text-muted')}>
                       {DAY_NAME.format(new Date(`${day}T00:00:00`))}
                     </span>
                     <span className="text-xs font-semibold">{minutes ? formatMinutes(minutes) : '–'}</span>
@@ -169,7 +168,7 @@ export function TimeView() {
           </section>
 
           <section className="card self-start p-5 sm:p-6">
-            <p className="tag">by project</p>
+            <p className="tag">By project</p>
             {current.by_project.length ? (
               <ul className="mt-3 grid gap-2 text-sm">
                 {current.by_project.map((t) => (

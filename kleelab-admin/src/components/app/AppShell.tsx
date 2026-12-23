@@ -139,7 +139,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   if (state.kind === 'loading') {
     return (
       <main className="grid min-h-screen place-items-center bg-paper">
-        <p className="font-mono text-[11px] uppercase tracking-label text-muted">
+        <p className="text-xs text-muted">
           <span className="kl-dot mr-2 inline-block h-2 w-2 rounded-full bg-cobalt" />
           Loading the team dashboard
         </p>
@@ -151,7 +151,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     return (
       <main className="grid min-h-screen place-items-center bg-paper px-5">
         <div className="card max-w-md p-7 text-center">
-          <p className="font-display text-2xl font-extrabold">We could not load your account</p>
+          <p className="font-display text-2xl font-semibold">We could not load your account</p>
           <p className="mt-2 text-sm text-muted">{state.message}</p>
           <button type="button" onClick={() => window.location.reload()} className="mt-5 text-sm font-semibold text-cobalt">
             Try again
@@ -168,24 +168,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   return (
     <UserContext.Provider value={{ user, setUser }}>
       <div className="relative isolate min-h-screen bg-paper text-ink">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[420px] opacity-60 [background-image:linear-gradient(rgba(35,64,232,0.07)_1px,transparent_1px),linear-gradient(90deg,rgba(35,64,232,0.07)_1px,transparent_1px)] [background-size:48px_48px] [mask-image:linear-gradient(to_bottom,#000,transparent)]"
-        />
         <a href="#main" className="skip-link">
           Skip to content
         </a>
         <header className="on-ink sticky top-0 z-30 bg-prussian-deep text-chalk">
-          <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
-            <div className="absolute inset-0 opacity-40 [background-image:linear-gradient(rgba(127,156,255,0.14)_1px,transparent_1px),linear-gradient(90deg,rgba(127,156,255,0.14)_1px,transparent_1px)] [background-size:48px_48px]"
-            />
-            <div className="absolute -right-24 -top-24 h-64 w-64 rounded-full bg-cobalt/40 blur-[90px]" />
-          </div>
           <div className="relative mx-auto flex max-w-content flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3 sm:gap-x-6 sm:px-5 sm:py-3.5">
             <Link href="/" className="no-underline" aria-label="Team dashboard home">
-              <Logo inverted />
+              <Logo tone="navy" className="h-[26px]" />
             </Link>
-            <span className="hidden rounded-full border border-chalk/25 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-label text-sun sm:inline-block">Team</span>
+            <span className="hidden text-sm font-semibold text-sun sm:inline-block">Team</span>
             {staff && (
               <nav
                 ref={navRef}
@@ -215,13 +206,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 <button
                   type="button"
                   onClick={() => setSearching(true)}
-                  className="flex items-center gap-2 rounded-full border border-chalk/20 bg-chalk/5 px-3 py-1.5 text-sm text-chalk/70 hover:border-chalk/50 hover:text-chalk"
+                  className="flex items-center gap-2 rounded-full bg-chalk/10 px-3.5 py-2 text-sm text-chalk/80 hover:bg-chalk/20 hover:text-chalk"
                   aria-label="Search"
                   aria-keyshortcuts="Control+K Meta+K"
                 >
                   <MagnifyingGlassIcon className="h-4 w-4" aria-hidden />
                   <span className="hidden sm:inline">Search</span>
-                  <kbd className="hidden font-mono text-[10px] md:inline">{isMac ? '⌘K' : 'Ctrl K'}</kbd>
+                  <kbd className="hidden tabular-nums text-xs md:inline">{isMac ? '⌘K' : 'Ctrl K'}</kbd>
                 </button>
               )}
               {staff && <AlertsBell />}
@@ -233,14 +224,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   aria-haspopup="menu"
                   aria-label={`Account menu for ${user.full_name || user.email}`}
                   className={clsx(
-                    'grid h-9 w-9 place-items-center rounded-full font-mono text-xs font-semibold ring-1 ring-inset',
-                    menuOpen ? 'bg-sun text-ink ring-sun' : 'bg-chalk/10 text-chalk ring-chalk/20 hover:bg-chalk/20',
+                    'grid h-9 w-9 place-items-center rounded-full tabular-nums text-xs font-semibold',
+                    menuOpen ? 'bg-sun text-ink' : 'bg-chalk/10 text-chalk hover:bg-chalk/20',
                   )}
                 >
                   {initials(user)}
                 </button>
                 {menuOpen && (
-                  <div role="menu" className="absolute right-0 top-full z-40 mt-2 w-64 rounded-2xl border border-ink/10 bg-white p-2 text-ink shadow-block">
+                  <div role="menu" className="absolute right-0 top-full z-40 mt-2 w-64 rounded-tl-[24px] bg-white p-2 text-ink shadow-block">
                     <div className="px-3 py-2">
                       <p className="truncate text-sm font-semibold">{user.full_name || 'No name yet'}</p>
                       <p className="truncate text-xs text-muted">{user.email}</p>
@@ -256,12 +247,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                           role="menuitem"
                           onClick={() => setMenuOpen(false)}
                           aria-current={pathname.startsWith(item.href) ? 'page' : undefined}
-                          className="block rounded-lg px-3 py-2 text-sm no-underline hover:bg-ink/5 aria-[current=page]:font-semibold"
+                          className="block rounded-full px-3 py-2 text-sm no-underline hover:bg-ink/5 aria-[current=page]:font-semibold"
                         >
                           {item.label}
                         </Link>
                       ))}
-                    <button type="button" role="menuitem" onClick={signOut} className="mt-1 block w-full rounded-lg border-t border-ink/10 px-3 py-2 text-left text-sm hover:bg-ink/5">
+                    <button type="button" role="menuitem" onClick={signOut} className="mt-1 block w-full rounded-full px-3 py-2 text-left text-sm hover:bg-ink/5">
                       Sign out
                     </button>
                   </div>
@@ -273,7 +264,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <main id="main" className="mx-auto max-w-content px-4 py-8 sm:px-5 sm:py-12">
           {!staff ? (
             <div className="card mx-auto max-w-md p-7 text-center">
-              <p className="font-display text-2xl font-extrabold">Nothing here</p>
+              <p className="font-display text-2xl font-semibold">Nothing here</p>
               <p className="mt-2 text-sm text-muted">
                 This dashboard is for the KleeLab team. Clients follow their projects on the KleeLab site.
               </p>

@@ -58,8 +58,7 @@ export default function LeadsPage() {
 
   return (
     <div>
-      <p className="tag">team</p>
-      <h1 className="mt-2 font-display text-4xl font-extrabold tracking-tightest sm:text-5xl">Enquiries</h1>
+      <h1 className="font-display text-4xl font-semibold leading-none sm:text-6xl">Enquiries</h1>
       <p className="mt-3 text-muted">People who wrote to us through the contact form, the chat or by booking a call. Open one to reply, add notes or set a follow-up.</p>
 
       <div className="mt-8 flex flex-wrap items-center gap-2">
@@ -89,7 +88,7 @@ export default function LeadsPage() {
                 type="button"
                 aria-pressed={filter === value}
                 onClick={() => setFilter(value)}
-                className={clsx('rounded-full px-3.5 py-1.5 text-sm', filter === value ? 'bg-ink text-paper' : 'border border-ink/10 bg-white hover:border-ink')}
+                className={clsx('rounded-full px-3.5 py-1.5 text-sm', filter === value ? 'bg-ink text-paper' : 'bg-white hover:bg-grid')}
               >
                 {label}
                 {leads && value !== 'all' && <span className="ml-1.5 opacity-60">{count}</span>}
@@ -110,7 +109,7 @@ export default function LeadsPage() {
         </label>
       </div>
 
-      <div className="mt-6 grid gap-4">
+      <div className="mt-6 grid grid-cols-1 gap-4">
         {error && <ErrorState message={error} onRetry={() => { setError(null); setLeads(null); setAttempt((n) => n + 1); }} />}
         {!error && leads === null && <Skeleton rows={3} />}
         {leads && board && (

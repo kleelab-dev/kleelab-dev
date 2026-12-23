@@ -108,8 +108,8 @@ async def require_staff(user: User = Depends(get_current_user)) -> User:
 router = APIRouter(prefix="/api/admin", tags=["admin"], dependencies=[Depends(require_staff)])
 
 
-def _notify_client(project: Project, headline: str, topic: str | None = None) -> None:
-    svc.notify_client(project, headline, topic)
+def _notify_client(project: Project, headline: str, topic: str | None = None, about: str = "update") -> None:
+    svc.notify_client(project, headline, topic, about)
 
 
 def _send_invite(client: User, project: Project) -> bool:
@@ -237,7 +237,7 @@ async def create_project(
     if invited:
         _send_invite(client, project)
     else:
-        _notify_client(project, "Your new project is on your dashboard")
+        _notify_client(project, "Your new project is on your dashboard", about="started")
 
     return ProjectCreated(project=await _reload(db, project.id, staff), invited=invited)
 
@@ -726,11 +726,11 @@ async def post_update(
 
     # A team note is for the team only, so the client is not emailed.
     if payload.kind == "approval":
-        _notify_client(project, f"Please take a look and approve: {payload.title}", "approvals")
+        _notify_client(project, f"Please take a look and approve: {payload.title}", "approvals", "approval")
     elif payload.kind == "progress":
         _notify_client(project, payload.title or "There is news on your project", "updates")
     elif payload.kind == "message":
-        _notify_client(project, "You have a new message from the KleeLab team", "messages")
+        _notify_client(project, "You have a new message from the KleeLab team", "messages", "message")
     return await _reload(db, project_id, staff)
 
 
@@ -763,7 +763,7 @@ async def patch_request(
             "declined": f"We cannot take on {what} right now. We will message you about it.",
             "done": f"Done: {what}",
         }
-        _notify_client(project, verdicts[payload.status])
+        _notify_client(project, verdicts[payload.status], about="notice" if payload.status == "declined" else "update")
     return await _reload(db, project_id, staff)
 
 
@@ -809,7 +809,8 @@ async def create_invoice(
     await svc.touch(db, project)
     await db.commit()
     _notify_client(
-        project, f"New invoice {invoice.number}: {invoice.title}, {_money(invoice.amount_cents, invoice.currency)}"
+        project, f"New invoice {invoice.number}: {invoice.title}, {_money(invoice.amount_cents, invoice.currency)}",
+        about="invoice",
     )
     return await _reload(db, project_id, staff)
 
@@ -851,7 +852,7 @@ async def patch_invoice(
     await svc.touch(db, project)
     await db.commit()
     if newly_paid:
-        _notify_client(project, svc.paid_notice(invoice))
+        _notify_client(project, svc.paid_notice(invoice), about="paid")
     return await _reload(db, project_id, staff)
 
 

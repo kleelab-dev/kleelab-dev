@@ -188,7 +188,7 @@ export function CommandPalette({ onClose }: { onClose: () => void }) {
             autoComplete="off"
             spellCheck={false}
           />
-          <kbd className="hidden rounded border border-ink/10 px-1.5 font-mono text-[10px] text-muted sm:inline">Esc</kbd>
+          <kbd className="hidden rounded border border-ink/10 px-1.5 tabular-nums text-xs text-muted sm:inline">Esc</kbd>
         </div>
         <ul ref={listRef} id={listId} role="listbox" aria-label="Results" className="min-h-0 flex-1 overflow-y-auto py-2">
           {items.map((item, index) => {
@@ -196,20 +196,20 @@ export function CommandPalette({ onClose }: { onClose: () => void }) {
             lastGroup = item.group;
             return (
               <li key={item.key} role="presentation">
-                {heading && <p className="px-4 pb-1 pt-3 font-mono text-[10px] uppercase tracking-label text-muted">{heading}</p>}
+                {heading && <p className="px-4 pb-1 pt-3 text-xs text-muted">{heading}</p>}
                 <div
                   id={`${listId}-${item.key}`}
                   role="option"
                   aria-selected={index === active}
                   onMouseMove={() => setActive(index)}
                   onClick={() => go(item)}
-                  className={clsx('mx-2 flex cursor-pointer items-center gap-3 rounded-lg px-3 py-2', index === active && 'bg-cobalt-soft')}
+                  className={clsx('mx-2 flex cursor-pointer items-center gap-3 rounded-full px-3 py-2', index === active && 'bg-cobalt-soft')}
                 >
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-medium">{item.label}</p>
                     {item.hint && <p className="truncate text-xs text-muted">{item.hint}</p>}
                   </div>
-                  {item.badge && <span className="shrink-0 font-mono text-[10px] uppercase tracking-label text-muted">{item.badge}</span>}
+                  {item.badge && <span className="shrink-0 text-xs text-muted">{item.badge}</span>}
                 </div>
               </li>
             );

@@ -8,6 +8,7 @@ from jose import JWTError
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from kleelab.core.config import settings
 from kleelab.core.database import get_db
 from kleelab.core.security import (
     create_signed_token,
@@ -42,7 +43,7 @@ from kleelab.schemas.auth import (
     TwoStepStatus,
     UserLogin,
 )
-from kleelab.services import activity, notify, sessions, two_step
+from kleelab.services import activity, notify, projects as project_svc, sessions, two_step
 from kleelab.services.email import send_password_reset_email, send_security_notice
 
 
@@ -478,6 +479,8 @@ async def change_password(
     )
     await db.commit()
     result = await _sign_out_others(current_user, session_id, db, request)
+    site = settings.ADMIN_URL if project_svc.is_staff(current_user) else None
+    reset_page = f"{(site or settings.FRONTEND_URL).rstrip('/')}/forgot-password"
     try:
         send_security_notice(
             current_user.email,
@@ -488,6 +491,7 @@ async def change_password(
                 "If this was not you, use “Forgot your password?” on the sign-in page "
                 "straight away and tell us.",
             ],
+            ("Reset your password", reset_page),
         )
     except Exception:  # noqa: BLE001
         pass

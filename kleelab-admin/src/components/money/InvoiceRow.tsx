@@ -66,7 +66,7 @@ export function InvoiceRow({
       )}
     >
       <div className={clsx('min-w-0', !showClient && 'flex-1 basis-56')}>
-        <p className="font-mono text-[11px] uppercase tracking-label text-cobalt">
+        <p className="text-xs text-cobalt">
           {invoice.number}
           {invoice.kind && INVOICE_KIND[invoice.kind] && <span className="text-muted"> · {INVOICE_KIND[invoice.kind]}</span>}
         </p>
@@ -87,7 +87,7 @@ export function InvoiceRow({
           {invoice.project_title}
         </Link>
       </div>
-      <p className={clsx('font-display text-lg font-extrabold md:text-right', invoice.status === 'cancelled' && 'text-muted line-through')}>
+      <p className={clsx('font-display text-lg font-semibold md:text-right', invoice.status === 'cancelled' && 'text-muted line-through')}>
         {formatMoney(invoice.amount_cents, invoice.currency)}
       </p>
       <div className="text-xs">
@@ -102,7 +102,7 @@ export function InvoiceRow({
               : `Sent ${formatDate(invoice.created_at)}`}
         </p>
         {invoice.status === 'paid' && invoice.payment_reference && (
-          <p className="mt-0.5 truncate font-mono text-[10px] text-muted" title="Paystack reference">
+          <p className="mt-0.5 truncate tabular-nums text-xs text-muted" title="Paystack reference">
             Paystack {invoice.payment_reference}
           </p>
         )}
@@ -113,7 +113,7 @@ export function InvoiceRow({
             type="button"
             onClick={markPaid}
             disabled={busy !== null}
-            className="inline-flex items-center gap-1 rounded-full border border-ink/20 px-3 py-1 text-xs font-semibold hover:bg-ink hover:text-paper disabled:opacity-50"
+            className="inline-flex items-center gap-1 rounded-full bg-grid px-3 py-1 text-xs font-semibold hover:bg-ink hover:text-paper disabled:opacity-50"
           >
             <CheckIcon className="h-3.5 w-3.5" aria-hidden />
             {busy === 'paid' ? 'Saving…' : 'Mark paid'}
@@ -123,7 +123,7 @@ export function InvoiceRow({
           type="button"
           onClick={pdf}
           disabled={busy !== null}
-          className="inline-flex items-center gap-1 rounded-full border border-ink/10 px-3 py-1 text-xs font-semibold hover:border-ink disabled:opacity-50"
+          className="inline-flex items-center gap-1 rounded-full bg-grid px-3 py-1 text-xs font-semibold hover:border-ink disabled:opacity-50"
           aria-label={`Download ${invoice.number} as a PDF`}
         >
           <ArrowDownTrayIcon className="h-3.5 w-3.5" aria-hidden />

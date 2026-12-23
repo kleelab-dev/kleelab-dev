@@ -41,7 +41,7 @@ export function ContactView({ id }: { id: string }) {
   if (error) {
     return (
       <div>
-        <h1 className="font-display text-3xl font-extrabold tracking-tightest">Contact</h1>
+        <h1 className="font-display text-3xl font-semibold">Contact</h1>
         <ErrorState
           className="mt-4"
           message={error}
@@ -56,7 +56,7 @@ export function ContactView({ id }: { id: string }) {
   if (!contact) {
     return (
       <div>
-        <h1 className="font-display text-3xl font-extrabold tracking-tightest">Contact</h1>
+        <h1 className="font-display text-3xl font-semibold">Contact</h1>
         <Skeleton rows={3} className="mt-4" />
       </div>
     );
@@ -79,8 +79,7 @@ export function ContactView({ id }: { id: string }) {
     <div>
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="min-w-0">
-          <p className="tag">contact</p>
-          <h1 className="mt-2 break-words font-display text-3xl font-extrabold tracking-tightest sm:text-4xl">{contact.name}</h1>
+          <h1 className="break-words font-display text-3xl font-semibold sm:text-4xl">{contact.name}</h1>
           <p className="mt-2 text-muted">{[contact.company, contact.email, contact.phone].filter(Boolean).join(' · ') || 'No other details'}</p>
           {contact.address && <p className="mt-1 whitespace-pre-line text-sm text-muted">{contact.address}</p>}
           {archived && <p className="mt-2 text-sm font-semibold text-danger">Archived. Archived contacts are not offered when raising an invoice.</p>}
@@ -124,7 +123,7 @@ export function ContactView({ id }: { id: string }) {
         )}
 
         <section aria-labelledby="inv-h">
-          <h2 id="inv-h" className="font-display text-lg font-extrabold tracking-tightest">
+          <h2 id="inv-h" className="font-display text-lg font-semibold">
             Invoices
           </h2>
           {contact.invoices.length === 0 ? (
@@ -132,7 +131,7 @@ export function ContactView({ id }: { id: string }) {
               Raise one from New invoice above.
             </EmptyState>
           ) : (
-            <ul className="mt-3 divide-y divide-ink/10 rounded-2xl border border-ink/10 bg-white">
+            <ul className="mt-3 divide-y divide-ink/10 rounded-tl-[20px] bg-grid/50">
               {contact.invoices.map((invoice) => {
                 const status = INVOICE_STATUS[invoice.status];
                 return (
@@ -162,7 +161,7 @@ export function ContactView({ id }: { id: string }) {
         </section>
 
         <section aria-labelledby="rec-h">
-          <h2 id="rec-h" className="font-display text-lg font-extrabold tracking-tightest">
+          <h2 id="rec-h" className="font-display text-lg font-semibold">
             Receipts
           </h2>
           {contact.receipts.length === 0 ? (
@@ -170,7 +169,7 @@ export function ContactView({ id }: { id: string }) {
               A receipt is made each time a payment is recorded.
             </EmptyState>
           ) : (
-            <ul className="mt-3 divide-y divide-ink/10 rounded-2xl border border-ink/10 bg-white">
+            <ul className="mt-3 divide-y divide-ink/10 rounded-tl-[20px] bg-grid/50">
               {contact.receipts.map((receipt) => {
                 const voided = Boolean(receipt.voided_at);
                 return (
@@ -178,7 +177,7 @@ export function ContactView({ id }: { id: string }) {
                     <div className={`min-w-0 flex-1 basis-56 ${voided ? 'text-muted' : ''}`}>
                       <p className={`font-semibold ${voided ? 'line-through' : ''}`}>
                         {receipt.number}
-                        {voided && <span className="ml-2 rounded-full bg-danger-soft px-2 py-px font-mono text-[10px] uppercase tracking-label text-danger">Void</span>}
+                        {voided && <span className="ml-2 rounded-full bg-danger-soft px-2 py-px text-xs text-danger">Void</span>}
                       </p>
                       <p className="text-xs text-muted">
                         {PAYMENT_METHOD[receipt.method]} · {formatDate(receipt.received_on)}

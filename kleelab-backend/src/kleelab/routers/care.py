@@ -109,7 +109,7 @@ async def start_care_plan(
 
     svc.notify_client(project, f"Your care plan has started: {plan.name}, {_plan_price(plan)}")
     for invoice in invoices:
-        svc.notify_client(project, care.invoice_notice(invoice))
+        svc.notify_client(project, care.invoice_notice(invoice), about="invoice")
     return await _reload(db, project_id, staff)
 
 
@@ -174,9 +174,9 @@ async def patch_care_plan(
     await svc.touch(db, project)
     await db.commit()
     if notice:
-        svc.notify_client(project, notice)
+        svc.notify_client(project, notice, about="notice")
     for invoice in invoices:
-        svc.notify_client(project, care.invoice_notice(invoice))
+        svc.notify_client(project, care.invoice_notice(invoice), about="invoice")
     return await _reload(db, project.id, staff)
 
 

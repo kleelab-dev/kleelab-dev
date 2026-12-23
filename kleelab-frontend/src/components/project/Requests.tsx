@@ -23,11 +23,11 @@ export function RequestList({
   return (
     <ul className="grid gap-2">
       {ordered.map((request) => (
-        <li key={request.id} className="rounded-2xl border border-ink/10 bg-white p-3.5">
+        <li key={request.id} className="rounded-tl-[20px] bg-grid/50 p-3.5">
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-sm font-semibold">{REQUEST_KIND[request.kind].label}</span>
             <Pill tone={REQUEST_STATUS[request.status].tone}>{team ? REQUEST_STATUS[request.status].teamLabel : REQUEST_STATUS[request.status].label}</Pill>
-            <span className="ml-auto font-mono text-[10px] uppercase tracking-label text-muted">{formatDate(request.created_at)}</span>
+            <span className="ml-auto text-xs text-muted">{formatDate(request.created_at)}</span>
           </div>
           {request.message && <p className="mt-1.5 whitespace-pre-line break-words text-sm text-muted">{request.message}</p>}
           {renderControls && <div className="mt-2.5">{renderControls(request)}</div>}
@@ -94,7 +94,7 @@ export function RequestForm({
                 setSent(false);
               }}
               className={clsx(
-                'rounded-2xl border p-3 text-left transition-colors',
+                'rounded-tl-[20px] border p-3 text-left transition-colors',
                 kind === option ? 'border-cobalt bg-cobalt-soft' : 'border-ink/10 bg-white hover:border-ink/40',
               )}
             >

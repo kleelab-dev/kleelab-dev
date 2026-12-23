@@ -106,7 +106,7 @@ export function AttachmentPicker({ id, files, disabled }: { id: string; files: R
           {files.pending.map((item) => (
             <li
               key={item.key}
-              className={`relative overflow-hidden rounded-lg border bg-white ${item.failed ? 'border-danger' : 'border-ink/10'}`}
+              className={`relative overflow-hidden rounded-tl-[16px] border-2 bg-white ${item.failed ? 'border-danger' : 'border-ink/10'}`}
             >
               {item.preview ? (
                 // eslint-disable-next-line @next/next/no-img-element -- a local preview of the picked file
@@ -118,7 +118,7 @@ export function AttachmentPicker({ id, files, disabled }: { id: string; files: R
               )}
               <div className="border-t border-ink/10 px-2 py-1.5">
                 <p className="truncate text-xs font-semibold" title={item.name}>{item.name}</p>
-                <p className={`truncate text-[11px] ${item.failed ? 'text-danger' : 'text-muted'}`}>
+                <p className={`truncate text-xs ${item.failed ? 'text-danger' : 'text-muted'}`}>
                   {item.failed ?? (item.file ? formatSize(item.size) : 'Uploading…')}
                 </p>
               </div>

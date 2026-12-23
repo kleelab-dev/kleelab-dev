@@ -41,14 +41,13 @@ export function CarePlans() {
     <section className="mt-10">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="tag">every month</p>
-          <h2 className="mt-1 font-display text-2xl font-extrabold tracking-tight">Care plans</h2>
+          <h2 className="font-display text-2xl font-semibold tracking-tight">Care plans</h2>
           <p className="mt-1 text-sm text-muted">Each one sends its own invoice on its date. Start or change one from the project page.</p>
         </div>
         {plans && plans.length > 0 && (
           <p className="text-right">
-            <span className="block font-mono text-[10px] uppercase tracking-label text-muted">Coming in a month</span>
-            <span className="font-display text-2xl font-extrabold">{formatTotals(monthly(plans))}</span>
+            <span className="block text-xs text-muted">Coming in a month</span>
+            <span className="font-display text-2xl font-semibold">{formatTotals(monthly(plans))}</span>
           </p>
         )}
       </div>

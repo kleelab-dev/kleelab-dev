@@ -65,7 +65,7 @@ export function LeadView({ leadId }: { leadId: string }) {
   if (!lead) {
     return (
       <div>
-        <Link href="/leads" className="font-mono text-[11px] uppercase tracking-label text-muted no-underline hover:text-ink">← All enquiries</Link>
+        <Link href="/leads" className="text-xs text-muted no-underline hover:text-ink">← All enquiries</Link>
         {error ? (
           <ErrorState message={error} onRetry={() => { setError(null); setAttempt((n) => n + 1); }} className="mt-6" />
         ) : (
@@ -80,14 +80,14 @@ export function LeadView({ leadId }: { leadId: string }) {
 
   return (
     <div>
-      <Link href="/leads" className="font-mono text-[11px] uppercase tracking-label text-muted no-underline hover:text-ink">← All enquiries</Link>
+      <Link href="/leads" className="text-xs text-muted no-underline hover:text-ink">← All enquiries</Link>
       <div className="mt-3 flex flex-wrap items-start justify-between gap-4">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
             <Pill tone={LEAD_STATUS[lead.status].tone}>{LEAD_STATUS[lead.status].label}</Pill>
             <span className="text-xs text-muted">{leadSource(lead.source)} · {formatDateTime(lead.created_at)}</span>
           </div>
-          <h1 className="mt-2 break-words font-display text-3xl font-extrabold tracking-tightest sm:text-4xl">
+          <h1 className="mt-2 break-words font-display text-3xl font-semibold sm:text-4xl">
             {lead.name || lead.email}
             {lead.company && <span className="font-bold text-muted"> · {lead.company}</span>}
           </h1>
@@ -101,9 +101,9 @@ export function LeadView({ leadId }: { leadId: string }) {
         )}
       </div>
 
-      {error && <p role="alert" className="mt-6 rounded-xl bg-danger-soft p-4 text-sm text-danger">{error}</p>}
+      {error && <p role="alert" className="mt-6 rounded-tl-[20px] bg-danger-soft p-4 text-sm text-danger">{error}</p>}
       {notice && !error && (
-        <p role="status" className="mt-6 flex items-center gap-2 rounded-xl bg-mint p-3 text-sm text-ink">
+        <p role="status" className="mt-6 flex items-center gap-2 rounded-tl-[20px] bg-mint p-3 text-sm text-ink">
           <CheckIcon className="h-4 w-4" aria-hidden />
           {notice}
         </p>
@@ -112,7 +112,6 @@ export function LeadView({ leadId }: { leadId: string }) {
       <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
         <div className="grid min-w-0 content-start gap-6">
           <Panel
-            tag="their message"
             title={lead.feature_requested || 'Enquiry'}
             action={lead.portfolio_item_id && (
               <Link href={`/portfolio/${lead.portfolio_item_id}`} className="shrink-0 text-sm font-semibold text-cobalt hover:underline">
@@ -129,8 +128,7 @@ export function LeadView({ leadId }: { leadId: string }) {
 
           {lead.calls.length > 0 && (
             <section>
-              <p className="tag">free first call</p>
-              <h2 className="mt-1 font-display text-xl font-extrabold tracking-tight">{lead.calls.length === 1 ? 'Call' : 'Calls'}</h2>
+              <h2 className="font-display text-xl font-semibold tracking-tight">{lead.calls.length === 1 ? 'Call' : 'Calls'}</h2>
               <div className="mt-3 grid gap-3">
                 {lead.calls.map((call) => (
                   <CallCard
@@ -172,7 +170,7 @@ export function LeadView({ leadId }: { leadId: string }) {
         </div>
 
         <aside className="grid content-start gap-6">
-          <Panel tag="where it stands" title="Status">
+          <Panel title="Status">
             <div className="flex flex-wrap gap-2">
               {STATUS_ACTIONS.map((s) => {
                 const blocked = s.value === 'won' && !lead.project_id;
@@ -185,7 +183,7 @@ export function LeadView({ leadId }: { leadId: string }) {
                     onClick={() => update({ status: s.value }, `Marked as “${s.label}”.`)}
                     className={clsx(
                       'rounded-full px-3 py-1.5 text-xs font-medium',
-                      lead.status === s.value ? 'bg-ink text-paper' : 'border border-ink/10 hover:border-ink disabled:opacity-40 disabled:hover:border-ink/10',
+                      lead.status === s.value ? 'bg-ink text-paper' : 'bg-grid hover:bg-line disabled:opacity-40',
                     )}
                   >
                     {s.label}
@@ -197,7 +195,7 @@ export function LeadView({ leadId }: { leadId: string }) {
 
           <FollowUp key={lead.follow_up_on ?? 'none'} lead={lead} open={open} onSave={(value, message) => update({ follow_up_on: value }, message)} />
 
-          <Panel tag="contact" title="Details">
+          <Panel title="Details">
             <dl className="grid gap-3 text-sm">
               <Detail label="Email">
                 <CopyEmail email={lead.email} />
@@ -218,7 +216,7 @@ export function LeadView({ leadId }: { leadId: string }) {
 function Detail({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div>
-      <dt className="font-mono text-[10px] uppercase tracking-label text-muted">{label}</dt>
+      <dt className="text-xs text-muted">{label}</dt>
       <dd className="mt-0.5 break-words text-ink">{children}</dd>
     </div>
   );
@@ -244,7 +242,6 @@ function Proposals({ lead, onError }: { lead: LeadDetail; onError: (message: str
 
   return (
     <Panel
-      tag="quote"
       title="Proposals"
       action={
         canWrite && (
@@ -267,11 +264,11 @@ function Proposals({ lead, onError }: { lead: LeadDetail; onError: (message: str
             <li key={p.id}>
               <Link
                 href={`/proposals/${p.id}`}
-                className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-ink/10 px-4 py-3 text-sm text-ink no-underline hover:border-ink"
+                className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-tl-[20px] px-4 py-3 text-sm text-ink no-underline hover:bg-grid bg-grid/50"
               >
-                <span className="font-mono text-xs text-muted">{p.reference}</span>
+                <span className="tabular-nums text-xs text-muted">{p.reference}</span>
                 <span className="min-w-0 flex-1 truncate font-semibold">{p.title}</span>
-                <span className="font-mono text-xs">{formatMoney(p.total_cents, p.currency)}</span>
+                <span className="tabular-nums text-xs">{formatMoney(p.total_cents, p.currency)}</span>
                 <Pill tone={PROPOSAL_STATUS[p.status].tone}>{PROPOSAL_STATUS[p.status].label}</Pill>
                 <span className="w-full text-xs text-muted">{proposalLine(p)}</span>
               </Link>
@@ -303,7 +300,7 @@ function FollowUp({ lead, open, onSave }: { lead: LeadDetail; open: boolean; onS
   ];
 
   return (
-    <Panel tag={due ? 'due now' : 'reminder'} title="Follow up">
+    <Panel note={due ? 'Due now' : undefined} title="Follow up">
       {!open && <p className="mb-3 text-xs text-muted">This enquiry is closed, so it will not show on Today.</p>}
       <p className="text-sm text-muted">
         {lead.follow_up_on ? (
@@ -320,7 +317,7 @@ function FollowUp({ lead, open, onSave }: { lead: LeadDetail; open: boolean; onS
             key={q.days}
             type="button"
             onClick={() => onSave(todayISO(q.days), `Follow-up set for ${formatDate(todayISO(q.days))}.`)}
-            className="rounded-full border border-ink/10 px-3 py-1 text-xs hover:border-ink"
+            className="rounded-full bg-grid px-3 py-1 text-xs hover:border-ink"
           >
             {q.label}
           </button>
@@ -377,7 +374,7 @@ function ReplyBox({ lead, onSent, onError }: { lead: LeadDetail; onSent: (lead: 
   const ready = subject.trim().length > 0 && body.trim().length > 0;
 
   return (
-    <Panel tag="by email" title={`Reply to ${firstName || lead.email}`} className="shadow-block">
+    <Panel title={`Reply to ${firstName || lead.email}`}>
       <form
         className="grid gap-3"
         onSubmit={(e) => {
@@ -447,7 +444,7 @@ function History({ lead, onAdded, onError }: { lead: LeadDetail; onAdded: (lead:
   const entries = [...lead.notes].reverse();
 
   return (
-    <Panel tag={`${lead.notes.length} ${lead.notes.length === 1 ? 'entry' : 'entries'}`} title="History">
+    <Panel note={`${lead.notes.length} ${lead.notes.length === 1 ? 'entry' : 'entries'}`} title="History">
       <form onSubmit={add} className="grid gap-2">
         <label htmlFor="lead_note" className="label">Add a private note</label>
         <textarea
@@ -486,7 +483,7 @@ function History({ lead, onAdded, onError }: { lead: LeadDetail; onAdded: (lead:
                   {entry.kind === 'email' ? ' emailed them' : ' added a note'} · {formatDateTime(entry.created_at)}
                 </p>
                 {entry.subject && <p className="mt-1 text-sm font-semibold">{entry.subject}</p>}
-                <p className="mt-1 whitespace-pre-line break-words rounded-xl bg-paper p-3 text-sm leading-6 text-ink-soft">{entry.body}</p>
+                <p className="mt-1 whitespace-pre-line break-words rounded-tl-[20px] bg-paper p-3 text-sm leading-6 text-ink-soft">{entry.body}</p>
               </div>
             </li>
           ))}

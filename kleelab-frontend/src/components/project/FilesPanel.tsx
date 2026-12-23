@@ -76,17 +76,17 @@ export function FilesPanel({
   return (
     <div>
       {files.length || links.length ? (
-        <ul className="grid gap-2">
+        <ul className="grid grid-cols-1 gap-2">
           {links.map((update) =>
             update.link_url ? (
-              <li key={`link-${update.id}`} className="flex items-center gap-2 rounded-2xl border border-ink/10 bg-white p-2.5 sm:gap-3 sm:p-3">
+              <li key={`link-${update.id}`} className="flex items-center gap-2 rounded-tl-[20px] bg-grid/50 p-2.5 sm:gap-3 sm:p-3">
                 <LinkIcon className="h-5 w-5 shrink-0 text-muted" aria-hidden />
                 <div className="min-w-0 flex-1">
                   <a
                     href={update.link_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="block min-h-6 max-w-full truncate text-sm font-semibold text-cobalt hover:underline"
+                    className="relative block min-h-6 max-w-full truncate text-sm font-semibold text-cobalt hover:underline"
                     title={update.title || update.link_label || update.link_url}
                   >
                     {update.title || update.link_label || 'Link'}
@@ -110,13 +110,13 @@ export function FilesPanel({
             ) : null,
           )}
           {files.map((file) => (
-            <li key={file.id} className="flex items-center gap-2 rounded-2xl border border-ink/10 bg-white p-2.5 sm:gap-3 sm:p-3">
+            <li key={file.id} className="flex items-center gap-2 rounded-tl-[20px] bg-grid/50 p-2.5 sm:gap-3 sm:p-3">
               <PaperClipIcon className="h-5 w-5 shrink-0 text-muted" aria-hidden />
               <div className="min-w-0 flex-1">
                 <button
                   type="button"
                   onClick={() => download(file)}
-                  className="block min-h-6 max-w-full truncate text-left text-sm font-semibold text-cobalt hover:underline"
+                  className="relative block min-h-6 max-w-full truncate text-left text-sm font-semibold text-cobalt hover:underline"
                   title={file.filename}
                 >
                   {file.filename}

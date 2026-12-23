@@ -83,7 +83,7 @@ export function ContactList() {
               {contacts.length} {contacts.length === 1 ? 'contact' : 'contacts'}
               {archived ? ' (archived)' : ''}
             </p>
-            <ul className="divide-y divide-ink/10 rounded-2xl border border-ink/10 bg-white">
+            <ul className="divide-y divide-ink/10 rounded-tl-[20px] bg-grid/50">
               {contacts.map((contact) => (
                 <li key={contact.id}>
                   <Link href={`/money/contacts/${contact.id}`} className="flex flex-wrap items-center gap-x-4 gap-y-1 px-4 py-3 text-sm no-underline hover:bg-ink/5">
@@ -91,7 +91,7 @@ export function ContactList() {
                       <span className="block truncate font-semibold text-ink">{contact.name}</span>
                       <span className="block truncate text-xs text-muted">{[contact.company, contact.email].filter(Boolean).join(' · ') || 'No other details'}</span>
                     </span>
-                    <span className="font-mono text-[11px] uppercase tracking-label text-muted">
+                    <span className="text-xs text-muted">
                       {contact.invoice_count} {contact.invoice_count === 1 ? 'invoice' : 'invoices'} · {contact.receipt_count} {contact.receipt_count === 1 ? 'receipt' : 'receipts'}
                     </span>
                   </Link>

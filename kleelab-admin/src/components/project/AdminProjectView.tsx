@@ -82,7 +82,7 @@ export function AdminProjectView({ projectId }: { projectId: string }) {
   if (error) {
     return (
       <div className="card max-w-md p-7">
-        <p className="font-display text-2xl font-extrabold">Project not found</p>
+        <p className="font-display text-2xl font-semibold">Project not found</p>
         <p className="mt-2 text-sm text-muted">{error}</p>
         <Link href="/projects" className="mt-5 inline-block text-sm font-semibold text-cobalt">← All projects</Link>
       </div>
@@ -110,7 +110,7 @@ export function AdminProjectView({ projectId }: { projectId: string }) {
   // The pack matters once the work is nearly done; before that it sits lower down.
   const handingOver = project.status === 'completed' || Boolean(project.handover);
   const handover = (
-    <Panel tag="hand-over" title="Hand-over pack">
+    <Panel title="Hand-over pack">
       <HandoverEditor key={project.handover?.updated_at ?? 'new'} project={project} save={save} />
     </Panel>
   );
@@ -119,24 +119,24 @@ export function AdminProjectView({ projectId }: { projectId: string }) {
     <div>
       <ProjectHeader project={project} backHref="/projects" backLabel="All projects" />
       <ClientBar project={project} staff={staff} save={quiet} />
-      {saveError && <p role="alert" className="mt-6 rounded-xl bg-danger-soft p-4 text-sm text-danger">{saveError}</p>}
+      {saveError && <p role="alert" className="mt-6 rounded-tl-[20px] bg-danger-soft p-4 text-sm text-danger">{saveError}</p>}
 
       <div className="mt-10 grid gap-6 lg:grid-cols-[minmax(0,1fr)_400px]">
         <div className="grid content-start gap-6">
           {handingOver && handover}
-          <Panel tag="write" title="Post an update">
+          <Panel title="Post an update">
             <PostUpdate project={project} save={save} />
           </Panel>
-          <Panel tag="history" title="Everything posted">
+          <Panel title="Everything posted">
             <UpdateFeed projectId={project.id} updates={project.updates} stages={project.stages} team empty="Nothing posted yet." />
           </Panel>
           {!handingOver && handover}
         </div>
         <aside className="grid content-start gap-6">
-          <Panel tag={stillNeeded ? `waiting on ${stillNeeded}` : 'getting started'} title="What we need from the client">
+          <Panel note={stillNeeded ? `Waiting on ${stillNeeded}` : undefined} title="What we need from the client">
             <ChecklistEditor project={project} save={save} />
           </Panel>
-          <Panel tag="plan" title="Steps">
+          <Panel title="Steps">
             <StageTimeline
               stages={project.stages}
               team
@@ -145,7 +145,7 @@ export function AdminProjectView({ projectId }: { projectId: string }) {
             <AddStage project={project} save={save} />
             <SaveAsTemplate project={project} />
           </Panel>
-          <Panel tag={openRequests ? `${openRequests} need an answer` : 'asked for'} title="Extra services">
+          <Panel note={openRequests ? `${openRequests} need an answer` : undefined} title="Extra services">
             {project.requests.length ? (
               <RequestList
                 requests={project.requests}
@@ -168,19 +168,19 @@ export function AdminProjectView({ projectId }: { projectId: string }) {
             )}
             {project.requests.length > 0 && <p className="mt-3 text-xs text-muted">The client gets an email when you agree, say no, or finish.</p>}
           </Panel>
-          <Panel tag="shared" title="Files">
+          <Panel title="Files">
             <FilesPanel project={project} team onChange={replace} />
           </Panel>
-          <Panel tag="money" title="Invoices">
+          <Panel title="Invoices">
             <AdminInvoices project={project} onChange={replace} />
           </Panel>
-          <Panel tag={project.care_plan ? 'after launch' : 'not started'} title="Care plan">
+          <Panel note={project.care_plan ? undefined : 'Not started'} title="Care plan">
             <CarePlanPanel key={project.care_plan?.id ?? 'none'} project={project} save={save} />
           </Panel>
-          <Panel tag="team only" title="Time">
+          <Panel title="Time">
             <TimePanel project={project} onLogged={timeLogged} />
           </Panel>
-          <Panel tag="about" title="Project details">
+          <Panel title="Project details">
             <ProjectDetails key={detailsVersion} project={project} save={save} />
           </Panel>
         </aside>
@@ -207,9 +207,9 @@ function ClientBar({ project, staff, save }: { project: ProjectDetail; staff: St
   }
 
   return (
-    <div className="mt-6 flex flex-wrap items-end gap-x-8 gap-y-4 rounded-2xl border border-ink/10 bg-white p-4">
+    <div className="mt-6 flex flex-wrap items-end gap-x-8 gap-y-4 rounded-tl-[20px] bg-grid/50 p-4">
       <div className="min-w-0">
-        <p className="font-mono text-[10px] uppercase tracking-label text-muted">Client</p>
+        <p className="text-xs text-muted">Client</p>
         {project.client_id ? (
           <Link href={`/clients/${project.client_id}`} className="font-semibold text-ink no-underline hover:text-cobalt">
             {project.client_name || 'No name yet'}
@@ -220,7 +220,7 @@ function ClientBar({ project, staff, save }: { project: ProjectDetail; staff: St
         <p className="truncate text-sm text-muted">{project.client_email}</p>
       </div>
       <div>
-        <label htmlFor="owner" className="font-mono text-[10px] uppercase tracking-label text-muted">Looked after by</label>
+        <label htmlFor="owner" className="text-xs text-muted">Looked after by</label>
         <select
           id="owner"
           value={project.owner_id ?? ''}
@@ -264,7 +264,7 @@ function StageControls({ project, stage, save }: { project: ProjectDetail; stage
 
   if (editing) {
     return (
-      <form onSubmit={rename} className="grid gap-2 rounded-xl border border-ink/10 bg-paper p-3">
+      <form onSubmit={rename} className="grid gap-2 rounded-tl-[20px] bg-paper p-3">
         <div>
           <label htmlFor={`sn-${stage.id}`} className="label">Name</label>
           <input id={`sn-${stage.id}`} value={name} onChange={(e) => setName(e.target.value)} className="field py-1.5 text-sm" maxLength={80} />
@@ -281,7 +281,7 @@ function StageControls({ project, stage, save }: { project: ProjectDetail; stage
     );
   }
 
-  const icon = 'grid h-8 w-8 place-items-center rounded-full border border-ink/10 bg-white hover:border-ink disabled:opacity-30 disabled:hover:border-ink/10';
+  const icon = 'grid h-8 w-8 place-items-center rounded-full bg-grid hover:border-ink disabled:opacity-30 disabled:hover:border-ink/10';
   return (
     <div className="flex flex-wrap items-center gap-2">
       <select
@@ -495,9 +495,9 @@ function PostUpdate({ project, save }: { project: ProjectDetail; save: Save }) {
             className={
               form.kind === k.value
                 ? k.value === 'note'
-                  ? 'rounded-xl border border-sun bg-sun-soft p-3 text-left'
-                  : 'rounded-xl border border-cobalt bg-cobalt-soft p-3 text-left'
-                : 'rounded-xl border border-ink/10 bg-white p-3 text-left hover:border-ink'
+                  ? 'rounded-tl-[20px] bg-sun-soft p-3 text-left'
+                  : 'rounded-tl-[20px] bg-cobalt-soft p-3 text-left'
+                : 'rounded-tl-[20px] bg-grid/50 p-3 text-left hover:bg-grid'
             }
           >
             <span className="block text-sm font-semibold">{k.label}</span>

@@ -67,7 +67,7 @@ export function CallCard({
         <Pill tone={s.tone}>{s.label}</Pill>
         <span className="text-xs text-muted">{call.duration_minutes} min</span>
       </div>
-      <h3 className={clsx('mt-2 flex items-center gap-2 font-display text-xl font-extrabold tracking-tight', call.status === 'cancelled' && 'text-muted line-through')}>
+      <h3 className={clsx('mt-2 flex items-center gap-2 font-display text-xl font-semibold tracking-tight', call.status === 'cancelled' && 'text-muted line-through')}>
         <PhoneIcon className="h-4 w-4 shrink-0" aria-hidden />
         {callWhen(call.starts_at)}
       </h3>
@@ -86,7 +86,7 @@ export function CallCard({
       )}
       {call.phone && (
         <p className="mt-0.5 flex flex-wrap items-center gap-x-3 text-sm text-muted">
-          <a href={`tel:${call.phone}`} className="font-mono text-ink no-underline hover:text-cobalt">{call.phone}</a>
+          <a href={`tel:${call.phone}`} className="tabular-nums text-ink no-underline hover:text-cobalt">{call.phone}</a>
           <a href={`https://wa.me/${call.phone.slice(1)}`} target="_blank" rel="noreferrer" className="text-xs font-semibold text-cobalt">
             WhatsApp
           </a>
@@ -94,7 +94,7 @@ export function CallCard({
       )}
       {call.notes &&<p className="mt-3 whitespace-pre-line text-sm leading-6 text-ink-soft">{call.notes}</p>}
       {call.status === 'cancelled' && call.cancel_reason && (
-        <p className="mt-3 rounded-lg bg-paper px-3 py-2 text-sm text-muted">Reason: {call.cancel_reason}</p>
+        <p className="mt-3 rounded-tl-[20px] bg-paper px-3 py-2 text-sm text-muted">Reason: {call.cancel_reason}</p>
       )}
       {live && !cancelling && (
         <button type="button" onClick={() => setCancelling(true)} className="mt-3 text-sm font-semibold text-danger underline-offset-4 hover:underline">

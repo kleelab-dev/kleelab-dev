@@ -53,7 +53,7 @@ export function Modal({
     >
       <div className="max-h-[85vh] overflow-y-auto p-5 sm:p-6">
         <div className="flex items-start justify-between gap-3">
-          <h2 id={titleId} className="font-display text-xl font-extrabold tracking-tight">
+          <h2 id={titleId} className="font-display text-xl font-semibold tracking-tight">
             {title}
           </h2>
           <button

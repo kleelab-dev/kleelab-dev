@@ -113,9 +113,8 @@ export function ClientProjectView({ projectId }: { projectId: string }) {
 
       {/* 1. Over to you: only while something is waiting on the client. */}
       {needsYou && (
-        <section className="mt-8 rounded-3xl border border-sun bg-sun-soft p-4 sm:mt-10 sm:p-6" aria-labelledby="needs-you">
-          <p className="tag text-ink">waiting for you</p>
-          <h2 id="needs-you" className="mt-1 font-display text-2xl font-extrabold tracking-tight">
+        <section className="mt-8 rounded-tl-[48px] bg-sun p-6 sm:mt-10 sm:rounded-tl-[80px] sm:p-10" aria-labelledby="needs-you">
+          <h2 id="needs-you" className="font-display text-3xl sm:text-4xl font-semibold tracking-tight">
             Over to you
           </h2>
           {waitingStages.length > 0 && approvals.length === 0 && (
@@ -138,7 +137,7 @@ export function ClientProjectView({ projectId }: { projectId: string }) {
           )}
           {stillNeeded.length > 0 && (
             <div className="mt-5 border-t border-ink/10 pt-5">
-              <h3 className="font-display text-lg font-extrabold tracking-tight">What we need to get started</h3>
+              <h3 className="font-display text-lg font-semibold tracking-tight">What we need to get started</h3>
               <div className="mt-2">
                 <Checklist items={project.checklist} onTick={tick} />
               </div>
@@ -152,10 +151,10 @@ export function ClientProjectView({ projectId }: { projectId: string }) {
         </section>
       )}
 
-      <div className="mt-8 grid gap-6 sm:mt-10 lg:grid-cols-[minmax(0,1fr)_380px]">
-        <div className="grid min-w-0 content-start gap-6">
+      <div className="mt-8 grid grid-cols-1 gap-6 sm:mt-10 lg:grid-cols-[minmax(0,1fr)_380px]">
+        <div className="grid min-w-0 grid-cols-1 content-start gap-6">
           {/* 2. Where we are: every step, with what is happening now under the current one. */}
-          <Panel tag="the plan" title="Where we are" headingId={PLAN_HEADING}>
+          <Panel title="Where we are" headingId={PLAN_HEADING}>
             <StageTimeline
               stages={project.stages}
               renderControls={(stage) =>
@@ -182,7 +181,7 @@ export function ClientProjectView({ projectId }: { projectId: string }) {
           </Panel>
 
           {/* 3. Messages and updates. */}
-          <Panel tag="talk to us" title="Messages and updates">
+          <Panel title="Messages and updates">
             <MessageComposer
               projectId={project.id}
               onSend={async (body, attachmentIds) => setProject(await apiService.sendMessage(project.id, body, attachmentIds))}
@@ -193,9 +192,9 @@ export function ClientProjectView({ projectId }: { projectId: string }) {
           </Panel>
         </div>
 
-        <aside className="grid min-w-0 content-start gap-6">
+        <aside className="grid min-w-0 grid-cols-1 content-start gap-6">
           {/* 4. Files and links: previews and links first, then files. */}
-          <Panel tag="shared" title="Files and links">
+          <Panel title="Files and links">
             <FilesPanel
               project={project}
               links={links}
@@ -207,8 +206,8 @@ export function ClientProjectView({ projectId }: { projectId: string }) {
           {/* 5. Invoices: only when there are any. */}
           {(invoices.length > 0 || !!project.balance_due_cents) && (
             <div id="invoices" className="scroll-mt-24">
-              <Panel tag="payments" title="Invoices">
-                <div className="grid gap-2">
+              <Panel title="Invoices">
+                <div className="grid grid-cols-1 gap-2">
                   {invoices.length > 0 && <InvoiceList invoices={invoices} projectId={project.id} />}
                   <BalanceDue project={project} />
                 </div>
@@ -254,7 +253,7 @@ function AfterLaunch({ project, onRequest }: { project: ProjectDetail; onRequest
   };
 
   return (
-    <Panel tag="after launch" title="Looking after your site" className={project.handover ? 'border-sun bg-sun-soft' : undefined}>
+    <Panel title="Looking after your site" className={project.handover ? 'bg-sun-soft' : undefined}>
       <div className="grid gap-6">
         {project.handover && (
           <div>
@@ -328,20 +327,20 @@ function ProjectSkeleton() {
       <div className="card mt-8 p-5 sm:mt-10 sm:p-6">
         <Bone className="h-3 w-24" />
         <Bone className="mt-3 h-6 w-40" />
-        <Bone className="mt-5 h-16 w-full rounded-xl" />
+        <Bone className="mt-5 h-16 w-full rounded-tl-[20px]" />
       </div>
-      <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_380px]">
-        <div className="grid content-start gap-6">
+      <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_380px]">
+        <div className="grid min-w-0 grid-cols-1 content-start gap-6">
           {[0, 1].map((i) => (
             <div key={i} className="card p-5 sm:p-6">
               <Bone className="h-3 w-24" />
               <Bone className="mt-3 h-5 w-48" />
-              <Bone className="mt-5 h-16 w-full rounded-xl" />
-              <Bone className="mt-3 h-16 w-full rounded-xl" />
+              <Bone className="mt-5 h-16 w-full rounded-tl-[20px]" />
+              <Bone className="mt-3 h-16 w-full rounded-tl-[20px]" />
             </div>
           ))}
         </div>
-        <div className="grid content-start gap-6">
+        <div className="grid min-w-0 grid-cols-1 content-start gap-6">
           {[0, 1, 2].map((i) => (
             <div key={i} className="card p-5 sm:p-6">
               <Bone className="h-3 w-20" />

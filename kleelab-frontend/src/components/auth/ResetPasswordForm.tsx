@@ -17,7 +17,7 @@ export function ResetPasswordForm({ token }: { token: string }) {
 
   if (!token) {
     return (
-      <AuthShell tag="link problem" title="This link is incomplete" intro="Open the link from your email exactly as it was sent, or ask for a new one.">
+      <AuthShell title="This link is incomplete" intro="Open the link from your email exactly as it was sent, or ask for a new one.">
         <Link href="/forgot-password" className="mt-6 inline-block text-sm font-medium text-cobalt">
           Request a new link →
         </Link>
@@ -52,7 +52,7 @@ export function ResetPasswordForm({ token }: { token: string }) {
   }
 
   return (
-    <AuthShell tag="set password" title="Set your password" intro="Choose a password for your KleeLab dashboard. You will use it with your email address to sign in.">
+    <AuthShell title="Set your password" intro="Choose a password for your KleeLab dashboard. You will use it with your email address to sign in.">
       <form className="mt-7 grid gap-4" onSubmit={submit} noValidate>
         <div>
           <label htmlFor="email" className="label">Your email</label>

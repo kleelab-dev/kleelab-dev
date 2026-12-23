@@ -230,7 +230,7 @@ async def _apply(db: AsyncSession, payment_id: UUID, data: dict[str, Any]) -> No
     )
     await svc.touch(db, project)
     await db.commit()
-    svc.notify_client(project, svc.paid_notice(invoice))
+    svc.notify_client(project, svc.paid_notice(invoice), about="paid")
     _notify_team(project, f"{invoice.number} paid online", [
         f"{project.reference} {project.title}: {paid_money} received by card through Paystack.",
         f"Reference: {payment.reference}",

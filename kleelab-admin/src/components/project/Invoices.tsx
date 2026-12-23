@@ -30,13 +30,13 @@ export function InvoiceList({
         const status = INVOICE_STATUS[invoice.status];
         const late = isLate(invoice);
         return (
-          <li key={invoice.id} className="rounded-xl border border-ink/10 bg-white p-3.5">
+          <li key={invoice.id} className="rounded-tl-[20px] bg-grid/50 p-3.5">
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-sm font-semibold">{invoice.title}</span>
               <Pill tone={late ? 'bg-danger-soft text-danger' : status.tone}>{late ? 'Overdue' : status.label}</Pill>
               {projectId && <PdfButton projectId={projectId} invoice={invoice} />}
             </div>
-            <p className="mt-1 font-display text-2xl font-extrabold">{formatMoney(invoice.amount_cents, invoice.currency)}</p>
+            <p className="mt-1 font-display text-2xl font-semibold">{formatMoney(invoice.amount_cents, invoice.currency)}</p>
             <p className="text-xs text-muted">
               {invoice.number}
               {invoice.kind && INVOICE_KIND[invoice.kind] ? ` · ${INVOICE_KIND[invoice.kind]}` : ''}
@@ -47,7 +47,7 @@ export function InvoiceList({
                   : ''}
             </p>
             {invoice.status === 'paid' && invoice.payment_reference && (
-              <p className="font-mono text-[10px] text-muted">Paystack {invoice.payment_reference}</p>
+              <p className="tabular-nums text-xs text-muted">Paystack {invoice.payment_reference}</p>
             )}
             {renderControls ? (
               <div className="mt-3">{renderControls(invoice)}</div>
@@ -230,10 +230,10 @@ export function AdminInvoices({ project, onChange }: { project: ProjectDetail; o
 export function BalanceDue({ project }: { project: ProjectDetail }) {
   if (!project.balance_due_cents || !project.balance_currency) return null;
   return (
-    <p className="rounded-xl border border-dashed border-ink/15 bg-paper p-3.5 text-sm">
-      <span className="font-mono text-[10px] uppercase tracking-label text-muted">at hand-over</span>
+    <p className="rounded-tl-[20px] bg-paper p-3.5 text-sm">
+      <span className="text-xs text-muted">at hand-over</span>
       <span className="mt-0.5 block">
-        <strong className="font-display text-lg font-extrabold">{formatMoney(project.balance_due_cents, project.balance_currency)}</strong>
+        <strong className="font-display text-lg font-semibold">{formatMoney(project.balance_due_cents, project.balance_currency)}</strong>
         {' '}is billed when the project is handed over.
       </span>
     </p>

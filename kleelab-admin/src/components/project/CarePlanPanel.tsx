@@ -110,17 +110,17 @@ export function CarePlanPanel({ project, save }: { project: ProjectDetail; save:
         <span className="text-sm font-semibold">{plan.name}</span>
         <Pill tone={status.tone}>{status.label}</Pill>
       </div>
-      <p className="font-display text-2xl font-extrabold">
+      <p className="font-display text-2xl font-semibold">
         {formatMoney(plan.amount_cents, plan.currency)}
         <span className="ml-1 text-sm font-normal text-muted">{CARE_INTERVAL[plan.interval].per}</span>
       </p>
       <dl className="grid grid-cols-2 gap-3 text-sm">
         <div>
-          <dt className="font-mono text-[10px] uppercase tracking-label text-muted">Next invoice</dt>
+          <dt className="text-xs text-muted">Next invoice</dt>
           <dd className="mt-0.5">{plan.status === 'paused' ? 'Paused' : formatDate(plan.next_bill_on)}</dd>
         </div>
         <div>
-          <dt className="font-mono text-[10px] uppercase tracking-label text-muted">Since</dt>
+          <dt className="text-xs text-muted">Since</dt>
           <dd className="mt-0.5">{formatDate(plan.started_on)}</dd>
         </div>
       </dl>

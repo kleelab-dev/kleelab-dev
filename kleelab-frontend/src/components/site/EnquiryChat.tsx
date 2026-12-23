@@ -123,7 +123,7 @@ export function EnquiryChat() {
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="fixed bottom-5 right-5 z-50 inline-flex items-center gap-2 rounded-full border-[1.5px] border-ink bg-sun px-5 py-3 font-semibold text-ink shadow-block-sm transition-transform hover:-translate-y-0.5 hover:shadow-block"
+          className="fixed bottom-5 right-5 z-50 inline-flex items-center gap-2 rounded-full bg-sun px-5 py-3 font-semibold text-ink transition-[padding] duration-300 hover:px-7"
         >
           <ChatBubbleLeftRightIcon className="h-5 w-5" aria-hidden />
           Ask us anything
@@ -133,32 +133,32 @@ export function EnquiryChat() {
       {open && (
         <section
           aria-label="Chat with KleeLab"
-          className="kl-rise fixed inset-x-3 bottom-3 z-50 flex max-h-[min(640px,calc(100dvh-1.5rem))] flex-col overflow-hidden rounded-2xl border-[1.5px] border-ink bg-paper shadow-block sm:inset-x-auto sm:right-5 sm:bottom-5 sm:w-[400px]"
+          className="kl-rise fixed inset-x-3 bottom-3 z-50 flex max-h-[min(640px,calc(100dvh-1.5rem))] flex-col overflow-hidden rounded-tl-[56px] bg-paper shadow-[0_20px_60px_rgb(6_18_61/0.35)] sm:inset-x-auto sm:right-5 sm:bottom-5 sm:w-[400px]"
         >
-          <header className="flex items-center justify-between border-b-[1.5px] border-ink bg-white px-4 py-3">
+          <header className="flex items-center justify-between bg-cobalt py-5 pl-10 pr-4 text-paper">
             <div>
-              <p className="font-display text-lg font-extrabold leading-none">KleeLab assistant</p>
-              <p className="mt-1 font-mono text-[10px] uppercase tracking-label text-muted">Answers now · a human replies by email</p>
+              <p className="font-display text-lg font-semibold leading-none">KleeLab assistant</p>
+              <p className="mt-1.5 text-xs">Answers now. A person replies by email.</p>
             </div>
             <button
               type="button"
               onClick={() => setOpen(false)}
-              className="grid h-9 w-9 place-items-center rounded-full hover:bg-ink/5"
+              className="grid h-9 w-9 place-items-center rounded-full hover:bg-white/15"
               aria-label="Close chat"
             >
               <XMarkIcon className="h-5 w-5" />
             </button>
           </header>
 
-          <div ref={scroller} className="bg-graph flex-1 space-y-3 overflow-y-auto px-4 py-4" aria-live="polite">
+          <div ref={scroller} className="bg-paper flex-1 space-y-3 overflow-y-auto px-4 py-4" aria-live="polite">
             {turns.map((turn, index) => (
               <div key={index} className={clsx('flex', turn.role === 'visitor' ? 'justify-end' : 'justify-start')}>
                 <p
                   className={clsx(
                     'max-w-[85%] whitespace-pre-line px-3.5 py-2.5 text-sm leading-relaxed',
                     turn.role === 'visitor'
-                      ? 'rounded-2xl rounded-br-md bg-cobalt text-white'
-                      : 'rounded-2xl rounded-bl-md border-[1.5px] border-ink bg-white',
+                      ? 'rounded-2xl rounded-br-none bg-cobalt text-white'
+                      : 'rounded-2xl rounded-bl-none bg-white',
                   )}
                 >
                   {turn.content}
@@ -167,7 +167,7 @@ export function EnquiryChat() {
             ))}
             {busy && (
               <div className="flex justify-start" aria-label="The assistant is typing">
-                <span className="flex gap-1 rounded-2xl rounded-bl-md border-[1.5px] border-ink bg-white px-4 py-3">
+                <span className="flex gap-1 rounded-2xl rounded-bl-none bg-white px-4 py-3">
                   {[0, 1, 2].map((dot) => (
                     <span key={dot} className="kl-dot h-1.5 w-1.5 rounded-full bg-ink" style={{ animationDelay: `${dot * 0.15}s` }} />
                   ))}
@@ -177,8 +177,8 @@ export function EnquiryChat() {
             {error && <p className="rounded-xl bg-danger-soft px-3 py-2 text-sm text-danger" role="alert">{error}</p>}
 
             {lead === 'open' || lead === 'sending' ? (
-              <form onSubmit={submitLead} className="rounded-2xl border-[1.5px] border-ink bg-white p-4" noValidate>
-                <p className="font-display text-base font-bold">Talk to a person</p>
+              <form onSubmit={submitLead} className="rounded-tl-[36px] bg-white p-5" noValidate>
+                <p className="font-display text-base font-semibold">Talk to a person</p>
                 <p className="mt-1 text-xs leading-relaxed text-muted">
                   Someone at KleeLab will read this conversation and reply by email, usually within a working day.
                 </p>
@@ -198,21 +198,20 @@ export function EnquiryChat() {
               </form>
             ) : null}
             {lead === 'sent' && (
-              <p className="rounded-2xl border-[1.5px] border-ink bg-mint px-4 py-3 text-sm">
-                <span className="stamp mr-2">Sent</span>
+              <p className="bg-cobalt-soft px-4 py-3 text-sm">
                 Thanks. The team has your conversation and will email you soon.
               </p>
             )}
           </div>
 
           {suggestions.length > 0 && !busy && (
-            <div className="flex flex-wrap gap-2 border-t border-line bg-paper px-4 pt-3">
+            <div className="flex flex-wrap gap-2 bg-paper px-4 pt-3">
               {suggestions.map((suggestion) => (
                 <button
                   key={suggestion}
                   type="button"
                   onClick={() => void send(suggestion)}
-                  className="rounded-full border-[1.5px] border-ink bg-white px-3 py-1 text-xs font-medium hover:bg-sun"
+                  className="rounded-full bg-grid px-3.5 py-1.5 text-xs font-semibold hover:bg-ink hover:text-paper"
                 >
                   {suggestion}
                 </button>
@@ -253,8 +252,8 @@ export function EnquiryChat() {
             </button>
           </form>
           {lead === 'hidden' && turns.length > 2 && (
-            <button type="button" onClick={() => setLead('open')} className="border-t border-line bg-white py-2 font-mono text-[10px] uppercase tracking-label text-cobalt hover:bg-cobalt-soft">
-              Prefer a human? Send this to the team →
+            <button type="button" onClick={() => setLead('open')} className="bg-grid py-2.5 text-sm font-semibold text-cobalt hover:bg-cobalt-soft">
+              Prefer a person? Send this to the team
             </button>
           )}
         </section>

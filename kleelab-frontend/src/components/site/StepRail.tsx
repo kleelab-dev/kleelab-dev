@@ -1,31 +1,16 @@
 import { clsx } from 'clsx';
 
-/** A numbered list of steps on a cobalt rail, with an optional stamp on the last one. */
-export function StepRail({ steps, stamp, className }: { steps: string[]; stamp?: string; className?: string }) {
+/** Steps in order, joined by the line. The last one is where the project starts moving. */
+export function StepRail({ steps, className }: { steps: string[]; className?: string }) {
   return (
-    <ol className={clsx('relative grid gap-5', className)}>
-      <span aria-hidden className="absolute bottom-4 left-[15px] top-4 w-[1.5px] bg-cobalt" />
+    <ol className={clsx('grid', className)}>
       {steps.map((step, index) => {
         const last = index === steps.length - 1;
         return (
-          <li key={step} className="relative flex gap-4">
-            <span
-              className={clsx(
-                'relative grid h-8 w-8 shrink-0 place-items-center rounded-full border-[1.5px] font-mono text-xs',
-                last ? 'border-ink bg-sun' : 'border-cobalt bg-white text-cobalt',
-              )}
-            >
-              {index + 1}
-            </span>
-            <span className="min-w-0 pt-1 leading-relaxed">
-              {step}
-              {last && stamp && (
-                <>
-                  {' '}
-                  <span aria-hidden className="stamp ml-1 whitespace-nowrap align-middle">{stamp}</span>
-                </>
-              )}
-            </span>
+          <li key={step} className="relative flex gap-6 pb-8 last:pb-0">
+            {!last && <span aria-hidden className="absolute bottom-[-10px] left-[7px] top-[10px] w-2 bg-cobalt" />}
+            <span aria-hidden className={clsx('relative mt-0.5 h-[22px] w-[22px] shrink-0 rounded-full border-[6px] border-cobalt', last ? 'bg-sun' : 'bg-white')} />
+            <span className="min-w-0 text-lg leading-snug">{step}</span>
           </li>
         );
       })}

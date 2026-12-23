@@ -60,8 +60,7 @@ export function TeamView() {
     <div>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="tag">team</p>
-          <h1 className="mt-2 font-display text-4xl font-extrabold tracking-tightest sm:text-5xl">Team</h1>
+          <h1 className="font-display text-4xl font-semibold leading-none sm:text-6xl">Team</h1>
           <p className="mt-3 text-muted">Everyone who can sign in to this dashboard and see every client project.</p>
         </div>
         {secure && !adding && (
@@ -73,7 +72,7 @@ export function TeamView() {
       </div>
 
       {!secure && (
-        <div className="mt-8 flex flex-wrap items-center gap-3 rounded-xl border border-sun bg-sun-soft p-4 text-sm">
+        <div className="mt-8 flex flex-wrap items-center gap-3 rounded-tl-[20px] bg-sun-soft p-4 text-sm">
           <ShieldExclamationIcon className="h-6 w-6 shrink-0" aria-hidden />
           <p className="min-w-0 flex-1">
             Turn on two-step sign-in to add teammates, switch them off or reset their two-step. It keeps a stolen password from being used to
@@ -95,8 +94,8 @@ export function TeamView() {
         />
       )}
 
-      {notice && <p role="status" className="mt-6 rounded-xl bg-mint p-4 text-sm">{notice}</p>}
-      {error && <p role="alert" className="mt-6 rounded-xl bg-danger-soft p-4 text-sm text-danger">{error}</p>}
+      {notice && <p role="status" className="mt-6 rounded-tl-[20px] bg-mint p-4 text-sm">{notice}</p>}
+      {error && <p role="alert" className="mt-6 rounded-tl-[20px] bg-danger-soft p-4 text-sm text-danger">{error}</p>}
 
       <div className="mt-8 grid gap-4 md:grid-cols-2">
         {loadError && <ErrorState message={loadError} onRetry={load} className="md:col-span-2" />}
@@ -109,7 +108,7 @@ export function TeamView() {
 
       {off.length > 0 && (
         <>
-          <h2 className="mt-12 font-display text-xl font-extrabold">Switched off</h2>
+          <h2 className="mt-12 font-display text-xl font-semibold">Switched off</h2>
           <p className="mt-1 text-sm text-muted">They cannot sign in. Their history stays, and you can switch them back on.</p>
           <div className="mt-4 grid gap-4 md:grid-cols-2">
             {off.map((member) => (
@@ -143,7 +142,7 @@ function AddForm({ onCancel, onAdded }: { onCancel: () => void; onAdded: (member
   }
 
   return (
-    <Panel tag="new" title="Add a teammate" className="mt-8">
+    <Panel title="Add a teammate" className="mt-8">
       <form onSubmit={submit} className="grid gap-4 sm:grid-cols-2" noValidate>
         <div>
           <label htmlFor="member-name" className="label">Name</label>
@@ -237,11 +236,11 @@ function MemberCard({
 
       <dl className="mt-4 grid grid-cols-2 gap-3 text-sm">
         <div>
-          <dt className="font-mono text-[10px] uppercase tracking-label text-muted">In charge of</dt>
+          <dt className="text-xs text-muted">In charge of</dt>
           <dd className="mt-0.5">{member.projects_in_charge} {member.projects_in_charge === 1 ? 'project' : 'projects'}</dd>
         </div>
         <div>
-          <dt className="font-mono text-[10px] uppercase tracking-label text-muted">Last signed in</dt>
+          <dt className="text-xs text-muted">Last signed in</dt>
           <dd className="mt-0.5">{member.last_sign_in ? timeAgo(member.last_sign_in) : 'Never'}</dd>
         </div>
       </dl>
@@ -251,7 +250,7 @@ function MemberCard({
       </p>
 
       {confirm && (
-        <div className="mt-4 rounded-xl border border-sun bg-sun-soft p-4 text-sm">
+        <div className="mt-4 rounded-tl-[20px] bg-sun-soft p-4 text-sm">
           <p>
             {confirm === 'off'
               ? `${label} will be signed out straight away and cannot sign in until you switch them back on. Their projects keep them in charge until you change it.`

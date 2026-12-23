@@ -24,7 +24,7 @@ email_svc.send_call_confirmation = lambda email, name, when, minutes, manage, ca
 email_svc.send_call_cancelled = lambda email, name, when, book, by_team, reason=None: sent['cancelled'].append((email, by_team, reason)) or True
 email_svc.send_team_notice = lambda subject, lines, project_id=None, also_to=None, path=None: sent['team'].append((subject, path)) or True
 projects_router.send_team_notice = lambda subject, lines, project_id=None, also_to=None: sent['team'].append((subject, None)) or True
-email_svc.send_client_project_notice = lambda email, pid, title, headline: sent['client'].append(headline) or True
+email_svc.send_client_project_notice = lambda email, pid, title, headline, **_: sent['client'].append(headline) or True
 project_svc.send_invite = lambda client, project: True
 
 

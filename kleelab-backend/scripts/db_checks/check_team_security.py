@@ -17,8 +17,8 @@ from kleelab.services import two_step
 
 PW = 'Team-' + uuid.uuid4().hex[:12]
 notices, team_notices, staff_invites = [], [], []
-auth_router.send_security_notice = lambda email, subject, lines: notices.append((email, subject)) or True
-team_router.send_security_notice = lambda email, subject, lines: notices.append((email, subject)) or True
+auth_router.send_security_notice = lambda email, subject, lines, *_: notices.append((email, subject)) or True
+team_router.send_security_notice = lambda email, subject, lines, *_: notices.append((email, subject)) or True
 projects_router.send_team_notice = lambda subject, lines, project_id=None, also_to=None: team_notices.append((subject, project_id, also_to)) or True
 team_router.send_staff_invite_email = lambda email, name, inviter, token: staff_invites.append((email, token)) or True
 

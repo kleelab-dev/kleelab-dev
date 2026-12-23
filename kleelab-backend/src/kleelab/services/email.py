@@ -116,40 +116,57 @@ def _link(path: str, token: str, base: str | None = None) -> str:
 
 
 # --- Layout ------------------------------------------------------------------
-# One look for every email, matching the site's Cyanotype design: a deep
-# prussian-blue band carrying the wordmark and headline, then the message on a
-# white sheet with soft edges. Email clients ignore stylesheets and most modern
-# CSS, so it is tables, bgcolor attributes and inline styles; anything a client
-# drops (rounded corners, web fonts, the faint grid) falls back to something
-# plain that still reads well.
+# One look for every email, matching the site: a flat colour field with one
+# curved corner, one thick line drawn across it, then the message on white.
+# The colour says what kind of email it is before a word is read:
+#   blue   good news, or news with nothing to do
+#   sun    we need something from the reader
+#   white  quiet account mail
+#   navy   the KleeLab team only
+# Email clients ignore stylesheets and most modern CSS, so it is tables,
+# bgcolor attributes and inline styles; the <style> block only adds phone sizes
+# and dark mode. Anything a client drops falls back to something plain that
+# still reads well. The logo and the drawings are PNGs served by the public
+# site at /email/<name>.png (kleelab-frontend/src/app/email).
 
 PAPER = "#f3f6fc"
 INK = "#0e1530"
-INK_SOFT = "#2b3555"
-MUTED = "#55607f"
-LINE = "#e2e7f3"
+SLATE = "#4a5578"
+GRID = "#dfe6f6"
 COBALT = "#2340e8"
 SUN = "#ffd23f"
-SUN_SOFT = "#fff6d6"
-PRUSSIAN = "#06123d"
-PRUSSIAN_LINE = "#7f9cff"
-CHALK = "#e8eeff"
+PRUSSIAN = "#0c2470"
 
-DISPLAY = "'Instrument Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif"
-SANS = DISPLAY
-MONO = "'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace"
-
-P = f"margin:0 0 16px;font-family:{SANS};font-size:15px;line-height:1.6;color:{INK_SOFT}"
+DISPLAY = "'Familjen Grotesk','Instrument Sans',Helvetica,Arial,sans-serif"
+SANS = "'Instrument Sans',Helvetica,Arial,sans-serif"
 FONTS = (
-    "https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700"
-    "&family=JetBrains+Mono:wght@500&display=swap"
+    "https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@600"
+    "&amp;family=Instrument+Sans:wght@400;600&amp;display=swap"
+)
+
+# kind: (field, headline, line under the headline, logo file)
+KINDS = {
+    "blue": (COBALT, "#ffffff", "#dbe3ff", "logo-on-blue"),
+    "sun": (SUN, INK, "#4a3f10", "logo-ink"),
+    "white": ("#ffffff", INK, SLATE, "logo-on-light"),
+    "navy": (PRUSSIAN, "#ffffff", "#c9d6ff", "logo-on-navy"),
+}
+
+_PHONE_CSS = (
+    "@media (max-width:620px){.p{padding-left:24px!important;padding-right:24px!important}.k{padding:0!important}"
+    ".h1{font-size:36px!important;line-height:38px!important}.h2{font-size:30px!important;line-height:33px!important}"
+    ".h{border-top-left-radius:56px!important}.w,.w a{width:100%!important;box-sizing:border-box}}"
+)
+_DARK_CSS = (
+    ".o{background-color:#080d20!important}.c{background-color:#131b3a!important}.t{color:#f3f6fc!important}"
+    ".s,.f,.f a{color:#b3bfdf!important}.r{border-color:#2c386a!important}.l{color:#a9bbff!important}"
 )
 
 
 def _p(html: str) -> str:
     """One paragraph of body copy. `html` must already be escaped."""
 
-    return f'<p style="{P}">{html}</p>'
+    return f'<p class="t" style="margin:0 0 18px;font-family:{SANS};font-size:17px;line-height:1.55;color:{INK}">{html}</p>'
 
 
 def _ps(lines: list[str]) -> str:
@@ -158,88 +175,163 @@ def _ps(lines: list[str]) -> str:
     return "".join(_p(escape(line)) for line in lines if line)
 
 
+def _small(html: str) -> str:
+    """A quieter line under the button. `html` must already be escaped."""
+
+    return f'<p class="s" style="margin:0 0 18px;font-family:{SANS};font-size:15px;line-height:1.5;color:{SLATE}">{html}</p>'
+
+
+def _a(text: str, url: str) -> str:
+    """A text link. Both values are escaped here."""
+
+    return f'<a class="l" href="{escape(url, quote=True)}" style="color:{COBALT};text-decoration:underline">{escape(text)}</a>'
+
+
+def _rows(rows: list[tuple[str, str]]) -> str:
+    """Facts in two columns, one line each. Plain text, escaped here."""
+
+    cell = f"padding:13px 0;border-top:1px solid {GRID};font-family:{SANS};font-size:15px;line-height:1.4;vertical-align:top"
+    return (
+        '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:6px 0 28px">'
+        + "".join(
+            f'<tr><td class="s r" style="{cell};padding-right:16px;color:{SLATE}">{escape(label)}</td>'
+            f'<td class="t r" align="right" style="{cell};font-weight:600;color:{INK}">{escape(value)}</td></tr>'
+            for label, value in rows
+        )
+        + "</table>"
+    )
+
+
+def _copy_link(url: str) -> str:
+    """The address in full, for a private link that must work even when the button does not."""
+
+    return _small(
+        "If the button does not work, copy this link into your browser:<br>"
+        f'<a class="l" href="{escape(url, quote=True)}" style="color:{COBALT};word-break:break-all">{escape(url)}</a>'
+    )
+
+
+def _stage_bar(done: int, total: int, current: str | None) -> str:
+    """How far a project has come: one bar per stage, yellow once finished."""
+
+    bars = ""
+    for index in range(total):
+        colour = SUN if index < done else "#ffffff" if index == done else "#5a72f0"
+        gap = 0 if index == total - 1 else 6
+        bars += (
+            f'<td style="padding-right:{gap}px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" '
+            f'border="0"><tr><td height="16" bgcolor="{colour}" style="height:16px;font-size:0;line-height:0;'
+            f'border-radius:99px;background-color:{colour}">&nbsp;</td></tr></table></td>'
+        )
+    words = f"{current}, stage {done + 1} of {total}" if current else f"All {total} stages are finished"
+    return (
+        '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="table-layout:fixed">'
+        f"<tr>{bars}</tr></table>"
+        f'<p style="margin:14px 0 0;font-family:{SANS};font-size:15px;line-height:1.4;color:#ffffff">{escape(words)}</p>'
+    )
+
+
 def _layout(
     *,
-    label: str,
+    kind: str,
     heading: str,
     body: str,
+    sub: str = "",
+    art: str = "",
     button: tuple[str, str] | None = None,
     after: str = "",
     preheader: str = "",
+    stage_bar: str = "",
+    letter: bool = False,
     footer: str = "You are getting this because you have a KleeLab account.",
+    footer_link: tuple[str, str] | None = None,
 ) -> str:
     """Wrap an email's content in the house layout.
 
-    `label`, `heading`, `preheader` and `footer` are plain text and escaped here;
-    `body` and `after` are HTML the caller has already escaped.
+    `kind` picks the colour field and `art` the drawing on it ("tick" is
+    /email/<kind>-tick.png). `heading`, `sub`, `preheader`, `footer` and
+    `footer_link` are plain text and escaped here; `body`, `after` and
+    `stage_bar` are HTML the caller has already escaped.
     """
+
+    field, headline, under, logo = KINDS[kind]
+    site = settings.FRONTEND_URL.rstrip("/")
+    href = escape(site, quote=True)
 
     action = ""
     if button:
         text, url = button
-        href = escape(url, quote=True)
         action = (
-            '<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:8px 0 24px">'
-            f'<tr><td bgcolor="{COBALT}" style="border-radius:999px;background:{COBALT}">'
-            f'<a href="{href}" target="_blank" style="display:inline-block;padding:14px 28px;border-radius:999px;'
-            f'font-family:{SANS};font-size:15px;font-weight:600;color:#ffffff;text-decoration:none">'
-            f"{escape(text)} &rarr;</a></td></tr></table>"
-            f'<p style="margin:0 0 16px;font-family:{SANS};font-size:12px;line-height:1.5;color:{MUTED}">'
-            "If the button does not work, copy this link into your browser:<br>"
-            f'<a href="{href}" style="color:{COBALT};word-break:break-all">{escape(url)}</a></p>'
+            '<table role="presentation" cellpadding="0" cellspacing="0" border="0" class="w" style="margin:8px 0 28px">'
+            f'<tr><td align="center" bgcolor="{COBALT}" style="border-radius:99px;background-color:{COBALT}">'
+            f'<a href="{escape(url, quote=True)}" target="_blank" style="display:block;padding:17px 32px;'
+            f"font-family:{SANS};font-size:17px;line-height:20px;font-weight:600;color:#ffffff;text-decoration:none;"
+            f'border-radius:99px">{escape(text)}</a></td></tr></table>'
         )
 
-    site = settings.FRONTEND_URL.rstrip("/")
-    grid = (
-        "background-image:linear-gradient(rgba(127,156,255,0.14) 1px,transparent 1px),"
-        "linear-gradient(90deg,rgba(127,156,255,0.14) 1px,transparent 1px);background-size:32px 32px"
+    # A short headline is set big. A long one, or a letter, steps down so it never fills the screen.
+    small_head = letter or len(heading) > 44
+    size, line, css_class = (34, 38, "h1 h2") if small_head else (52, 52, "h1")
+    title = (
+        f'<h1 class="{css_class}" style="margin:0;font-family:{DISPLAY};font-size:{size}px;line-height:{line}px;'
+        f'font-weight:600;letter-spacing:-1.2px;color:{headline}">{escape(heading)}</h1>'
     )
+    if sub:
+        title += f'<p style="margin:16px 0 0;font-family:{SANS};font-size:18px;line-height:26px;color:{under}">{escape(sub)}</p>'
+    if stage_bar:
+        title += f'<div style="padding-top:36px">{stage_bar}</div>'
+    drawing = ""
+    if art:
+        drawing = (
+            f'<tr><td style="padding:0;font-size:0;line-height:0"><img src="{href}/email/{kind}-{art}.png" width="600" alt="" '
+            'style="display:block;width:100%;max-width:600px;height:auto;border:0"></td></tr>'
+            '<tr><td height="34" style="height:34px;font-size:0;line-height:0">&nbsp;</td></tr>'
+        )
+    dark = _DARK_CSS + (".h{background-color:#e8eeff!important}" if kind == "white" else "")
+    edge = f";border-top:1px solid {GRID}" if kind == "white" else ""
+    extra = ""
+    if footer_link:
+        extra = f' <a href="{escape(footer_link[1], quote=True)}" style="color:{SLATE}">{escape(footer_link[0])}</a>.'
     return f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light">
-<meta name="supported-color-schemes" content="light">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
 <title>{escape(heading)}</title>
 <link href="{FONTS}" rel="stylesheet">
+<style>{_PHONE_CSS}@media (prefers-color-scheme:dark){{{dark}}}</style>
+<!--[if mso]><style>*{{font-family:Arial,sans-serif!important}}</style><![endif]-->
 </head>
-<body style="margin:0;padding:0;background:{PAPER}">
-<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:{PAPER}">{escape(preheader or heading)}</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="{PAPER}" style="background-color:{PAPER}">
-<tr><td align="center" style="padding:32px 16px 40px">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:580px;border-collapse:separate">
-<tr><td bgcolor="{PRUSSIAN}" style="background-color:{PRUSSIAN};{grid};border-radius:24px 24px 0 0;padding:28px 32px 34px">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
-<td><a href="{escape(site, quote=True)}" style="font-family:{DISPLAY};font-size:22px;font-weight:700;letter-spacing:-0.6px;color:{CHALK};text-decoration:none">Klee<span style="color:{SUN}">Lab</span></a></td>
-<td align="right" style="font-family:{MONO};font-size:10px;letter-spacing:1.6px;text-transform:uppercase;color:{PRUSSIAN_LINE}">websites &amp; systems</td>
-</tr></table>
-<p style="margin:36px 0 10px;font-family:{MONO};font-size:11px;font-weight:500;letter-spacing:2.2px;text-transform:uppercase;color:{PRUSSIAN_LINE}">{escape(label)}</p>
-<h1 style="margin:0;font-family:{DISPLAY};font-size:30px;line-height:1.12;font-weight:700;letter-spacing:-0.9px;color:#ffffff">{escape(heading)}</h1>
+<body class="o" style="margin:0;padding:0;background-color:{PAPER}">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0">{escape(preheader or heading)}</div>
+<table role="presentation" class="o" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="{PAPER}" style="background-color:{PAPER}">
+<tr><td class="k" align="center" style="padding:32px 16px">
+<!--[if mso]><table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px">
+<tr><td class="h" bgcolor="{field}" style="background-color:{field};border-top-left-radius:80px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+<tr><td class="p" style="padding:36px 44px 0"><a href="{href}" style="text-decoration:none"><img src="{href}/email/{logo}.png" width="138" height="28" alt="KleeLab" style="display:block;border:0;font-family:{SANS};font-size:22px;font-weight:700;color:{headline}"></a></td></tr>
+<tr><td class="p" style="padding:{36 if small_head else 52}px 44px {30 if art else 40}px">{title}</td></tr>
+{drawing}
+</table>
 </td></tr>
-<tr><td bgcolor="#ffffff" style="background:#ffffff;border:1px solid {LINE};border-top:0;border-radius:0 0 24px 24px;padding:32px 32px 16px">
+<tr><td class="c p" bgcolor="#ffffff" style="background-color:#ffffff;padding:40px 44px 22px{edge}">
 {body}
 {action}
 {after}
 </td></tr>
-<tr><td style="padding:24px 8px 0;font-family:{SANS};font-size:12px;line-height:1.6;color:{MUTED}">
-{escape(footer)}<br>
-<a href="{escape(site, quote=True)}" style="color:{MUTED}">kleelab.com</a> &middot; Websites and systems, built where you can see them.
+<tr><td class="f p" style="padding:26px 44px 40px;font-family:{SANS};font-size:13px;line-height:1.6;color:{SLATE}">
+{escape(footer)}{extra}<br>
+KleeLab builds websites and systems. <a href="{href}" style="color:{SLATE}">kleelab.com</a>
 </td></tr>
 </table>
+<!--[if mso]></td></tr></table><![endif]-->
 </td></tr>
 </table>
 </body>
 </html>"""
-
-
-def _note(html: str) -> str:
-    """A highlighted aside, in the site's sun yellow."""
-
-    return (
-        f'<p style="margin:0 0 16px;padding:14px 16px;background:{SUN_SOFT};border:1px solid {SUN};'
-        f'border-radius:14px;font-family:{SANS};font-size:13px;line-height:1.55;color:{INK}">{html}</p>'
-    )
 
 
 def _plain_text(html: str) -> str:
@@ -247,6 +339,10 @@ def _plain_text(html: str) -> str:
 
     body = re.sub(r"(?is)<(head|style|title)\b.*?</\1>", "", html)
     body = re.sub(r'(?is)<div style="display:none[^>]*>.*?</div>', "", body)
+    body = re.sub(r"(?s)<!--.*?-->", "", body)
+    body = re.sub(r'(?i)<img\b[^>]*alt="([^"]*)"[^>]*>', r"\1", body)
+    # Two columns of facts read as "Label: value".
+    body = re.sub(r'(?i)</td>\s*<td class="t r"', ': </td><td class="t r"', body)
     # Keep where a link goes: "Open your project (https://...)".
     body = re.sub(r'(?is)<a\b[^>]*href="([^"]+)"[^>]*>(.*?)</a>', lambda m: _link_text(m.group(2), m.group(1)), body)
     body = re.sub(r"(?i)<br\s*/?>", "\n", body)
@@ -257,7 +353,7 @@ def _plain_text(html: str) -> str:
 
 
 def _link_text(inner: str, href: str) -> str:
-    words = re.sub(r"<[^>]+>", "", inner).replace("&rarr;", "").strip()
+    words = re.sub(r"<[^>]+>", "", inner).strip()
     url = unescape(href)
     return url if not words or unescape(words) == url else f"{words} ({url})"
 
@@ -272,12 +368,14 @@ def send_password_reset_email(email: str, token: str, staff: bool = False) -> bo
         email,
         "Reset your KleeLab password",
         _layout(
-            label="password",
+            kind="white",
+            art="key",
             heading="Choose a new password",
-            body=_p("Someone asked to reset the password for this account. If it was you, choose a new one here."),
+            preheader="The link works once and expires in 15 minutes.",
+            body=_p("Someone asked to reset the password for this account. If it was you, choose a new one here. "
+                    "The link works once and expires in 15 minutes."),
             button=("Choose a new password", url),
-            after=_note("This link expires in 15 minutes and works once. If you did not ask for it, ignore this "
-                        "email: your password stays as it is."),
+            after=_p("<strong>Not you?</strong> Ignore this email. Your password stays as it is.") + _copy_link(url),
         ),
     )
 
@@ -289,7 +387,8 @@ def send_agency_lead_notification(lead_email: str, feature: str) -> None:
         settings.TEAM_INBOX or settings.SENDGRID_FROM_EMAIL,
         "New KleeLab enquiry",
         _layout(
-            label="new enquiry",
+            kind="navy",
+            letter=True,
             heading="Someone wants to work with us",
             body=_p(f"<strong>{escape(lead_email)}</strong>") + _p(escape(feature)),
             button=("Open the enquiries", _admin_link("leads")),
@@ -316,36 +415,70 @@ def send_project_invite_email(email: str, name: str | None, project_title: str, 
         email,
         f"Your KleeLab project: {project_title}",
         _layout(
-            label="your project is ready",
-            heading=project_title,
-            preheader="Your project dashboard is ready. Choose a password to sign in.",
+            kind="blue",
+            art="loops",
+            heading="Your project has a home",
+            sub=project_title,
+            preheader="Choose a password to open your project page.",
             body=_p(f"Hi {escape(name or 'there')},")
-            + _p("We have set up your project on your KleeLab dashboard. You can follow every step there, "
-                 "from planning to hand-over, approve work, send us files and pay invoices.")
-            + _p("To start, choose a password:"),
+            + _p("We have set up a page for your project. Everything happens there: you can follow each stage, "
+                 "approve work, send us files and pay invoices.")
+            + _p("Choose a password to open it."),
             button=("Choose a password", url),
-            after=_note("This link works for 7 days. After that, sign in with your email and the password you "
-                        "chose. If the link has run out, reply to this email and we will send a new one."),
+            after=_small("This link works for 7 days. If it has run out, reply to this email and we will send a new one.")
+            + _copy_link(url),
             footer="You are getting this because KleeLab set up a project for you.",
         ),
     )
 
 
-def send_client_project_notice(email: str, project_id: str, project_title: str, headline: str) -> bool:
-    """Tell a client something happened on their project."""
+# What a project email is about: the colour, the drawing, the line of help and the button.
+NOTICES = {
+    "update": ("blue", "", "The details are on your project page. Reply there and the whole team will see it.",
+               "Open your project"),
+    "started": ("blue", "loops", "You can follow each stage, approve work, send us files and pay invoices on your "
+                "project page.", "Open your project"),
+    "message": ("blue", "bubble", "Read it and reply on your project page.", "Open your project"),
+    "paid": ("blue", "tick", "The invoice is marked as paid on your project page.", "Open your project"),
+    "approval": ("sun", "tick", "If it is right, approve it. If something is off, tell us what to change.",
+                 "Look and approve"),
+    "invoice": ("sun", "paper", "You can see it and pay on your project page.", "Open the invoice"),
+    "notice": ("white", "", "The details are on your project page. Reply there and the whole team will see it.",
+               "Open your project"),
+}
 
+
+def send_client_project_notice(
+    email: str,
+    project_id: str,
+    project_title: str,
+    headline: str,
+    about: str = "update",
+    stages: tuple[int, int, str | None] | None = None,
+) -> bool:
+    """Tell a client something happened on their project.
+
+    `about` is a key of NOTICES. `stages` is (finished, total, current stage's
+    name), drawn as a bar on updates.
+    """
+
+    kind, art, help_line, button = NOTICES[about]
+    # The first sentence is the headline; anything after it is read below.
+    first, _, rest = headline.partition(". ")
     return _send(
         email,
         f"{project_title}: {headline}",
         _layout(
-            label="project update",
-            heading=project_title,
-            preheader=headline,
-            body=_p(f"<strong style=\"color:{INK}\">{escape(headline)}</strong>")
-            + _p("See the details, reply or approve on your project dashboard."),
-            button=("Open your project", _dashboard_link(project_id)),
-            footer=f"You are getting this because you have a project with KleeLab. Choose which emails you get: "
-                   f"{settings.FRONTEND_URL.rstrip('/')}/account#emails",
+            kind=kind,
+            art=art,
+            heading=first.rstrip("."),
+            sub=project_title,
+            preheader=rest or help_line,
+            stage_bar=_stage_bar(*stages) if stages and kind == "blue" and not art else "",
+            body=_ps([rest, help_line]),
+            button=(button, _dashboard_link(project_id)),
+            footer="You are getting this because you have a project with KleeLab.",
+            footer_link=("Choose which emails you get", f"{settings.FRONTEND_URL.rstrip('/')}/account#emails"),
         ),
     )
 
@@ -365,27 +498,32 @@ def send_invoice_reminder(
 
     if days_left > 0:
         headline = f"{number} is due on {due}"
+        title_line = f"{amount} is due on {due}"
         lead = f"A reminder that invoice {escape(number)} is due on {escape(due)}."
     elif days_left == 0:
         headline = f"{number} is due today"
+        title_line = f"{amount} is due today"
         lead = f"Invoice {escape(number)} is due today."
     else:
         late = -days_left
         headline = f"{number} is {late} day{'s' if late != 1 else ''} overdue"
+        title_line = f"{amount} is {late} day{'s' if late != 1 else ''} overdue"
         lead = f"Invoice {escape(number)} was due on {escape(due)} and has not been paid yet."
     return _send(
         email,
         f"{project_title}: {headline}",
         _layout(
-            label="payment reminder",
-            heading=f"{amount} for {project_title}",
-            preheader=headline,
+            kind="sun",
+            art="gap",
+            heading=title_line,
+            sub=project_title,
+            preheader=f"{headline}. Pay by card on your project page.",
             body=_p(f"Hi {escape(name or 'there')},")
             + _p(lead)
-            + _p(f"<strong style=\"color:{INK}\">{escape(title)}: {escape(amount)}</strong>")
-            + _p("You can pay it by card from your project dashboard."),
-            button=("Pay on your dashboard", _dashboard_link(project_id)),
-            after=_note("Already paid, or paying by bank transfer? Reply to this email and we will mark it paid."),
+            + _p("You can pay it by card on your project page.")
+            + _rows([("Invoice", number), ("For", title), ("Due", due), ("To pay", amount)]),
+            button=("Pay invoice", _dashboard_link(project_id)),
+            after=_small("Already paid, or paying by bank transfer? Reply to this email and we will mark it paid."),
             footer="You are getting this because you have an unpaid invoice with KleeLab.",
         ),
         reply_to=settings.REPLY_TO_EMAIL or settings.TEAM_INBOX,
@@ -429,10 +567,11 @@ def send_team_notice(
 
     link = _admin_link(f"projects/{project_id}") if project_id else _admin_link(path) if path else None
     body = _layout(
-        label="for the team",
+        kind="navy",
+        letter=True,
         heading=subject,
         body=_ps(lines),
-        button=("Open it in the team dashboard", link) if link else None,
+        button=("Open in the team dashboard", link) if link else None,
         footer="Sent to the KleeLab team.",
     )
     inbox = settings.TEAM_INBOX or settings.SENDGRID_FROM_EMAIL
@@ -452,29 +591,36 @@ def send_staff_invite_email(email: str, name: str | None, inviter: str | None, t
         email,
         "You have been added to the KleeLab team",
         _layout(
-            label="welcome to the team",
-            heading="You are on the KleeLab team",
+            kind="navy",
+            art="loop",
+            heading="Welcome to the team",
+            preheader="Choose a password to sign in.",
             body=_p(f"Hi {escape(name or 'there')},")
-            + _p(f"{who} gave you an account on the KleeLab team dashboard, where we run client projects.")
-            + _p("Choose a password to sign in:"),
+            + _p(f"{who} gave you an account on the team dashboard, where we run client projects. "
+                 "Choose a password to sign in."),
             button=("Choose a password", url),
-            after=_note("This link works for 7 days, once. When you are in, turn on two-step sign-in from your "
-                        "Account page: the dashboard holds client data and payments."),
+            after=_p("When you are in, turn on two-step sign-in from your Account page. "
+                     "The dashboard holds client data and payments.")
+            + _small("This link works once, for 7 days.")
+            + _copy_link(url),
             footer="You are getting this because someone added you to the KleeLab team.",
         ),
     )
 
 
-def send_security_notice(email: str, subject: str, lines: list[str]) -> bool:
-    """A heads-up about a change to someone's own sign-in."""
+def send_security_notice(email: str, subject: str, lines: list[str], button: tuple[str, str] | None = None) -> bool:
+    """A heads-up about a change to someone's own sign-in, with a (text, link) button when there is one thing to do."""
 
     return _send(
         email,
         subject,
         _layout(
-            label="security",
+            kind="white",
+            art="lock",
             heading=subject,
+            preheader=lines[0] if lines else "",
             body=_ps(lines),
+            button=button,
             footer="We send this whenever the sign-in details on your KleeLab account change.",
         ),
     )
@@ -494,10 +640,11 @@ def send_lead_reply(email: str, subject: str, body: str, sender_name: str | None
         email,
         subject,
         _layout(
-            label="a reply from kleelab",
+            kind="white",
+            letter=True,
             heading=subject,
-            body=html + _p(f'<span style="color:{INK};font-weight:600">{signature}</span>'),
-            after=_p(f'<span style="font-size:13px;color:{MUTED}">Reply to this email to answer us directly.</span>'),
+            body=html + _p(f"<strong>{signature}</strong>"),
+            after=_small("Reply to this email to answer us directly."),
             footer="You are getting this because you got in touch with KleeLab.",
         ),
         reply_to=settings.REPLY_TO_EMAIL or settings.TEAM_INBOX,
@@ -521,19 +668,19 @@ def send_proposal_email(
         email,
         f"Your proposal from KleeLab: {title}",
         _layout(
-            label=f"proposal {reference}",
-            heading=title,
-            preheader=f"Your proposal is ready: {total}. Read it and accept online.",
+            kind="sun",
+            art="paper",
+            heading="Your proposal is ready",
+            sub=title,
+            preheader=f"{total} in total. Read it and accept online.",
             body=_p(f"Hi {escape(name or 'there')},")
-            + _p(f"{who} has written up what we would build for you, how long it takes and what it costs "
-                 f"(<strong style=\"color:{INK}\">{escape(total)}</strong> in total).")
-            + _p("Read it, and if it is right, accept it on the page. That starts your project straight away: "
-                 "your dashboard opens and the deposit invoice is ready to pay."),
+            + _p(f"{who} has written up what we would build for you, how long it takes and what it costs.")
+            + _rows([("Proposal", reference), ("Total", total)] + ([("Open until", valid_until)] if valid_until else [])),
             button=("Read your proposal", url),
-            after=_note(
-                (f"This proposal is open until {escape(valid_until)}. " if valid_until else "")
-                + "Questions or changes? Reply to this email and we will update it."
-            ),
+            after=_p("If it is right, accept it on the page. That opens your project, and the deposit invoice is "
+                     "ready to pay.")
+            + _small("Questions or changes? Reply to this email and we will update it.")
+            + _copy_link(url),
             footer="You are getting this because you asked KleeLab for a proposal.",
         ),
         reply_to=settings.REPLY_TO_EMAIL or settings.TEAM_INBOX,
@@ -555,27 +702,23 @@ def send_call_confirmation(
 ) -> bool:
     """Confirm a booked (or moved) call, with the joining link and a way to change it."""
 
-    join = (
-        _p(f'Join here at that time: <a href="{escape(meeting_url, quote=True)}" style="color:{COBALT}">'
-           f"{escape(meeting_url)}</a>")
-        if meeting_url
-        else _p("We will email you the video link before the call.")
-    )
+    day, _, time = when.partition(", ")
     return _send(
         email,
         f"{'Moved' if moved else 'Booked'}: your call with KleeLab, {when}",
         _layout(
-            label="call moved" if moved else "call booked",
-            heading=when,
+            kind="blue",
+            art="bubble",
+            heading=f"{'We will now talk' if moved else 'We will talk'} on {day}",
+            sub=f"{time}, {minutes} minutes" if time else f"{minutes} minutes",
             preheader=f"Your {minutes}-minute call with KleeLab is {'now ' if moved else ''}on {when}.",
-            body=_p(f"Hi {escape(name)},")
-            + _p(f"Your free {minutes}-minute call is {'now ' if moved else ''}booked for "
-                 f"<strong style=\"color:{INK}\">{escape(when)}</strong>.")
-            + join
+            body=_p(f"Hi {escape(name)}, your free call is {'moved' if moved else 'booked'}.")
             + _p("Bring whatever helps: a site you like, a rough idea, a budget. "
                  "We will listen first, then tell you honestly what we would build and roughly what it costs.")
-            + _p(f'<a href="{escape(calendar_url, quote=True)}" style="color:{COBALT}">Add it to Google Calendar</a>'),
-            button=("Move or cancel the call", manage_url),
+            + ("" if meeting_url else _p("We will email you the video link before the call.")),
+            button=("Join the call", meeting_url) if meeting_url else ("Move or cancel the call", manage_url),
+            after=_p(_a("Add it to Google Calendar", calendar_url)
+                     + (f"<br>{_a('Move or cancel the call', manage_url)}" if meeting_url else "")),
             footer="You are getting this because you booked a call with KleeLab.",
         ),
         reply_to=settings.REPLY_TO_EMAIL or settings.TEAM_INBOX,
@@ -599,9 +742,11 @@ def send_call_cancelled(
         email,
         f"Cancelled: your call with KleeLab, {when}",
         _layout(
-            label="call cancelled",
+            kind="white",
+            art="broken",
             heading="Your call is cancelled",
-            preheader=f"The call on {when} is cancelled.",
+            sub=when,
+            preheader="Please pick another time that suits you." if by_team else "There is nothing else to do.",
             body=_p(f"Hi {escape(name)},") + lead + again,
             button=("Book another time", book_url),
             footer="You are getting this because you booked a call with KleeLab.",
@@ -649,17 +794,25 @@ def send_offline_invoice_email(
         lead = f"Invoice {escape(number)} for {escape(total)} is attached, and it is fully paid"
     lead += f", by {escape(due)}." if balance and due else "."
     body = _p(lines[0]) + _staff_message(message) + _p(lead)
+    rows = [("Invoice", number), ("Total", total)]
+    if balance and balance != total:
+        rows.append(("Still to pay", balance))
+    if balance and due:
+        rows.append(("Due", due))
+    body += _rows(rows)
     if balance:
-        body += _p("The PDF has our bank details. Please use the invoice number as the payment reference.")
+        body += _p(f"The PDF has our bank details. Please use <strong>{escape(number)}</strong> as the payment reference.")
     return _send(
         to,
         f"KleeLab invoice {number}",
         _layout(
-            label=f"invoice {number}",
+            kind="sun" if balance else "blue",
+            art="paper" if balance else "tick",
             heading=heading,
-            preheader=f"Invoice {number}: {total}",
+            sub=f"By {due}" if balance and due else "",
+            preheader=f"Invoice {number} is attached as a PDF.",
             body=body,
-            after=_p(f'<span style="font-size:13px;color:{MUTED}">Questions? Reply to this email.</span>'),
+            after=_small("Questions? Reply to this email."),
             footer=OFFLINE_FOOTER,
         ),
         reply_to=settings.REPLY_TO_EMAIL or settings.TEAM_INBOX,
@@ -689,6 +842,8 @@ def send_offline_receipt_email(
     lead = f"Receipt {escape(number)} for {escape(amount)} is attached"
     lead += f", against invoice {escape(invoice_number)}." if invoice_number else "."
     body = _p(f"Hi {escape(name or 'there')},") + _staff_message(message) + _p(lead)
+    body += _rows([("Receipt", number)] + ([("For invoice", invoice_number)] if invoice_number else [])
+                  + [("Amount received", amount)])
     if invoice_number:
         body += _p(f"{escape(balance)} is still to pay on {escape(invoice_number)}." if balance
                    else f"{escape(invoice_number)} is now fully paid.")
@@ -696,11 +851,12 @@ def send_offline_receipt_email(
         to,
         f"KleeLab receipt {number}",
         _layout(
-            label=f"receipt {number}",
+            kind="blue",
+            art="tick",
             heading=f"Thank you: we received {amount}",
             preheader=f"Receipt {number}: {amount}",
             body=body,
-            after=_p(f'<span style="font-size:13px;color:{MUTED}">Questions? Reply to this email.</span>'),
+            after=_small("Questions? Reply to this email."),
             footer=OFFLINE_FOOTER,
         ),
         reply_to=settings.REPLY_TO_EMAIL or settings.TEAM_INBOX,

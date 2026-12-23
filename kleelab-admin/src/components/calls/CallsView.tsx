@@ -32,8 +32,7 @@ export function CallsView() {
 
   return (
     <div>
-      <p className="tag">team</p>
-      <h1 className="mt-1 font-display text-4xl font-extrabold tracking-tightest">Calls</h1>
+      <h1 className="font-display text-4xl font-semibold">Calls</h1>
       <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">
         Free first calls people booked on the site. Each one is also on their enquiry, with what they want to talk about.
       </p>
@@ -44,7 +43,7 @@ export function CallsView() {
         {calls && (
           <div className="grid gap-10">
             <section>
-              <h2 className="font-display text-xl font-extrabold tracking-tight">Coming up</h2>
+              <h2 className="font-display text-xl font-semibold tracking-tight">Coming up</h2>
               {upcoming.length === 0 ? (
                 <EmptyState title="No calls booked" className="mt-4">
                   When someone books a time on the site, it shows here and the team gets an email.
@@ -59,7 +58,7 @@ export function CallsView() {
             </section>
             {earlier.length > 0 && (
               <section>
-                <h2 className="font-display text-xl font-extrabold tracking-tight">Last two weeks</h2>
+                <h2 className="font-display text-xl font-semibold tracking-tight">Last two weeks</h2>
                 <div className="mt-4 grid gap-4 lg:grid-cols-2">
                   {earlier.map((call) => (
                     <CallCard key={call.id} call={call} onChange={replace} />

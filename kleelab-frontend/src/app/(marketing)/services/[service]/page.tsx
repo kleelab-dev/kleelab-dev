@@ -2,40 +2,19 @@ import { SITE_URL } from '@/lib/site';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import {
-  ArchiveBoxIcon,
-  ArrowLeftIcon,
-  BanknotesIcon,
-  CalendarDaysIcon,
-  ChartBarIcon,
-  CheckBadgeIcon,
-  CheckIcon,
-  HeartIcon,
-  ShieldCheckIcon,
-  UserGroupIcon,
-  WrenchScrewdriverIcon,
-} from '@heroicons/react/24/outline';
-import { services, type ExampleIcon } from '@/content/services';
+import { Fragment } from 'react';
+import { clsx } from 'clsx';
+import { services } from '@/content/services';
 import { ButtonLink } from '@/components/ui/Button';
 import { CallToAction } from '@/components/site/CallToAction';
 import { PageHero, Section, SectionHeading } from '@/components/site/Section';
-import { Reveal } from '@/components/site/Reveal';
+import { Questions } from '@/components/site/Questions';
+import { Statements, Ticks } from '@/components/site/Ticks';
+import css from '@/components/site/site.module.css';
 import { ServiceSketch } from '@/components/site/ServiceSketch';
 import { ServiceHero } from '@/components/site/ServiceHero';
 import { PortfolioCard } from '@/components/site/PortfolioCard';
 import { getPortfolio } from '@/lib/portfolio';
-
-const ICONS: Record<ExampleIcon, typeof CheckIcon> = {
-  ArchiveBoxIcon,
-  UserGroupIcon,
-  CalendarDaysIcon,
-  WrenchScrewdriverIcon,
-  CheckBadgeIcon,
-  BanknotesIcon,
-  HeartIcon,
-  ShieldCheckIcon,
-  ChartBarIcon,
-};
 
 type Props = { params: Promise<{ service: string }> };
 
@@ -67,8 +46,6 @@ export default async function ServicePage({ params }: Props) {
   const others = services.filter((s) => s.slug !== service.slug);
   // Real work that staff tagged with this service in admin. Empty, or the API down, hides the band.
   const work = (await getPortfolio()).filter((item) => item.tags.includes(service.slug)).slice(0, 3);
-  // The bands alternate paper and white; an extra examples band shifts every one after it.
-  const shift = Boolean(page.examples);
 
   // What search engines read: the service, where it sits in the site, and its common questions.
   const structuredData = {
@@ -104,176 +81,103 @@ export default async function ServicePage({ params }: Props) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, '\\u003c') }} />
 
-      <PageHero
-        tag={`${service.code} · ${service.name}`}
-        title={page.heading}
-        intro={page.intro}
-        aside={<ServiceHero service={service} />}
-      >
-        <div className="mt-8 flex flex-wrap items-center gap-3">
-          <ButtonLink href="/contact" size="lg" variant="sun" className="border-sun">
+      <PageHero long title={page.heading} intro={page.intro} aside={<ServiceHero service={service} />}>
+        <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-5">
+          <ButtonLink href="/contact" size="lg" variant="paper">
             Start a project
           </ButtonLink>
-          <ButtonLink href="/book" size="lg" variant="secondary" className="border-chalk/30 text-chalk hover:border-chalk hover:bg-chalk hover:text-ink">
+          <Link href="/book" className="txt">
             Book a free call
-          </ButtonLink>
+          </Link>
+          <Link href="/services" className="txt">
+            All services
+          </Link>
         </div>
-        <Link
-          href="/services"
-          className="mt-8 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-label text-chalk/60 hover:text-chalk"
-        >
-          <ArrowLeftIcon className="h-3.5 w-3.5" aria-hidden /> All services
-        </Link>
       </PageHero>
 
-      <Section tone="white">
-        <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr]">
-          <Reveal>
-            <SectionHeading tag="Is this for you?" title="This is for you if…" />
-            <dl className="mt-8 grid gap-3 font-mono text-xs">
-              <div className="flex gap-3">
-                <dt className="w-20 shrink-0 uppercase tracking-label text-muted">Best for</dt>
-                <dd className="font-sans text-sm text-ink">{service.bestFor}</dd>
-              </div>
-              <div className="flex gap-3">
-                <dt className="w-20 shrink-0 uppercase tracking-label text-muted">Timeline</dt>
-                <dd className="font-sans text-sm text-ink">{service.timeline}</dd>
-              </div>
-            </dl>
-          </Reveal>
-          <Reveal delay={120}>
-            <ul className="grid gap-4">
-              {page.signs.map((sign) => (
-                <li key={sign} className="card flex gap-4 p-5">
-                  <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-sun">
-                    <CheckIcon className="h-3.5 w-3.5" aria-hidden />
-                  </span>
-                  <span className="leading-relaxed">{sign}</span>
-                </li>
-              ))}
-            </ul>
-          </Reveal>
+      <Section className="overflow-x-clip">
+        <div className="grid items-end gap-x-[clamp(40px,8vw,140px)] gap-y-14 lg:grid-cols-2">
+          <div>
+            <h2 className={css.h}>This is for you if…</h2>
+            <Ticks className="mt-10 text-[length:var(--t-3)]" items={page.signs} />
+            <p className="mt-10 text-lg leading-relaxed text-[var(--soft)]">
+              Best for {service.bestFor.charAt(0).toLowerCase() + service.bestFor.slice(1)}
+              <br />
+              <span className="font-semibold text-ink">{service.timeline}</span>
+            </p>
+          </div>
+          <div className="ml-auto w-full max-w-[300px] sm:max-w-[460px] lg:max-w-none">
+            <ServiceSketch slug={service.slug} run="right" />
+          </div>
         </div>
       </Section>
 
       {page.examples && (
-        <Section>
-          <SectionHeading tag="What we build" title="Systems we can build for you." intro="Some of the systems we are asked for most often." />
-          <div className="mt-12 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
-            {page.examples.map((example, index) => {
-              const Icon = ICONS[example.icon];
-              return (
-              <Reveal key={example.name} delay={(index % 3) * 90} className="border-t-[1.5px] border-ink pt-5">
-                <div className="flex items-center justify-between gap-3">
-                  <span className="font-mono text-[11px] text-cobalt">{String(index + 1).padStart(2, '0')}</span>
-                  <Icon className="h-6 w-6 text-cobalt" aria-hidden />
-                </div>
-                <h3 className="mt-2 font-display text-xl font-extrabold tracking-tight">{example.name}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{example.body}</p>
-              </Reveal>
-              );
-            })}
-          </div>
+        <Section tone="white">
+          <SectionHeading title="Systems we can build for you." intro="Some of the systems we are asked for most often." />
+          <ul className="mt-14 columns-1 gap-x-[clamp(40px,6vw,110px)] md:columns-2">
+            {page.examples.map((example) => (
+              <li key={example.name} className="mb-9 break-inside-avoid">
+                <h3 className="font-display text-[length:var(--t-3)] font-semibold tracking-[-0.02em]">{example.name}</h3>
+                <p className="mt-1.5 max-w-[52ch] leading-relaxed text-[var(--soft)]">{example.body}</p>
+              </li>
+            ))}
+          </ul>
           {/* The list is a starting point, not a menu: invite the one we did not name. */}
-          <Reveal className="mt-12 flex flex-col gap-5 border-t-[1.5px] border-dashed border-ink pt-8 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <p className="font-display text-2xl font-extrabold tracking-tight">And many more.</p>
-              <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted">
-                If your team does it every day, we can most likely build a system for it. Describe how the work happens
-                now and we will tell you what we would build.
-              </p>
-            </div>
-            <ButtonLink href="/contact" className="shrink-0">
+          <div className="mt-10 flex flex-col items-start gap-8 bg-grid p-8 sm:p-12 lg:flex-row lg:items-center lg:justify-between">
+            <p className="max-w-[60ch] text-lg leading-relaxed">
+              If your team does it every day, we can most likely build a system for it. Describe how the work happens now and we
+              will tell you what we would build.
+            </p>
+            <ButtonLink href="/contact" size="lg" className="shrink-0">
               Tell us what you need
             </ButtonLink>
-          </Reveal>
+          </div>
         </Section>
       )}
 
-      <Section tone={shift ? 'white' : 'graph'}>
-        <SectionHeading tag="What changes" title="Once it is built." />
-        <div className="mt-12 grid gap-5 md:grid-cols-3">
-          {page.outcomes.map((outcome, index) => (
-            <Reveal key={outcome.heading} delay={index * 90}>
-              <div className="card card-lift h-full p-7">
-                <span className="font-mono text-[11px] text-cobalt">{String(index + 1).padStart(2, '0')}</span>
-                <h3 className="mt-4 font-display text-2xl font-extrabold tracking-tight">{outcome.heading}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted">{outcome.body}</p>
-              </div>
-            </Reveal>
-          ))}
+      <Section tone="ink">
+        <h2 className={css.h}>Once it is built.</h2>
+        <Statements inverted items={page.outcomes} className="mt-[clamp(44px,6vw,96px)]" />
+      </Section>
+
+      <Section tone="white">
+        <div className="grid gap-x-[clamp(40px,8vw,140px)] gap-y-12 lg:grid-cols-2">
+          <SectionHeading title="What you get" className="!grid-cols-1" />
+          <Ticks className="text-[length:var(--t-3)]" items={[...service.includes, 'Your own project dashboard, start to handover']} />
         </div>
       </Section>
 
-      <Section tone={shift ? 'graph' : 'white'}>
-        <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr]">
-          <Reveal>
-            <SectionHeading tag="Included" title="What you get." intro={service.summary} />
-          </Reveal>
-          <Reveal delay={120} className="card relative p-7 shadow-block">
-            <ul className="grid gap-4">
-              {service.includes.map((item) => (
-                <li key={item} className="flex gap-3">
-                  <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-sun">
-                    <CheckIcon className="h-3.5 w-3.5" aria-hidden />
-                  </span>
-                  {item}
-                </li>
-              ))}
-              <li className="flex gap-3 text-cobalt">
-                <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-cobalt text-white">
-                  <CheckIcon className="h-3.5 w-3.5" aria-hidden />
-                </span>
-                Your own project dashboard, start to handover
-              </li>
-            </ul>
-          </Reveal>
-        </div>
-      </Section>
-
-      <Section tone={shift ? 'white' : 'graph'}>
-        <SectionHeading tag="Questions" title="Asked often." />
-        <div className="mt-10 grid max-w-3xl gap-3">
-          {page.faqs.map((faq) => (
-            <details key={faq.question} className="card group p-5 open:shadow-block">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-lg font-bold">
-                {faq.question}
-                <span className="font-mono text-cobalt transition-transform group-open:rotate-45" aria-hidden>
-                  +
-                </span>
-              </summary>
-              <p className="mt-3 leading-relaxed text-muted">{faq.answer}</p>
-            </details>
-          ))}
-        </div>
-      </Section>
-
-      <Section tone={shift ? 'graph' : 'white'}>
-        <SectionHeading tag="Also" title="Other things we build." />
-        <div className="mt-10 grid gap-5 sm:grid-cols-3">
-          {others.map((other) => (
-            <Link key={other.slug} href={`/services/${other.path}`} className="card card-lift group flex flex-col p-5 no-underline">
-              <ServiceSketch slug={other.slug} />
-              <span className="mt-5 font-mono text-[11px] text-cobalt">{other.code}</span>
-              <h3 className="mt-2 font-display text-2xl font-extrabold tracking-tight">{other.name}</h3>
-              <p className="mt-3 flex-1 text-sm leading-relaxed text-muted">{other.summary}</p>
-            </Link>
-          ))}
-        </div>
+      <Section>
+        <h2 className={clsx(css.h, 'mb-[clamp(36px,5vw,72px)]')}>Asked before</h2>
+        <Questions items={page.faqs.map((faq) => ({ q: faq.question, a: faq.answer }))} />
       </Section>
 
       {work.length > 0 && (
-        <Section tone={shift ? 'white' : 'graph'}>
-          <SectionHeading tag="Our work" title={`${service.name} we have built.`} intro="Projects from our portfolio." />
-          <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {work.map((item, index) => (
-              <Reveal key={item.slug} delay={index * 90}>
-                <PortfolioCard item={item} compact />
-              </Reveal>
+        <Section tone="white">
+          <SectionHeading title={`${service.name} we have built`} intro="Projects from our portfolio." />
+          <div className="mt-14 grid gap-x-[clamp(28px,4vw,64px)] gap-y-14 md:grid-cols-2">
+            {work.map((item) => (
+              <PortfolioCard key={item.slug} item={item} compact />
             ))}
           </div>
         </Section>
       )}
+
+      <Section tone={work.length > 0 ? 'paper' : 'white'}>
+        <p className="font-display text-[length:var(--t-2)] font-semibold leading-tight tracking-[-0.035em]">
+          We also build{' '}
+          {others.map((other, i) => (
+            <Fragment key={other.slug}>
+              {i > 0 && (i === others.length - 1 ? ' and ' : ', ')}
+              <Link href={`/services/${other.path}`} className="text-cobalt underline decoration-4 underline-offset-[0.18em] hover:decoration-[7px]">
+                {other.name.toLowerCase()}
+              </Link>
+            </Fragment>
+          ))}
+          .
+        </p>
+      </Section>
 
       <CallToAction />
     </>

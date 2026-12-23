@@ -19,7 +19,7 @@ PW = 'Care-' + uuid.uuid4().hex[:12]
 
 client_mail: list[str] = []
 team_copies: list[list[str]] = []
-email_svc.send_client_project_notice = lambda email, pid, title, headline: client_mail.append(headline) or True
+email_svc.send_client_project_notice = lambda email, pid, title, headline, **_: client_mail.append(headline) or True
 email_svc.send_team_notice = lambda *a, **k: True
 client_routes.send_team_notice = lambda subject, lines, project_id=None, also_to=None: team_copies.append(also_to or []) or True
 project_svc.send_invite = lambda client, project: True

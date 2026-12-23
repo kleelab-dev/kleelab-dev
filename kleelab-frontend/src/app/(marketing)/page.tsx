@@ -1,32 +1,22 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { clsx } from "clsx";
 import { addOns, services } from "@/content/services";
-import { workExamples } from "@/content/work";
-import { getPortfolio } from "@/lib/portfolio";
+import { processStages } from "@/content/site";
+import { getPortfolio, type PortfolioItem } from "@/lib/portfolio";
 import { AskButton } from "@/components/site/AskButton";
 import { CallToAction } from "@/components/site/CallToAction";
-import { PortfolioSlider } from "@/components/site/PortfolioSlider";
-import { Eyebrow } from "@/components/site/Section";
-import { DashboardShowcase } from "@/components/site/DashboardShowcase";
-import { ExampleShot } from "@/components/site/ExampleShot";
-import { HeroBuild } from "@/components/lab/HeroBuild";
-import { RevealText } from "@/components/lab/RevealText";
-import { ServiceIndex } from "@/components/lab/ServiceIndex";
-import { TiltCard } from "@/components/lab/TiltCard";
+import { PortfolioImage } from "@/components/site/PortfolioImage";
+import { Questions } from "@/components/site/Questions";
+import { DashboardBoard } from "@/components/home/DashboardBoard";
+import { HeroLine } from "@/components/home/HeroLine";
+import { ServiceStrip } from "@/components/home/ServiceStrip";
+import { StageStory } from "@/components/home/StageStory";
+import css from "@/components/site/site.module.css";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
-
-const PROMISES = [
-  { figure: "1 day", label: "to hear back from us after you get in touch" },
-  { figure: "Fixed", label: "price, in writing, before any work starts" },
-  {
-    figure: "3–6 wks",
-    label: "for a typical website, with dates agreed up front",
-  },
-  { figure: "100%", label: "yours at hand-over: code, accounts and domain" },
-];
 
 const FAQS = [
   {
@@ -55,9 +45,17 @@ const FAQS = [
   },
 ];
 
+/** Two finished projects to show: client work first, then sites that are ready to buy. */
+function pickWork(items: PortfolioItem[]) {
+  const shown = items.filter((item) => item.images.length > 0);
+  const work = shown.filter((item) => item.kind === "work");
+  return work.length >= 2
+    ? { title: "Two we have built.", items: work.slice(0, 2) }
+    : { title: "From our portfolio.", items: [...work, ...shown.filter((item) => item.kind !== "work")].slice(0, 2) };
+}
+
 export default async function HomePage() {
-  // The API sends featured items first, so the first eight are the ones to show.
-  const portfolio = (await getPortfolio()).slice(0, 8);
+  const work = pickWork(await getPortfolio());
 
   // The questions answered on this page, so search and AI answer engines can quote them.
   const faqData = {
@@ -78,210 +76,114 @@ export default async function HomePage() {
           __html: JSON.stringify(faqData).replace(/</g, "\\u003c"),
         }}
       />
-      <HeroBuild />
+      <HeroLine />
 
-      {/* ---------- What we build ---------- */}
-      <section className="px-5 pb-24 pt-28 sm:px-8 sm:pt-36">
-        <div className="mx-auto max-w-[1320px]">
-          <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
+      <ServiceStrip
+        services={services.map(({ slug, path, name, summary, timeline }) => ({ slug, path, name, summary, timeline }))}
+      />
+
+      <StageStory stages={processStages.map(({ name, short, youDo }) => ({ name, short, youDo }))} />
+
+      {/* ---------- What we promise, as an agreement ---------- */}
+      <section className={css.deal} aria-label="What we promise">
+        <div className={css.in}>
+          <p className={css.say}>
+            You hear back within <b>one day</b>. Your price is <b>fixed in writing</b> before any work starts. A typical website
+            takes <b>three to six weeks</b>, with dates agreed up front. At hand-over, the code, accounts and domain are{" "}
+            <b>all yours</b>.
+          </p>
+          <div className={css.sign} aria-hidden="true">
             <div>
-              <Eyebrow>What we build</Eyebrow>
-              <RevealText className="mt-6 max-w-[16ch] font-display text-[clamp(2.5rem,5.6vw,5.25rem)] font-extrabold leading-[0.95] tracking-[-0.045em]">
-                From a five-page site to the system that runs your week.
-              </RevealText>
+              <svg viewBox="0 0 330 120" aria-hidden="true">
+                <path d="M20 14C18 40 16 70 14 94C16 78 42 38 62 18C50 34 36 50 22 57C40 54 46 92 62 92C80 92 100 22 88 12C76 8 76 92 94 92C110 92 128 64 116 55C102 48 100 92 120 92C136 92 154 64 142 55C128 48 126 92 148 92C176 92 200 26 188 12C174 6 176 70 170 84C164 97 153 91 161 84C172 79 186 94 202 92C214 90 222 56 244 58C222 50 210 92 228 92C240 92 246 72 246 58C244 74 242 92 256 92C274 90 290 22 278 12C266 8 266 70 268 84C272 96 294 94 294 76C294 62 278 62 272 74C284 86 304 80 324 66" />
+              </svg>
+              <i />
+              <span>KleeLab</span>
             </div>
-            <Link
-              href="/services"
-              className="font-mono text-xs uppercase tracking-[0.18em] text-ink underline decoration-ink/30 underline-offset-[6px] hover:decoration-ink"
-            >
-              All services →
-            </Link>
-          </div>
-          <div className="mt-16">
-            <ServiceIndex services={services} />
+            <div>
+              <i />
+              <span>You</span>
+            </div>
           </div>
         </div>
       </section>
-
-      {/* ---------- Promises ---------- */}
-      <section className="border-y border-ink bg-sun px-5 sm:px-8">
-        <dl className="mx-auto grid max-w-[1320px] sm:grid-cols-2 lg:grid-cols-4">
-          {PROMISES.map((promise, index) => (
-            <div
-              key={promise.figure}
-              className={`py-10 sm:px-6 lg:py-14 ${index > 0 ? "border-t border-ink sm:border-t-0" : ""} ${index % 2 === 1 ? "sm:border-l sm:border-ink" : ""} ${index === 2 ? "lg:border-l lg:border-ink" : ""} ${index >= 2 ? "sm:border-t lg:border-t-0" : ""}`}
-            >
-              <dt className="font-display text-[clamp(3rem,5vw,4.75rem)] font-extrabold leading-none tracking-[-0.05em]">
-                {promise.figure}
-              </dt>
-              <dd className="mt-3 max-w-[24ch] text-sm leading-snug text-ink/80">
-                {promise.label}
-              </dd>
-            </div>
-          ))}
-        </dl>
-      </section>
-
-      {/* ---------- Portfolio ---------- */}
-      {portfolio.length > 0 && (
-        <section className="overflow-hidden px-5 py-28 sm:px-8 sm:py-36">
-          <div className="mx-auto max-w-[1320px]">
-            <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
-              <div>
-                <Eyebrow>From our portfolio</Eyebrow>
-                <RevealText className="mt-6 max-w-[18ch] font-display text-[clamp(2.5rem,5.6vw,5.25rem)] font-extrabold leading-[0.95] tracking-[-0.045em]">
-                  Real sites. <span className="text-cobalt">Some are ready</span> for you.
-                </RevealText>
-              </div>
-              <Link
-                href="/portfolio"
-                className="font-mono text-xs uppercase tracking-[0.18em] text-ink underline decoration-ink/30 underline-offset-[6px] hover:decoration-ink"
-              >
-                The whole portfolio →
-              </Link>
-            </div>
-            <PortfolioSlider items={portfolio} />
-          </div>
-        </section>
-      )}
 
       {/* ---------- The dashboard ---------- */}
-      <section
-        data-header="dark"
-        className="on-ink relative overflow-hidden bg-prussian-deep px-5 py-28 text-chalk sm:px-8 sm:py-36"
-      >
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 opacity-40 [background-image:linear-gradient(rgba(127,156,255,0.12)_1px,transparent_1px),linear-gradient(90deg,rgba(127,156,255,0.12)_1px,transparent_1px)] [background-size:120px_120px] [mask-image:linear-gradient(to_bottom,transparent,#000_20%,#000_80%,transparent)]"
-        />
-        <div className="relative mx-auto max-w-[1320px]">
-          <div className="grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:items-end">
-            <div>
-              <Eyebrow dark>Your client dashboard</Eyebrow>
-              <RevealText className="mt-6 font-display text-[clamp(2.5rem,5.6vw,5.25rem)] font-extrabold leading-[0.95] tracking-[-0.045em]">
-                No more <span className="text-sun">“any update?”</span> emails.
-              </RevealText>
-            </div>
-            <p className="max-w-md text-lg leading-relaxed text-chalk/70">
-              The moment your project starts you get a private dashboard. It is
-              the one place where we tell you how things are going, ask you
-              questions and get your approval.
-            </p>
-          </div>
-          <div className="mt-16">
-            <DashboardShowcase />
-          </div>
+      <section className={css.dash}>
+        <div className={clsx(css.in, css.top)}>
+          <h2 className={css.h}>Your dashboard shows what is left to untangle.</h2>
+          <p>
+            The straight part is finished. The loose part is still to do. When you answer something we are waiting on, the line
+            moves. Try it on this example.
+          </p>
         </div>
+        <DashboardBoard stages={processStages.map((stage) => stage.name)} />
       </section>
 
-      {/* ---------- Examples ---------- */}
-      <section className="px-5 py-28 sm:px-8 sm:py-36">
-        <div className="mx-auto max-w-[1320px]">
-          <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
-            <div>
-              <Eyebrow>The kind of thing we build</Eyebrow>
-              <RevealText className="mt-6 font-display text-[clamp(2.5rem,5.6vw,5.25rem)] font-extrabold leading-[0.95] tracking-[-0.045em]">
-                Real problems, tidy tools.
-              </RevealText>
-              <p className="mt-6 max-w-lg leading-relaxed text-muted">
-                Case studies are on their way as projects are handed over. These
-                are the shapes of project we take on most often.
-              </p>
-            </div>
-            <Link
-              href="/work"
-              className="font-mono text-xs uppercase tracking-[0.18em] text-ink underline decoration-ink/30 underline-offset-[6px] hover:decoration-ink"
-            >
-              More examples →
+      {/* ---------- Work ---------- */}
+      <section className={css.work}>
+        {work.items.length > 0 && <h2 className={css.h}>{work.title}</h2>}
+        {work.items.map((item, i) => (
+          <figure key={item.slug} className={i ? css.w2 : css.w1}>
+            <Link href={`/portfolio/${item.slug}`} className={css.shot} tabIndex={-1} aria-hidden="true">
+              <PortfolioImage src={item.images[0].url} alt="" fill sizes="(min-width: 821px) 67vw, 92vw" />
             </Link>
-          </div>
-          <div className="mt-16 grid gap-6 md:grid-cols-3">
-            {workExamples.slice(0, 3).map((example) => (
-              <TiltCard key={example.code} className="p-5">
-                <ExampleShot shot={example.shot} />
-                <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
-                  Example · {example.sector}
-                </p>
-                <h3 className="mt-2 font-display text-2xl font-extrabold leading-tight tracking-tight">
-                  {example.title}
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted">
-                  {example.body}
-                </p>
-              </TiltCard>
-            ))}
-          </div>
-        </div>
+            <figcaption>
+              <h3>
+                <Link href={`/portfolio/${item.slug}`}>{item.title}</Link>
+              </h3>
+              <p>{item.summary}</p>
+            </figcaption>
+          </figure>
+        ))}
+        <p className={css.more}>
+          <span>We are often asked for</span> online booking for a clinic, a member portal for a community group, an online shop for a
+          maker <span>or</span> a job tracker to replace the shared spreadsheet.
+        </p>
+        <p className={css.moreLinks}>
+          <Link href="/portfolio" className="txt">
+            See the portfolio
+          </Link>
+          <Link href="/work" className="txt">
+            More examples
+          </Link>
+        </p>
       </section>
 
       {/* ---------- After launch ---------- */}
-      <section className="border-t border-ink bg-white px-5 py-28 sm:px-8 sm:py-36">
-        <div className="mx-auto grid max-w-[1320px] gap-14 lg:grid-cols-[1fr_1.4fr]">
-          <div>
-            <Eyebrow>Optional extras</Eyebrow>
-            <RevealText className="mt-6 font-display text-[clamp(2.5rem,5vw,4.5rem)] font-extrabold leading-[0.95] tracking-[-0.045em]">
-              Going live is not the end.
-            </RevealText>
-            <p className="mt-6 max-w-md leading-relaxed text-muted">
-              Look after it yourselves, or let us put it online, host it and
-              keep it running well. Add any of these during the project or
-              later.
-            </p>
-            <Link
-              href="/care"
-              className="mt-8 inline-block font-mono text-xs uppercase tracking-[0.18em] text-ink underline decoration-ink/30 underline-offset-[6px] hover:decoration-ink"
-            >
-              See care plans →
-            </Link>
-          </div>
-          <ol className="border-t border-ink">
+      <section className={clsx("on-ink", css.care)}>
+        <svg className={css.ring} viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="50" r="46" />
+          <g>
+            <circle cx="96" cy="50" r="2.6" />
+            <circle cx="96" cy="50" r="2.6" />
+          </g>
+        </svg>
+        <h2 className={css.h}>Going live is not the end.</h2>
+        <div className="relative">
+          <ol>
             {addOns.map((addOn) => (
-              <li
-                key={addOn.slug}
-                className="grid gap-2 border-b border-ink py-8 sm:grid-cols-[10rem_1fr] sm:gap-8"
-              >
-                <h3 className="font-display text-2xl font-extrabold tracking-tight">
-                  {addOn.name}
-                </h3>
-                <p className="leading-relaxed text-ink/75">{addOn.summary}</p>
+              <li key={addOn.slug}>
+                <h3>{addOn.name}</h3>
+                <p>{addOn.summary}</p>
               </li>
             ))}
           </ol>
+          <p className={css.careLink}>
+            <Link href="/care" className="txt">
+              See care plans
+            </Link>
+          </p>
         </div>
       </section>
 
       {/* ---------- Questions ---------- */}
-      <section className="px-5 py-28 sm:px-8 sm:py-36">
-        <div className="mx-auto grid max-w-[1320px] gap-14 lg:grid-cols-[1fr_1.4fr]">
-          <div>
-            <Eyebrow>Questions</Eyebrow>
-            <RevealText className="mt-6 font-display text-[clamp(2.5rem,5vw,4.5rem)] font-extrabold leading-[0.95] tracking-[-0.045em]">
-              Asked before.
-            </RevealText>
-            <p className="mt-6 max-w-sm leading-relaxed text-muted">
-              Something else on your mind? Our assistant knows how we work and
-              can answer most questions straight away.
-            </p>
-            <AskButton className="mt-8" variant="secondary">
-              Ask the assistant
-            </AskButton>
-          </div>
-          <div className="border-t border-ink">
-            {FAQS.map((faq) => (
-              <details key={faq.q} className="group border-b border-ink">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 font-display text-xl font-bold tracking-tight transition-colors hover:text-cobalt sm:text-2xl">
-                  {faq.q}
-                  <span aria-hidden className="relative h-4 w-4 shrink-0">
-                    <span className="absolute left-0 top-1/2 h-[2px] w-4 -translate-y-1/2 bg-current" />
-                    <span className="absolute left-0 top-1/2 h-[2px] w-4 -translate-y-1/2 rotate-90 bg-current transition-transform duration-300 group-open:rotate-0" />
-                  </span>
-                </summary>
-                <p className="max-w-[60ch] pb-7 leading-relaxed text-muted">
-                  {faq.a}
-                </p>
-              </details>
-            ))}
-          </div>
+      <section className={clsx(css.faq, css.in)}>
+        <h2 className={css.h}>Asked before</h2>
+        <Questions items={FAQS} />
+        <div className="mt-12 flex flex-wrap items-center gap-x-7 gap-y-4">
+          <p className="text-[var(--soft)]">Something else on your mind?</p>
+          <AskButton>Ask the assistant</AskButton>
         </div>
       </section>
 

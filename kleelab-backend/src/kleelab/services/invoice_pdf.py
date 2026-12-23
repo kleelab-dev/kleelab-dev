@@ -1,4 +1,4 @@
-"""Invoice and receipt PDFs, in the KleeLab "Cyanotype" look: a dark blueprint band, soft lines, a dark total.
+"""Invoice and receipt PDFs, in the KleeLab look: one cobalt field with a curved corner, one yellow line, white paper.
 
 Uses fpdf2's built-in Helvetica, which only covers Latin-1. Everything printed goes
 through `_t`, which swaps typographic punctuation for plain characters and drops
@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import unicodedata
 from datetime import date, datetime
+from io import BytesIO
 from urllib.parse import urlparse
 
 from fpdf import FPDF
@@ -21,18 +22,55 @@ from kleelab.models.project import Project, ProjectInvoice
 
 INK = (14, 21, 48)
 COBALT = (35, 64, 232)
-MUTED = (91, 99, 128)
-LINE = (217, 221, 234)
-PAPER = (244, 246, 252)
+MUTED = (74, 85, 120)
+LINE = (223, 230, 246)
+PAPER = (243, 246, 252)
 DANGER = (200, 40, 40)
 DANGER_SOFT = (253, 236, 236)
 COBALT_SOFT = (232, 236, 253)
-PRUSSIAN = (6, 18, 61)
-PRUSSIAN_GRID = (20, 36, 92)
-PRUSSIAN_LINE = (127, 156, 255)
-CHALK = (232, 238, 255)
 SUN = (255, 210, 63)
-BAND_H = 44
+PALE = (219, 227, 255)
+BAND_H = 50
+CORNER = 24
+
+# The logo for a cobalt field, as shapes rather than type: PDF viewers do not have our font.
+# Same drawing as kleelab-frontend/src/components/ui/Logo.tsx.
+LOGO_W, LOGO_H = 44.3, 9
+LOGO_SVG = (
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 472.74 96" width="472.74" height="96">'
+    '<path fill="#f3f6fc" d="M0 0H28V96H0Z"/>'
+    '<path fill="#ffd23f" d="M34 48A48 48 0 0 0 82 0H54A20 20 0 0 1 34 20Z"/>'
+    '<path fill="#f3f6fc" d="M34 48A48 48 0 0 1 82 96H54A20 20 0 0 0 34 76Z"/>'
+    '<path fill="#f3f6fc" d="'
+    "M107 83V13H121.97V83ZM117.21 46.64 148.71 13H168.64L135.39 46.64ZM150.26 83 117.01 46.64H135.39L170."
+    "58 83ZM175.74 83V13H190.32V83ZM223.29 83.97Q215.02 83.97 208.9 80.72Q202.77 77.46 199.42 71.62Q196.0"
+    "7 65.79 196.07 58.21Q196.07 50.53 199.42 44.74Q202.77 38.96 208.8 35.7Q214.83 32.44 222.8 32.44Q230."
+    "48 32.44 236.12 35.56Q241.76 38.67 244.87 44.21Q247.98 49.75 247.98 57.24Q247.98 58.79 247.89 60.1Q2"
+    "47.79 61.42 247.59 62.58H204.62V52.96H235.83L233.3 54.71Q233.3 48.68 230.43 45.81Q227.57 42.94 222.6"
+    "1 42.94Q216.87 42.94 213.71 46.83Q210.55 50.72 210.55 58.5Q210.55 66.08 213.71 69.78Q216.87 73.47 22"
+    "3.19 73.47Q226.69 73.47 229.22 72.31Q231.75 71.14 233.01 68.51H246.72Q244.29 75.71 238.41 79.84Q232."
+    "52 83.97 223.29 83.97ZM279.64 83.97Q271.37 83.97 265.25 80.72Q259.12 77.46 255.77 71.62Q252.41 65.79"
+    " 252.41 58.21Q252.41 50.53 255.77 44.74Q259.12 38.96 265.15 35.7Q271.18 32.44 279.15 32.44Q286.83 32"
+    ".44 292.47 35.56Q298.11 38.67 301.22 44.21Q304.33 49.75 304.33 57.24Q304.33 58.79 304.23 60.1Q304.14"
+    " 61.42 303.94 62.58H260.97V52.96H292.18L289.65 54.71Q289.65 48.68 286.78 45.81Q283.91 42.94 278.96 4"
+    "2.94Q273.22 42.94 270.06 46.83Q266.9 50.72 266.9 58.5Q266.9 66.08 270.06 69.78Q273.22 73.47 279.54 7"
+    "3.47Q283.04 73.47 285.57 72.31Q288.09 71.14 289.36 68.51H303.07Q300.64 75.71 294.75 79.84Q288.87 83."
+    "97 279.64 83.97ZM310.51 83V13H325.48V83ZM317.51 83V71.53H359.12V83ZM397.98 83Q397.4 80.86 397.15 78."
+    "43Q396.91 76 396.91 72.79H396.52V49.36Q396.52 46.35 394.53 44.65Q392.54 42.94 388.65 42.94Q384.95 42"
+    ".94 382.77 44.21Q380.58 45.47 379.9 47.9H365.99Q366.97 41.19 372.9 36.82Q378.83 32.44 389.13 32.44Q3"
+    "99.83 32.44 405.47 37.21Q411.11 41.97 411.11 50.92V72.79Q411.11 75.22 411.45 77.7Q411.79 80.18 412.5"
+    "6 83ZM380.67 83.97Q373.29 83.97 368.91 80.23Q364.54 76.49 364.54 70.26Q364.54 63.36 369.74 59.13Q374"
+    ".94 54.9 384.27 53.64L398.76 51.6V60.06L386.7 61.9Q382.81 62.49 380.97 64.04Q379.12 65.6 379.12 68.3"
+    "2Q379.12 70.75 380.87 72.01Q382.62 73.28 385.54 73.28Q390.11 73.28 393.31 70.8Q396.52 68.32 396.52 6"
+    "5.01L397.88 72.79Q395.74 78.33 391.37 81.15Q386.99 83.97 380.67 83.97ZM450.09 83.97Q442.99 83.97 438"
+    ".57 80.67Q434.15 77.36 433.37 71.62L434.15 71.53V83H419.86V13H434.44V44.4L433.56 44.21Q434.63 38.76 "
+    "439.25 35.6Q443.87 32.44 450.87 32.44Q457.58 32.44 462.49 35.6Q467.4 38.76 470.07 44.5Q472.74 50.24 "
+    "472.74 58.01Q472.74 65.89 469.92 71.72Q467.11 77.56 462.05 80.76Q456.99 83.97 450.09 83.97ZM446.01 7"
+    "2.31Q451.16 72.31 454.37 68.61Q457.58 64.92 457.58 58.11Q457.58 51.31 454.32 47.71Q451.06 44.11 445."
+    "81 44.11Q440.76 44.11 437.5 47.76Q434.24 51.4 434.24 58.21Q434.24 65.01 437.5 68.66Q440.76 72.31 446"
+    ".01 72.31Z"
+    '"/></svg>'
+).encode()
 
 _PLAIN = {
     "–": "-", "—": "-", "‘": "'", "’": "'", "“": '"', "”": '"',
@@ -118,43 +156,28 @@ def _new_pdf(title: str) -> FPDF:
 
 
 def _header(pdf: FPDF, word: str, number: str) -> None:
-    """A dark blueprint band across the top: the wordmark, and the document word and number."""
+    """A cobalt field across the top with one curved corner: the logo, the document word and number."""
 
     width = _width(pdf)
-    pdf.set_fill_color(*PRUSSIAN)
-    pdf.rect(0, 0, pdf.w, BAND_H, style="F")
-    # A faint drafting grid, like the site's dark heroes.
-    pdf.set_draw_color(*PRUSSIAN_GRID)
-    pdf.set_line_width(0.2)
-    step = 10
-    x = step
-    while x < pdf.w:
-        pdf.line(x, 0, x, BAND_H)
-        x += step
-    y = step
-    while y < BAND_H:
-        pdf.line(0, y, pdf.w, y)
-        y += step
+    pdf.set_fill_color(*COBALT)
+    pdf.rect(0, 0, pdf.w, BAND_H - CORNER, style="F")
+    pdf.rect(CORNER, 0, pdf.w - CORNER, BAND_H, style="F")
+    pdf.ellipse(0, BAND_H - 2 * CORNER, 2 * CORNER, 2 * CORNER, style="F")
+    pdf.image(BytesIO(LOGO_SVG), x=pdf.l_margin, y=16, w=LOGO_W, h=LOGO_H)
 
-    pdf.set_xy(pdf.l_margin, 15)
-    pdf.set_font("Helvetica", "B", 24)
-    pdf.set_text_color(*CHALK)
-    pdf.cell(pdf.get_string_width("Klee"), 11, "Klee")
-    pdf.set_text_color(*SUN)
-    pdf.cell(pdf.get_string_width("Lab"), 11, "Lab")
-    pdf.set_xy(pdf.l_margin, 27)
-    pdf.set_font("Courier", "", 8)
-    pdf.set_text_color(*PRUSSIAN_LINE)
-    pdf.cell(width / 2, 4, "WEBSITES & SYSTEMS")
-
-    pdf.set_xy(pdf.l_margin, 14)
-    pdf.set_font("Courier", "B", 9)
-    pdf.set_text_color(*PRUSSIAN_LINE)
-    pdf.cell(width, 4, word, align="R", new_x=XPos.LMARGIN, new_y=YPos.NEXT)
+    pdf.set_xy(pdf.l_margin, 13)
+    pdf.set_font("Helvetica", "", 10)
+    pdf.set_text_color(*PALE)
+    pdf.cell(width, 5, word, align="R", new_x=XPos.LMARGIN, new_y=YPos.NEXT)
     pdf.ln(1)
-    pdf.set_font("Helvetica", "B", 20)
+    pdf.set_font("Helvetica", "B", 24)
     pdf.set_text_color(255, 255, 255)
-    pdf.cell(width, 10, _t(number), align="R", new_x=XPos.LMARGIN, new_y=YPos.NEXT)
+    pdf.cell(width, 11, _t(number), align="R", new_x=XPos.LMARGIN, new_y=YPos.NEXT)
+
+    # The one yellow line, running off the right edge.
+    pdf.set_fill_color(*SUN)
+    pdf.rect(pdf.w / 2 + 1.5, BAND_H - 12, pdf.w / 2, 3, style="F")
+    pdf.ellipse(pdf.w / 2, BAND_H - 12, 3, 3, style="F")
 
     pdf.set_y(BAND_H + 12)
 
@@ -167,7 +190,7 @@ def _parties(pdf: FPDF, right_label: str, right_lines: list[str]) -> None:
 
     def block(x: float, label: str, lines: list[str], bold_first: bool = True) -> float:
         pdf.set_xy(x, top)
-        pdf.set_font("Courier", "B", 8)
+        pdf.set_font("Helvetica", "", 8)
         pdf.set_text_color(*MUTED)
         pdf.cell(half - 6, 5, label, new_x=XPos.LEFT, new_y=YPos.NEXT)
         for index, line in enumerate(lines):
@@ -189,14 +212,12 @@ def _facts(pdf: FPDF, facts: list[tuple[str, str]]) -> None:
     width = _width(pdf)
     band_y = pdf.get_y()
     pdf.set_fill_color(*PAPER)
-    pdf.set_draw_color(*LINE)
-    pdf.set_line_width(0.3)
-    pdf.rect(pdf.l_margin, band_y, width, 16, style="DF", round_corners=True, corner_radius=3)
+    pdf.rect(pdf.l_margin, band_y, width, 16, style="F")
     column = width / len(facts)
     for index, (label, value) in enumerate(facts):
         x = pdf.l_margin + index * column + 4
         pdf.set_xy(x, band_y + 3)
-        pdf.set_font("Courier", "B", 7.5)
+        pdf.set_font("Helvetica", "", 8)
         pdf.set_text_color(*MUTED)
         pdf.cell(column - 6, 4, label)
         pdf.set_xy(x, band_y + 8)
@@ -217,7 +238,7 @@ def _items(pdf: FPDF, rows: list[dict], with_qty: bool) -> None:
     amount_w = 38 if with_qty else AMOUNT_W
     qty_w, unit_w = (16, 36) if with_qty else (0, 0)
     desc_w = width - amount_w - qty_w - unit_w
-    pdf.set_font("Courier", "B", 8)
+    pdf.set_font("Helvetica", "", 8)
     pdf.set_text_color(*MUTED)
     pdf.cell(desc_w, 6, "DESCRIPTION")
     if with_qty:
@@ -286,17 +307,17 @@ def _solid_round_rect(pdf: FPDF, x: float, y: float, w: float, h: float, r: floa
 
 
 def _total_box(pdf: FPDF, label: str, amount: str) -> float:
-    """The total, on a dark blueprint panel. Returns the panel's top."""
+    """The total, on a cobalt panel. Returns the panel's top."""
 
     box_w, box_h = 84, BOX_H
     box_x = pdf.w - pdf.r_margin - box_w
     if pdf.get_y() + box_h + 4 > pdf.page_break_trigger:
         pdf.add_page()
     box_y = pdf.get_y()
-    _solid_round_rect(pdf, box_x, box_y, box_w, box_h, 4, PRUSSIAN)
+    _solid_round_rect(pdf, box_x, box_y, box_w, box_h, 6, COBALT)
     pdf.set_xy(box_x + 6, box_y + 4)
-    pdf.set_font("Courier", "B", 8)
-    pdf.set_text_color(*PRUSSIAN_LINE)
+    pdf.set_font("Helvetica", "", 8)
+    pdf.set_text_color(*PALE)
     pdf.cell(box_w - 12, 4, label)
     pdf.set_xy(box_x + 6, box_y + 9.5)
     pdf.set_font("Helvetica", "B", 17)
@@ -313,7 +334,7 @@ def _stamp(pdf: FPDF, text: str, colour: tuple[int, int, int], y: float) -> None
     """A flat status chip beside the total panel, whose top is `y`."""
 
     soft = DANGER_SOFT if colour == DANGER else COBALT_SOFT
-    pdf.set_font("Courier", "B", 10)
+    pdf.set_font("Helvetica", "B", 10)
     chip_w, chip_h = pdf.get_string_width(text) + 12, 9
     sx, sy = pdf.l_margin, y + (BOX_H - chip_h) / 2
     _solid_round_rect(pdf, sx, sy, chip_w, chip_h, chip_h / 2, soft)
@@ -324,7 +345,7 @@ def _stamp(pdf: FPDF, text: str, colour: tuple[int, int, int], y: float) -> None
 
 def _how_to_pay(pdf: FPDF, number: str, pay_url: str | None, details: list[str]) -> None:
     width = _width(pdf)
-    pdf.set_font("Courier", "B", 8)
+    pdf.set_font("Helvetica", "", 8)
     pdf.set_text_color(*MUTED)
     pdf.cell(width, 5, "HOW TO PAY", new_x=XPos.LMARGIN, new_y=YPos.NEXT)
     pdf.ln(1)
@@ -359,7 +380,7 @@ def _labelled(pdf: FPDF, label: str, lines: list[str]) -> None:
     # Keep the label with at least its first line.
     if pdf.get_y() + 12 > pdf.page_break_trigger:
         pdf.add_page()
-    pdf.set_font("Courier", "B", 8)
+    pdf.set_font("Helvetica", "", 8)
     pdf.set_text_color(*MUTED)
     pdf.cell(width, 5, label, new_x=XPos.LMARGIN, new_y=YPos.NEXT)
     pdf.ln(1)
@@ -463,11 +484,11 @@ def _payments_table(pdf: FPDF, payments: list[OfflineInvoicePayment], currency: 
     width = _width(pdf)
     columns = [("DATE", 28, "L"), ("RECEIPT", 26, "L"), ("METHOD", 30, "L"), ("REFERENCE", width - 28 - 26 - 30 - 40, "L"),
                ("AMOUNT", 40, "R")]
-    pdf.set_font("Courier", "B", 8)
+    pdf.set_font("Helvetica", "", 8)
     pdf.set_text_color(*MUTED)
     pdf.cell(width, 5, "PAYMENTS", new_x=XPos.LMARGIN, new_y=YPos.NEXT)
     pdf.ln(1)
-    pdf.set_font("Courier", "B", 7.5)
+    pdf.set_font("Helvetica", "", 8)
     for label, w, align in columns:
         pdf.cell(w, 5, label, align=align)
     pdf.ln(5)

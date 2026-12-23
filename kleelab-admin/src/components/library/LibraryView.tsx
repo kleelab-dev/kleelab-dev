@@ -27,8 +27,7 @@ function swap<T>(list: T[], a: number, b: number): T[] {
 export function LibraryView() {
   return (
     <div>
-      <p className="tag">team</p>
-      <h1 className="mt-2 font-display text-4xl font-extrabold tracking-tightest sm:text-5xl">Library</h1>
+      <h1 className="font-display text-4xl font-semibold leading-none sm:text-6xl">Library</h1>
       <p className="mt-3 max-w-2xl text-muted">
         Shared by the whole team. Templates give a new project or proposal the right steps and the right things to ask
         the client for. Saved replies are words you send often, ready to drop into an email or a project update.
@@ -82,8 +81,7 @@ function Templates() {
     <section id="templates" aria-labelledby="templates-title">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="tag">for new projects</p>
-          <h2 id="templates-title" className="mt-1 font-display text-2xl font-extrabold tracking-tight">Project templates</h2>
+          <h2 id="templates-title" className="font-display text-2xl font-semibold tracking-tight">Project templates</h2>
         </div>
         {editing === null && (
           <Button type="button" onClick={() => setEditing('new')} disabled={!templates}>
@@ -127,8 +125,8 @@ function Templates() {
                   </div>
                   <ol className="mt-4 flex flex-wrap gap-1.5">
                     {template.stages.map((stage, index) => (
-                      <li key={index} className="rounded-md border border-ink/10 bg-paper px-2 py-0.5 text-xs" title={stage.description ?? undefined}>
-                        <span className="font-mono text-muted">{index + 1}</span> {stage.name}
+                      <li key={index} className="rounded-full bg-grid px-2.5 py-0.5 text-xs" title={stage.description ?? undefined}>
+                        <span className="tabular-nums text-muted">{index + 1}</span> {stage.name}
                       </li>
                     ))}
                   </ol>
@@ -137,7 +135,7 @@ function Templates() {
                       ? `Asks for: ${template.checklist.map((c) => c.title).join(', ')}`
                       : 'Asks the client for nothing up front.'}
                   </p>
-                  <p className="mt-auto pt-3 font-mono text-[10px] uppercase tracking-label text-muted">
+                  <p className="mt-auto pt-3 text-xs text-muted">
                     Changed {timeAgo(template.updated_at)}{template.created_by_name ? ` · made by ${template.created_by_name}` : ''}
                   </p>
                 </article>
@@ -191,7 +189,7 @@ function TemplateForm({
   }
 
   return (
-    <Panel tag={templateId ? 'editing' : 'new template'} title={templateId ? `Edit ${initial.name}` : 'New project template'} className="shadow-block">
+    <Panel title={templateId ? `Edit ${initial.name}` : 'New project template'}>
       <form onSubmit={submit} className="grid gap-5">
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
@@ -254,8 +252,8 @@ function RowList({
       <legend className="label">{legend}</legend>
       <div className="grid gap-2">
         {rows.map((row, index) => (
-          <div key={index} className="flex gap-2 rounded-xl border border-ink/10 p-2.5">
-            <span className="mt-2 w-5 shrink-0 font-mono text-xs text-muted">{index + 1}</span>
+          <div key={index} className="flex gap-2 rounded-tl-[20px] p-2.5 bg-grid/50">
+            <span className="mt-2 w-5 shrink-0 tabular-nums text-xs text-muted">{index + 1}</span>
             <div className="grid min-w-0 flex-1 gap-1.5 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
               <label htmlFor={`${id}-a-${index}`} className="sr-only">{nameLabel}</label>
               <input id={`${id}-a-${index}`} value={row.a} maxLength={nameLabel === 'Step name' ? 80 : 150} placeholder={nameLabel} className="field py-1.5 text-sm font-semibold"
@@ -329,8 +327,7 @@ function Replies() {
     <section id="replies" aria-labelledby="replies-title">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="tag">for emails and updates</p>
-          <h2 id="replies-title" className="mt-1 font-display text-2xl font-extrabold tracking-tight">Saved replies</h2>
+          <h2 id="replies-title" className="font-display text-2xl font-semibold tracking-tight">Saved replies</h2>
         </div>
         {editing === null && (
           <Button type="button" onClick={() => setEditing('new')} disabled={!replies}>
@@ -339,9 +336,9 @@ function Replies() {
         )}
       </div>
       <p className="mt-2 text-sm text-muted">
-        Write <code className="rounded bg-paper px-1 font-mono text-xs">{'{first_name}'}</code>,{' '}
-        <code className="rounded bg-paper px-1 font-mono text-xs">{'{project}'}</code> or{' '}
-        <code className="rounded bg-paper px-1 font-mono text-xs">{'{my_name}'}</code> and they are filled in when you use the reply.
+        Write <code className="rounded bg-paper px-1 tabular-nums text-xs">{'{first_name}'}</code>,{' '}
+        <code className="rounded bg-paper px-1 tabular-nums text-xs">{'{project}'}</code> or{' '}
+        <code className="rounded bg-paper px-1 tabular-nums text-xs">{'{my_name}'}</code> and they are filled in when you use the reply.
       </p>
 
       <div className="mt-5 grid gap-4">
@@ -374,7 +371,7 @@ function Replies() {
                     </span>
                   </div>
                   <p className="mt-2 line-clamp-5 whitespace-pre-line text-sm leading-6 text-ink-soft">{reply.body}</p>
-                  <p className="mt-auto pt-3 font-mono text-[10px] uppercase tracking-label text-muted">
+                  <p className="mt-auto pt-3 text-xs text-muted">
                     Changed {timeAgo(reply.updated_at)}{reply.created_by_name ? ` · made by ${reply.created_by_name}` : ''}
                   </p>
                 </article>
@@ -408,7 +405,7 @@ function ReplyForm({ reply, onSaved, onCancel }: { reply?: SavedReply; onSaved: 
   }
 
   return (
-    <Panel tag={reply ? 'editing' : 'new saved reply'} title={reply ? `Edit ${reply.title}` : 'New saved reply'} className="shadow-block">
+    <Panel title={reply ? `Edit ${reply.title}` : 'New saved reply'}>
       <form onSubmit={submit} className="grid gap-4">
         <div>
           <label htmlFor="r-title" className="label">Name in the list</label>
@@ -435,7 +432,7 @@ function IconButton({ label, danger, onClick, children }: { label: string; dange
       aria-label={label}
       title={label}
       onClick={onClick}
-      className={`grid h-7 w-7 place-items-center rounded-full border border-ink/10 bg-white hover:border-ink ${danger ? 'hover:border-danger hover:text-danger' : ''}`}
+      className={`grid h-7 w-7 place-items-center rounded-full bg-grid hover:bg-line ${danger ? 'hover:bg-danger-soft hover:text-danger' : ''}`}
     >
       {children}
     </button>

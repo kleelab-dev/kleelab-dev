@@ -55,7 +55,7 @@ export function TeamLogin({ next }: { next: string }) {
   }
 
   return (
-    <AuthShell tag="team login" title="KleeLab team" intro="Sign in to run client projects and answer enquiries.">
+    <AuthShell title="KleeLab team" intro="Sign in to run client projects and answer enquiries.">
       <form className="mt-7 grid gap-4" onSubmit={submit} noValidate>
         <div>
           <label htmlFor="email" className="label">Email</label>
@@ -106,7 +106,6 @@ function CodeStep({ challenge, onDone, onExpired }: { challenge: string; onDone:
 
   return (
     <AuthShell
-      tag="two-step"
       title="One more step"
       intro={recovery ? 'Type one of the recovery codes you saved when you set up two-step sign-in. Each works once.' : 'Open your authenticator app and type the 6-digit code for KleeLab.'}
     >
@@ -123,7 +122,7 @@ function CodeStep({ challenge, onDone, onExpired }: { challenge: string; onDone:
             autoCapitalize="off"
             spellCheck={false}
             placeholder={recovery ? 'xxxx-xxxx' : '123456'}
-            className="field text-center font-mono text-xl tracking-[0.3em]"
+            className="field text-center tabular-nums text-xl"
             autoFocus
           />
         </div>

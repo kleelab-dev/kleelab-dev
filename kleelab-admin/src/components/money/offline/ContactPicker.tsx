@@ -114,7 +114,7 @@ export function ContactPicker({
 
   if (adding) {
     return (
-      <div className="rounded-2xl border border-ink/10 bg-white p-4">
+      <div className="rounded-tl-[20px] bg-grid/50 p-4">
         <p className="label">New contact</p>
         <ContactForm
           initial={value?.kind === 'new' ? value.input : { name: query.trim() }}
@@ -135,11 +135,11 @@ export function ContactPicker({
     return (
       <div>
         <p className="label">{label}</p>
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-ink/10 bg-white px-4 py-3">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-tl-[20px] bg-grid/50 px-4 py-3">
           <div className="min-w-0 text-sm">
             <p className="truncate font-semibold text-ink">
               {details.name}
-              {value.kind === 'new' && <span className="ml-2 rounded-full bg-sun-soft px-2 py-px font-mono text-[10px] uppercase tracking-label">New, saved with this</span>}
+              {value.kind === 'new' && <span className="ml-2 rounded-full bg-sun-soft px-2 py-px text-xs">New, saved with this</span>}
             </p>
             <p className="truncate text-muted">{[details.company, details.email, details.phone].filter(Boolean).join(' · ') || 'No other details'}</p>
           </div>
@@ -149,7 +149,7 @@ export function ContactPicker({
               onChange(null);
               setTimeout(() => inputRef.current?.focus(), 0);
             }}
-            className="inline-flex min-h-10 items-center rounded-full border border-ink/10 px-3 py-1 text-xs font-semibold hover:border-ink"
+            className="inline-flex min-h-10 items-center rounded-full bg-grid px-3 py-1 text-xs font-semibold hover:border-ink"
           >
             Change
           </button>
@@ -199,7 +199,7 @@ export function ContactPicker({
         </p>
       )}
       {open && (
-        <ul id={listId} role="listbox" aria-label="Matching contacts" className="absolute left-0 right-0 z-20 mt-1 max-h-72 overflow-y-auto rounded-xl border border-ink/15 bg-white shadow-block-sm">
+        <ul id={listId} role="listbox" aria-label="Matching contacts" className="absolute left-0 right-0 z-20 mt-1 max-h-72 overflow-y-auto rounded-tl-[24px] bg-white">
           {failure ? (
             <li role="presentation" className="flex flex-wrap items-center gap-2 p-3 text-sm text-danger">
               <span className="min-w-0 flex-1">{failure}</span>

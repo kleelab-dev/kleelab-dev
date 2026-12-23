@@ -17,7 +17,7 @@ type Status = { kind: 'idle' } | { kind: 'busy' } | { kind: 'done'; message: str
 function Feedback({ status }: { status: Status }) {
   if (status.kind === 'done') {
     return (
-      <p role="status" className="rounded-lg bg-mint px-2.5 py-1 text-sm font-medium text-ink">
+      <p role="status" className="rounded-tl-[20px] bg-mint px-2.5 py-1 text-sm font-medium text-ink">
         {status.message}
       </p>
     );
@@ -40,8 +40,7 @@ function signedOutText(count: number): string {
 export function AccountView() {
   return (
     <div>
-      <p className="tag">your account</p>
-      <h1 className="mt-2 font-display text-4xl font-extrabold tracking-tightest sm:text-5xl">Your account</h1>
+      <h1 className="font-display text-4xl font-semibold leading-none sm:text-6xl">Your account</h1>
       <p className="mt-3 max-w-measure text-muted">Your name, the emails you get, your password and the devices signed in to this account.</p>
 
       <div className="mt-8 grid max-w-2xl gap-6 sm:mt-10">
@@ -79,11 +78,11 @@ function EmailsPanel() {
 
   return (
     <div id="emails" className="scroll-mt-24">
-      <Panel tag="emails" title="Emails you get">
+      <Panel title="Emails you get">
         <ul className="grid gap-2">
           {topics.map((topic) => (
             <li key={topic.key}>
-              <label className="flex cursor-pointer items-start gap-3 rounded-2xl border border-ink/10 bg-white p-3 hover:border-ink/40">
+              <label className="flex cursor-pointer items-start gap-3 rounded-tl-[20px] bg-grid/50 p-3 hover:bg-grid">
                 <input
                   type="checkbox"
                   checked={topic.on}
@@ -137,7 +136,7 @@ function NamePanel() {
   }
 
   return (
-    <Panel tag="about you" title="Name and email">
+    <Panel title="Name and email">
       <form onSubmit={save} className="grid gap-4" noValidate>
         <div>
           <label htmlFor={nameId} className="label">
@@ -218,7 +217,7 @@ function PasswordPanel() {
   };
 
   return (
-    <Panel tag="security" title="Change your password">
+    <Panel title="Change your password">
       <form onSubmit={save} className="grid gap-4" noValidate>
         <div>
           <label htmlFor={ids.current} className="label">
@@ -306,7 +305,7 @@ function DevicesPanel() {
   }
 
   return (
-    <Panel tag="devices" title="Signed in elsewhere?">
+    <Panel title="Signed in elsewhere?">
       <p className="text-sm leading-6 text-muted">
         Signed in on a shared or lost device? Sign out everywhere except here. Those devices will need your password to get back in.
       </p>

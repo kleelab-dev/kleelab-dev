@@ -65,7 +65,7 @@ export function SlotPicker({
 
   if (!days.length) {
     return (
-      <p className="rounded-xl border-[1.5px] border-dashed border-line p-5 text-sm leading-6 text-muted">
+      <p className="rounded-tl-[20px] bg-grid/50 p-5 text-sm leading-6 text-muted">
         Every time in the next few weeks is taken. Send us a message instead and we will find one that suits you.
       </p>
     );
@@ -88,12 +88,12 @@ export function SlotPicker({
               aria-selected={selected}
               onClick={() => setDay(key)}
               className={clsx(
-                'shrink-0 rounded-xl border-[1.5px] px-3.5 py-2 text-left text-sm',
+                'shrink-0 rounded-full border-2 px-5 py-2 text-left text-sm',
                 selected ? 'border-ink bg-ink text-paper' : 'border-line bg-white hover:border-ink',
               )}
             >
               <span className="block font-semibold">{DAY_TAB.format(new Date(daySlots[0]))}</span>
-              <span className={clsx('block font-mono text-[11px]', selected ? 'text-paper/70' : 'text-muted')}>
+              <span className={clsx('block tabular-nums text-xs', selected ? 'text-paper/70' : 'text-muted')}>
                 {daySlots.length} free
               </span>
             </button>
@@ -111,17 +111,17 @@ export function SlotPicker({
               aria-checked={selected}
               onClick={() => onChange(slot)}
               className={clsx(
-                'rounded-xl border-[1.5px] px-2 py-2.5 text-center',
-                selected ? 'border-ink bg-sun shadow-block-sm' : 'border-line bg-white hover:border-ink',
+                'rounded-full border-2 px-2 py-2.5 text-center',
+                selected ? 'border-ink bg-sun' : 'border-line bg-white hover:border-ink',
               )}
             >
               <span className="block font-semibold">{TIME.format(new Date(slot))}</span>
-              {showTeam && <span className="block font-mono text-[10px] text-muted">{teamTime(slot, offsetMinutes)} ours</span>}
+              {showTeam && <span className="block tabular-nums text-xs text-muted">{teamTime(slot, offsetMinutes)} ours</span>}
             </button>
           );
         })}
       </div>
-      <p className="font-mono text-[11px] uppercase tracking-label text-muted">
+      <p className="text-xs text-muted">
         Times in your time ({visitorZone()}){showTeam ? `. “Ours” is ${timezoneLabel}.` : ''}
       </p>
     </div>

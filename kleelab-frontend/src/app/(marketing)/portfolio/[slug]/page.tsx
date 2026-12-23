@@ -3,9 +3,11 @@ import type { Metadata } from 'next';
 import { PortfolioImage } from '@/components/site/PortfolioImage';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowLeftIcon, CheckIcon } from '@heroicons/react/24/outline';
+import { clsx } from 'clsx';
 import { CallToAction } from '@/components/site/CallToAction';
 import { DemoButton, PortfolioEnquiry, PortfolioView } from '@/components/site/PortfolioActions';
+import { Ticks } from '@/components/site/Ticks';
+import pageCss from '@/components/site/site.module.css';
 import { Section } from '@/components/site/Section';
 import { formatPrice, getPortfolioItem, shareImage, type PortfolioItem } from '@/lib/portfolio';
 
@@ -98,55 +100,46 @@ export default async function PortfolioItemPage({ params, searchParams }: Props)
       />
       {!item.preview && <PortfolioView slug={item.slug} />}
 
-      {item.preview && (
-        <div role="status" className="border-b-[1.5px] border-ink bg-sun px-5 py-2.5 text-center font-mono text-[11px] uppercase tracking-label sm:px-8">
-          Preview · visitors cannot see this yet
-        </div>
-      )}
-
-      <section className="px-5 pb-12 pt-32 sm:px-8 sm:pt-40">
-        <div className="mx-auto max-w-content">
-          <Link href="/portfolio" className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-label text-muted hover:text-ink">
-            <ArrowLeftIcon className="h-3.5 w-3.5" aria-hidden /> Portfolio
-          </Link>
-          <div className="mt-6 flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-label">
-            <span className="text-cobalt">{forSale ? 'Ready-made site' : 'Site we built'}</span>
-            {item.sector && <span className="rounded-full border border-line px-2 py-0.5 text-muted">{item.sector}</span>}
-            {item.sold && <span className="rounded-full bg-ink px-2 py-0.5 text-paper">Sold</span>}
-          </div>
-          <h1 className="mt-4 max-w-4xl font-display text-5xl font-extrabold leading-[0.98] tracking-tightest sm:text-6xl">
-            {item.title}
-          </h1>
-          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted sm:text-xl">{item.summary}</p>
-          {item.demo_url && (
-            <div className="mt-8">
-              <DemoButton slug={item.slug} url={item.demo_url} count={!item.preview} />
-            </div>
+      <section className={clsx('on-ink', pageCss.page, 'pb-[clamp(48px,6vw,96px)]')}>
+        <div className={pageCss.in}>
+          {item.preview && (
+            <p role="status" className="mb-8 w-fit rounded-full bg-sun px-5 py-2 text-sm font-semibold text-ink">
+              Preview. Visitors cannot see this yet.
+            </p>
           )}
+          <h1 className={clsx(item.title.length > 18 && pageCss.long)}>{item.title}</h1>
+          <p className="mt-8 max-w-[44ch] text-[length:var(--t-3)] leading-snug">{item.summary}</p>
+          <p className="mt-5 font-semibold">
+            {forSale ? (item.sold ? 'Ready-made site, sold' : 'Ready-made site') : 'Site we built'}
+            {item.sector && `, ${item.sector}`}
+          </p>
+          <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-5">
+            {item.demo_url && <DemoButton slug={item.slug} url={item.demo_url} count={!item.preview} />}
+            <Link href="/portfolio" className="txt">
+              Back to the portfolio
+            </Link>
+          </div>
         </div>
       </section>
 
       {cover && (
-        <section className="px-5 sm:px-8">
-          <div className="mx-auto max-w-content">
-            <figure className="overflow-hidden rounded-2xl border-[1.5px] border-ink bg-paper shadow-block">
-              <PortfolioImage
-                src={cover.url}
-                alt={cover.alt}
-                width={cover.width ?? 1600}
-                height={cover.height ?? 1000}
-                sizes="(min-width: 1200px) 1200px, 100vw"
-                // A full-page capture shows its top part; the rest is in the demo.
-                className="h-auto max-h-[78vh] w-full object-cover object-top"
-                priority
-              />
-            </figure>
-          </div>
-        </section>
+        // The cover hangs over the edge of the field and runs off the right of the page.
+        <div className="bg-[linear-gradient(rgb(var(--cobalt))_50%,transparent_50%)] pl-[var(--gut)]">
+          <PortfolioImage
+            src={cover.url}
+            alt={cover.alt}
+            width={cover.width ?? 1600}
+            height={cover.height ?? 1000}
+            sizes="100vw"
+            // A full-page capture shows its top part; the rest is in the demo.
+            className="h-auto max-h-[80vh] w-full rounded-tl-[var(--curve)] bg-grid object-cover object-top"
+            priority
+          />
+        </div>
       )}
 
       <Section>
-        <div className="grid gap-12 lg:grid-cols-[1fr_380px]">
+        <div className="grid gap-x-[clamp(40px,7vw,130px)] gap-y-16 lg:grid-cols-[1fr_400px]">
           <div className="min-w-0">
             {paragraphs.length > 0 && (
               <div className="max-w-measure space-y-5 text-lg leading-relaxed">
@@ -157,66 +150,55 @@ export default async function PortfolioItemPage({ params, searchParams }: Props)
             )}
 
             {forSale && (item.includes.length > 0 || item.customisable.length > 0) && (
-              <div className="mt-12 grid gap-6 sm:grid-cols-2">
+              <div className="mt-16 grid gap-12 sm:grid-cols-2">
                 {item.includes.length > 0 && <List title="What you get" items={item.includes} />}
                 {item.customisable.length > 0 && <List title="We change to suit you" items={item.customisable} />}
               </div>
             )}
 
             {rest.length > 0 && (
-              <div className="mt-12 grid gap-6 sm:grid-cols-2">
+              <div className="mt-16 grid items-start gap-8 sm:grid-cols-2">
                 {rest.map((image) => (
-                  <figure key={image.url} className="overflow-hidden rounded-xl border-[1.5px] border-ink bg-paper">
+                  <figure key={image.url}>
                     <PortfolioImage
                       src={image.url}
                       alt={image.alt}
                       width={image.width ?? 1200}
                       height={image.height ?? 750}
                       sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
-                      className="h-auto w-full"
+                      className="h-auto w-full bg-grid"
                     />
-                    {image.alt && <figcaption className="border-t-[1.5px] border-ink bg-white px-4 py-2.5 text-sm text-muted">{image.alt}</figcaption>}
+                    {image.alt && <figcaption className="mt-3 text-sm text-[var(--soft)]">{image.alt}</figcaption>}
                   </figure>
                 ))}
               </div>
             )}
 
-            {item.tags.length > 0 && (
-              <ul className="mt-12 flex flex-wrap gap-2">
-                {item.tags.map((tag) => (
-                  <li key={tag} className="rounded-full bg-white px-3 py-1 font-mono text-[11px] text-ink">{tag}</li>
-                ))}
-              </ul>
-            )}
+            {item.tags.length > 0 && <p className="mt-14 text-[var(--soft)]">Built with {item.tags.join(', ')}</p>}
           </div>
 
-          <aside className="grid content-start gap-6 lg:sticky lg:top-24">
+          <aside className="grid content-start gap-12 lg:sticky lg:top-10">
             {forSale ? (
-              <div className="card p-6">
-                <p className="tag">Price</p>
+              <div>
                 {item.price_cents ? (
                   <>
-                    <p className="mt-3 font-display text-4xl font-extrabold tracking-tight">
-                      <span className="mr-1.5 align-middle font-mono text-xs font-normal uppercase tracking-label text-muted">from</span>
-                      {formatPrice(item.price_cents, item.currency)}
+                    <p className="font-display text-[length:var(--t-2)] font-semibold leading-none tracking-[-0.035em]">
+                      From {formatPrice(item.price_cents, item.currency)}
                     </p>
-                    <dl className="mt-5 grid gap-2 text-sm">
-                      {item.delivery_days && <Fact label="Ready in">{item.delivery_days} working days</Fact>}
-                      <Fact label="Sold">{item.exclusive ? 'Once only. It is yours alone.' : 'More than once, changed for each buyer'}</Fact>
-                    </dl>
+                    <p className="mt-4 text-lg leading-relaxed text-[var(--soft)]">
+                      {item.delivery_days && `Ready in ${item.delivery_days} working days. `}
+                      {item.exclusive ? 'Sold once only. It is yours alone.' : 'Sold more than once, changed for each buyer.'}
+                    </p>
                   </>
                 ) : (
-                  <p className="mt-3 leading-relaxed text-muted">
+                  <p className="text-lg leading-relaxed">
                     This one has been sold. Tell us about your business and we will build you something like it.
                   </p>
                 )}
               </div>
             ) : (
               item.client_name && (
-                <div className="card p-6">
-                  <p className="tag">Client</p>
-                  <p className="mt-3 font-display text-2xl font-extrabold tracking-tight">{item.client_name}</p>
-                </div>
+                <p className="font-display text-[length:var(--t-2)] font-semibold leading-tight tracking-[-0.035em]">Built for {item.client_name}</p>
               )
             )}
             {!item.preview && <PortfolioEnquiry slug={item.slug} title={item.title} forSale={forSale && !item.sold} />}
@@ -231,25 +213,9 @@ export default async function PortfolioItemPage({ params, searchParams }: Props)
 
 function List({ title, items }: { title: string; items: string[] }) {
   return (
-    <div className="card p-6">
-      <h2 className="font-display text-xl font-extrabold tracking-tight">{title}</h2>
-      <ul className="mt-4 grid gap-2.5">
-        {items.map((text) => (
-          <li key={text} className="flex gap-2.5 leading-snug">
-            <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-cobalt" aria-hidden />
-            {text}
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
-function Fact({ label, children }: { label: string; children: React.ReactNode }) {
-  return (
-    <div className="flex justify-between gap-4 border-t border-line pt-2">
-      <dt className="text-muted">{label}</dt>
-      <dd className="text-right font-semibold">{children}</dd>
+    <div>
+      <h2 className="font-display text-[length:var(--t-2)] font-semibold leading-tight tracking-[-0.035em]">{title}</h2>
+      <Ticks items={items} className="mt-5" />
     </div>
   );
 }

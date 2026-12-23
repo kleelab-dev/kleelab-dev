@@ -39,7 +39,7 @@ export function AuthPanel({ next }: { next: string }) {
   }
 
   return (
-    <AuthShell tag="client login" title="Welcome back" intro="Sign in to follow your project, answer questions and sign off work.">
+    <AuthShell title="Welcome back" intro="Sign in to follow your project, answer questions and sign off work.">
       <form className="mt-7 grid gap-4" onSubmit={submit} noValidate>
         <div>
           <label htmlFor="email" className="label">Email</label>

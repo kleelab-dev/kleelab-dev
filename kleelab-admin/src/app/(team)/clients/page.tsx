@@ -50,8 +50,7 @@ export default function ClientsPage() {
 
   return (
     <div>
-      <p className="tag">team</p>
-      <h1 className="mt-2 font-display text-4xl font-extrabold tracking-tightest sm:text-5xl">Clients</h1>
+      <h1 className="font-display text-4xl font-semibold leading-none sm:text-6xl">Clients</h1>
       <p className="mt-3 text-muted">Everyone we have built for, or are building for now. A client is added when you start a project for them.</p>
 
       <div className="mt-8 flex flex-wrap items-center gap-2">
@@ -62,7 +61,7 @@ export default function ClientsPage() {
               type="button"
               aria-pressed={filter === value}
               onClick={() => setFilter(value)}
-              className={clsx('rounded-full px-3.5 py-1.5 text-sm', filter === value ? 'bg-ink text-paper' : 'border border-ink/10 bg-white hover:border-ink')}
+              className={clsx('rounded-full px-3.5 py-1.5 text-sm', filter === value ? 'bg-ink text-paper' : 'bg-white hover:bg-grid')}
             >
               {label}
               {clients && <span className="ml-1.5 opacity-60">{clients.filter((c) => matches(c, value)).length}</span>}
@@ -85,7 +84,7 @@ export default function ClientsPage() {
           </EmptyState>
         )}
         {shown.map((client) => (
-          <Link key={client.id} href={`/clients/${client.id}`} className="card group block p-5 no-underline transition-shadow hover:shadow-block">
+          <Link key={client.id} href={`/clients/${client.id}`} className="card group block p-5 no-underline transition-colors hover:bg-cobalt-soft">
             <div className="flex flex-wrap items-center gap-2">
               <h2 className="min-w-0 truncate font-semibold text-ink group-hover:text-cobalt">{client.name || client.email}</h2>
               {!client.is_active && <Pill tone="bg-line text-muted">Switched off</Pill>}
@@ -94,18 +93,18 @@ export default function ClientsPage() {
             {client.name && <p className="truncate text-sm text-muted">{client.email}</p>}
             <dl className="mt-4 grid grid-cols-3 gap-3 text-sm">
               <div>
-                <dt className="font-mono text-[10px] uppercase tracking-label text-muted">Projects</dt>
+                <dt className="text-xs text-muted">Projects</dt>
                 <dd className="mt-0.5 text-ink">
                   {client.project_count}
                   {client.active_projects > 0 && <span className="text-muted"> · {client.active_projects} live</span>}
                 </dd>
               </div>
               <div className="min-w-0">
-                <dt className="font-mono text-[10px] uppercase tracking-label text-muted">Billed</dt>
+                <dt className="text-xs text-muted">Billed</dt>
                 <dd className="mt-0.5 truncate text-ink">{client.billed.length ? formatTotals(client.billed) : '—'}</dd>
               </div>
               <div className="min-w-0">
-                <dt className="font-mono text-[10px] uppercase tracking-label text-muted">Owes</dt>
+                <dt className="text-xs text-muted">Owes</dt>
                 <dd className={clsx('mt-0.5 truncate', client.outstanding.length ? 'font-semibold text-danger' : 'text-ink')}>
                   {client.outstanding.length ? formatTotals(client.outstanding) : 'Nothing'}
                 </dd>

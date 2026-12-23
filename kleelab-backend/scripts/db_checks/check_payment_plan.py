@@ -20,7 +20,7 @@ ok = {'value': True}
 
 email_svc.send_proposal_email = lambda *a, **k: True
 email_svc.send_team_notice = lambda *a, **k: True
-email_svc.send_client_project_notice = lambda email, pid, title, headline: notices.append(headline) or True
+email_svc.send_client_project_notice = lambda email, pid, title, headline, **_: notices.append(headline) or True
 project_svc.send_invite = lambda client, project: True
 
 

@@ -136,7 +136,7 @@ export function MessageComposer({
           {pending.map((item) => (
             <li
               key={item.key}
-              className={`relative overflow-hidden rounded-lg border bg-white ${item.failed ? 'border-danger' : 'border-ink/10'}`}
+              className={`relative overflow-hidden rounded-tl-[16px] border-2 bg-white ${item.failed ? 'border-danger' : 'border-ink/10'}`}
             >
               {item.preview ? (
                 // eslint-disable-next-line @next/next/no-img-element -- a local preview of the picked file
@@ -148,14 +148,14 @@ export function MessageComposer({
               )}
               <div className="border-t-[1.5px] border-line px-2 py-1.5">
                 <p className="truncate text-xs font-semibold" title={item.name}>{item.name}</p>
-                <p className={`truncate text-[11px] ${item.failed ? 'text-danger' : 'text-muted'}`}>
+                <p className={`truncate text-xs ${item.failed ? 'text-danger' : 'text-muted'}`}>
                   {item.failed ?? (item.file ? formatSize(item.size) : 'Uploading…')}
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => remove(item)}
-                className="absolute right-1.5 top-1.5 grid h-8 w-8 place-items-center rounded-full border border-ink/15 bg-white hover:bg-ink hover:text-paper"
+                className="absolute right-1.5 top-1.5 grid h-8 w-8 place-items-center rounded-full bg-grid hover:bg-ink hover:text-paper"
                 aria-label={`Remove ${item.name}`}
               >
                 <XMarkIcon className="h-4 w-4" />

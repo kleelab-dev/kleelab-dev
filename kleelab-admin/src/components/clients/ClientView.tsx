@@ -41,7 +41,7 @@ export function ClientView({ clientId }: { clientId: string }) {
   if (!client) {
     return (
       <div>
-        <Link href="/clients" className="font-mono text-[11px] uppercase tracking-label text-muted no-underline hover:text-ink">← All clients</Link>
+        <Link href="/clients" className="text-xs text-muted no-underline hover:text-ink">← All clients</Link>
         {error ? (
           <ErrorState message={error} onRetry={() => { setError(null); setAttempt((n) => n + 1); }} className="mt-6" />
         ) : (
@@ -53,17 +53,17 @@ export function ClientView({ clientId }: { clientId: string }) {
 
   return (
     <div>
-      <Link href="/clients" className="font-mono text-[11px] uppercase tracking-label text-muted no-underline hover:text-ink">← All clients</Link>
+      <Link href="/clients" className="text-xs text-muted no-underline hover:text-ink">← All clients</Link>
       <div className="mt-3 flex flex-wrap items-center gap-2">
         {!client.is_active && <Pill tone="bg-line text-muted">Switched off</Pill>}
         {client.is_active && !client.last_sign_in && <Pill tone="bg-sun-soft text-ink">Never signed in</Pill>}
         <span className="text-xs text-muted">Client since {formatDate(client.created_at)}</span>
       </div>
-      <h1 className="mt-2 break-words font-display text-3xl font-extrabold tracking-tightest sm:text-4xl">{client.name || client.email}</h1>
+      <h1 className="mt-2 break-words font-display text-3xl font-semibold sm:text-4xl">{client.name || client.email}</h1>
 
-      {error && <p role="alert" className="mt-6 rounded-xl bg-danger-soft p-4 text-sm text-danger">{error}</p>}
+      {error && <p role="alert" className="mt-6 rounded-tl-[20px] bg-danger-soft p-4 text-sm text-danger">{error}</p>}
       {notice && !error && (
-        <p role="status" className="mt-6 flex items-center gap-2 rounded-xl bg-mint p-3 text-sm text-ink">
+        <p role="status" className="mt-6 flex items-center gap-2 rounded-tl-[20px] bg-mint p-3 text-sm text-ink">
           <CheckIcon className="h-4 w-4" aria-hidden />
           {notice}
         </p>
@@ -73,7 +73,7 @@ export function ClientView({ clientId }: { clientId: string }) {
         <div className="grid min-w-0 content-start gap-6">
           <section>
             <div className="flex items-center justify-between gap-3">
-              <h2 className="font-display text-xl font-extrabold">Projects</h2>
+              <h2 className="font-display text-xl font-semibold">Projects</h2>
               <Link href={`/projects?new=1`} className={buttonClass('ghost', 'sm')}>New project</Link>
             </div>
             <div className="mt-3 grid gap-4">
@@ -84,7 +84,7 @@ export function ClientView({ clientId }: { clientId: string }) {
           </section>
 
           <section>
-            <h2 className="font-display text-xl font-extrabold">Invoices</h2>
+            <h2 className="font-display text-xl font-semibold">Invoices</h2>
             {client.invoices.length === 0 ? (
               <p className="mt-3 text-sm text-muted">No invoices yet. Send one from a project page.</p>
             ) : (
@@ -107,7 +107,7 @@ export function ClientView({ clientId }: { clientId: string }) {
         </div>
 
         <aside className="grid content-start gap-6">
-          <Panel tag="money" title="Account">
+          <Panel title="Account">
             <dl className="grid gap-3 text-sm">
               <Figure label="Billed">{client.billed.length ? formatTotals(client.billed) : 'Nothing yet'}</Figure>
               <Figure label="Paid">{client.paid.length ? formatTotals(client.paid) : 'Nothing yet'}</Figure>
@@ -130,8 +130,8 @@ export function ClientView({ clientId }: { clientId: string }) {
 function Figure({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div>
-      <dt className="font-mono text-[10px] uppercase tracking-label text-muted">{label}</dt>
-      <dd className="mt-0.5 break-words font-display text-lg font-extrabold text-ink">{children}</dd>
+      <dt className="text-xs text-muted">{label}</dt>
+      <dd className="mt-0.5 break-words font-display text-lg font-semibold text-ink">{children}</dd>
     </div>
   );
 }
@@ -154,9 +154,9 @@ function Details({ client, onSaved, onError }: { client: ClientDetail; onSaved: 
   }
 
   return (
-    <Panel tag="contact" title="Details">
+    <Panel title="Details">
       <div className="text-sm">
-        <p className="font-mono text-[10px] uppercase tracking-label text-muted">Email</p>
+        <p className="text-xs text-muted">Email</p>
         <div className="mt-0.5"><CopyEmail email={client.email} /></div>
       </div>
       <form onSubmit={save} className="mt-4 grid gap-2">
@@ -210,7 +210,7 @@ function Access({
   }
 
   return (
-    <Panel tag="dashboard" title="Access">
+    <Panel title="Access">
       <p className="text-sm text-muted">
         {client.last_sign_in ? (
           <>Last signed in <strong className="text-ink">{formatDateTime(client.last_sign_in)}</strong>.</>
@@ -228,7 +228,7 @@ function Access({
 
           <div className="mt-5 border-t border-ink/10 pt-4">
             {confirming ? (
-              <div className="rounded-xl bg-danger-soft p-3">
+              <div className="rounded-tl-[20px] bg-danger-soft p-3">
                 <p className="text-sm text-danger">
                   They will be signed out straight away and cannot sign in until you switch them back on. Nothing is deleted.
                 </p>

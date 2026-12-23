@@ -95,7 +95,7 @@ export function OfflineInvoiceView({ id }: { id: string }) {
   if (error) {
     return (
       <div>
-        <h1 className="font-display text-3xl font-extrabold tracking-tightest">Invoice</h1>
+        <h1 className="font-display text-3xl font-semibold">Invoice</h1>
         <ErrorState
           className="mt-4"
           message={error}
@@ -110,7 +110,7 @@ export function OfflineInvoiceView({ id }: { id: string }) {
   if (!invoice) {
     return (
       <div>
-        <h1 className="font-display text-3xl font-extrabold tracking-tightest">Invoice</h1>
+        <h1 className="font-display text-3xl font-semibold">Invoice</h1>
         <Skeleton rows={3} className="mt-4" />
       </div>
     );
@@ -139,10 +139,10 @@ export function OfflineInvoiceView({ id }: { id: string }) {
         <div className="flex flex-wrap items-center gap-2">
           <p className="tag">{invoice.number}</p>
           <Pill tone={status.tone}>{status.label}</Pill>
-          <span className="rounded-full bg-ink px-2 py-px font-mono text-[10px] uppercase tracking-label text-paper">Offline</span>
+          <span className="rounded-full bg-ink px-2 py-px text-xs text-paper">Offline</span>
           {missed ? <span className="text-xs font-semibold text-danger">Promise missed</span> : late && <span className="text-xs font-semibold text-danger">Overdue</span>}
         </div>
-        <h1 className="mt-2 font-display text-3xl font-extrabold tracking-tightest sm:text-4xl">{invoice.title}</h1>
+        <h1 className="mt-2 font-display text-3xl font-semibold sm:text-4xl">{invoice.title}</h1>
         <p className="mt-2 text-muted">
           For{' '}
           <Link href={`/money/contacts/${invoice.contact.id}`} className="font-semibold text-ink underline underline-offset-2">
@@ -220,7 +220,7 @@ export function OfflineInvoiceView({ id }: { id: string }) {
 
       {hasBalance && (
         <section aria-labelledby="promise-h" className="card p-5">
-          <h2 id="promise-h" className="font-display text-lg font-extrabold tracking-tightest">
+          <h2 id="promise-h" className="font-display text-lg font-semibold">
             Balance promised by
           </h2>
           <p className="mt-1 text-sm text-muted">When the client says the rest will arrive. Overdue is counted from this date when it is set.</p>
@@ -272,12 +272,12 @@ export function OfflineInvoiceView({ id }: { id: string }) {
       </section>
 
       <section aria-labelledby="lines-h">
-        <h2 id="lines-h" className="font-display text-lg font-extrabold tracking-tightest">
+        <h2 id="lines-h" className="font-display text-lg font-semibold">
           Lines
         </h2>
         <div className="mt-3 overflow-x-auto">
           <table className="w-full min-w-[32rem] text-left text-sm">
-            <thead className="font-mono text-[10px] uppercase tracking-label text-muted">
+            <thead className="text-xs text-muted">
               <tr>
                 <th className="py-2 pr-3 font-normal">Description</th>
                 <th className="px-3 py-2 text-right font-normal">Qty</th>
@@ -308,7 +308,7 @@ export function OfflineInvoiceView({ id }: { id: string }) {
       </section>
 
       <section aria-labelledby="payments-h">
-        <h2 id="payments-h" className="font-display text-lg font-extrabold tracking-tightest">
+        <h2 id="payments-h" className="font-display text-lg font-semibold">
           Payments
         </h2>
         {invoice.payments.length === 0 ? (
@@ -316,7 +316,7 @@ export function OfflineInvoiceView({ id }: { id: string }) {
             Each payment you record gets its own receipt.
           </EmptyState>
         ) : (
-          <ul className="mt-3 divide-y divide-ink/10 rounded-2xl border border-ink/10 bg-white">
+          <ul className="mt-3 divide-y divide-ink/10 rounded-tl-[20px] bg-grid/50">
             {invoice.payments.map((payment) => {
               const voided = Boolean(payment.voided_at);
               return (
@@ -333,7 +333,7 @@ export function OfflineInvoiceView({ id }: { id: string }) {
                   </div>
                   {voided && (
                     <p className="w-full text-xs text-danger sm:w-auto">
-                      <span className="font-mono uppercase tracking-label">Void</span> · {payment.void_reason}
+                      <span>Void</span> · {payment.void_reason}
                     </p>
                   )}
                   <button

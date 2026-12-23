@@ -40,7 +40,7 @@ function Thumbnail({ projectId, file }: { projectId: string; file: ProjectFile }
       href={src ?? undefined}
       target="_blank"
       rel="noopener noreferrer"
-      className="group relative block aspect-[4/3] overflow-hidden rounded-xl border border-ink/10 bg-paper"
+      className="group relative block aspect-[4/3] overflow-hidden rounded-tl-[16px] bg-paper"
       title={`Open ${file.filename}`}
       aria-label={`Open ${file.filename}`}
     >
@@ -88,7 +88,7 @@ export function Attachments({ projectId, files }: { projectId: string; files: Pr
               <button
                 type="button"
                 onClick={() => download(file)}
-                className="flex min-h-10 max-w-full items-center gap-2 rounded-xl border border-ink/10 bg-white px-3 py-1.5 text-left text-sm hover:border-ink/40"
+                className="flex min-h-10 max-w-full items-center gap-2 rounded-tl-[20px] bg-grid/50 px-3 py-1.5 text-left text-sm hover:bg-grid"
                 title={`Download ${file.filename}`}
               >
                 <DocumentIcon className="h-4 w-4 shrink-0 text-muted" aria-hidden />

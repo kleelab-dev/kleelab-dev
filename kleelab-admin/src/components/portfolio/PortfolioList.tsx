@@ -55,9 +55,8 @@ export function PortfolioList() {
 
   return (
     <div>
-      <p className="tag">on the website</p>
-      <div className="mt-2 flex flex-wrap items-end justify-between gap-3">
-        <h1 className="font-display text-4xl font-extrabold tracking-tightest sm:text-5xl">Portfolio</h1>
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <h1 className="font-display text-4xl font-semibold leading-none sm:text-6xl">Portfolio</h1>
         {!adding && (
           <Button type="button" onClick={() => setAdding(true)} disabled={!items}>
             <PlusIcon className="h-4 w-4" aria-hidden /> New item
@@ -73,7 +72,7 @@ export function PortfolioList() {
       {adding && <NewItem onCreated={(item) => router.push(`/portfolio/${item.id}`)} onCancel={() => setAdding(false)} />}
 
       {broken.length > 0 && (
-        <div role="status" className="mt-6 flex items-start gap-3 rounded-xl border border-danger bg-white p-4 text-sm">
+        <div role="status" className="mt-6 flex items-start gap-3 rounded-tl-[20px] bg-danger-soft p-4 text-sm">
           <ExclamationTriangleIcon className="mt-0.5 h-5 w-5 shrink-0 text-danger" aria-hidden />
           <p>
             <strong>{broken.length === 1 ? 'One demo link is' : `${broken.length} demo links are`} not working:</strong>{' '}
@@ -95,10 +94,10 @@ export function PortfolioList() {
             type="button"
             aria-pressed={filter === value}
             onClick={() => setFilter(value)}
-            className={`rounded-full border px-3.5 py-1 text-sm font-semibold ${filter === value ? 'border-ink bg-ink text-paper' : 'border-ink/10 bg-white hover:border-ink'}`}
+            className={`rounded-full border px-3.5 py-1 text-sm font-semibold ${filter === value ? 'border-ink bg-ink text-paper' : 'border-transparent bg-white hover:bg-grid'}`}
           >
             {value === 'all' ? 'Everything' : KIND_LABEL[value]}
-            {items && <span className="ml-1.5 font-mono text-xs opacity-70">{value === 'all' ? items.length : items.filter((i) => i.kind === value).length}</span>}
+            {items && <span className="ml-1.5 tabular-nums text-xs opacity-70">{value === 'all' ? items.length : items.filter((i) => i.kind === value).length}</span>}
           </button>
         ))}
       </div>
@@ -117,20 +116,20 @@ export function PortfolioList() {
           const cover = item.images[0];
           return (
             <article key={item.id} className="card flex flex-col gap-4 p-4 sm:flex-row sm:items-center">
-              <Link href={`/portfolio/${item.id}`} className="block aspect-[16/10] w-full shrink-0 overflow-hidden rounded-lg border border-ink/10 bg-paper sm:w-40">
+              <Link href={`/portfolio/${item.id}`} className="block aspect-[16/10] w-full shrink-0 overflow-hidden rounded-tl-[16px] bg-paper sm:w-40">
                 {cover ? (
                   // eslint-disable-next-line @next/next/no-img-element -- a small admin thumbnail from Cloudinary
                   <img src={cover.url} alt="" className="h-full w-full object-cover object-top" loading="lazy" />
                 ) : (
-                  <span className="grid h-full place-items-center font-mono text-[10px] uppercase tracking-label text-muted">No screenshot</span>
+                  <span className="grid h-full place-items-center text-xs text-muted">No screenshot</span>
                 )}
               </Link>
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-2">
                   <Pill tone={status.tone}>{status.label}</Pill>
-                  <span className="font-mono text-[10px] uppercase tracking-label text-muted">{KIND_LABEL[item.kind]}</span>
+                  <span className="text-xs text-muted">{KIND_LABEL[item.kind]}</span>
                   {item.featured && (
-                    <span className="inline-flex items-center gap-0.5 font-mono text-[10px] uppercase tracking-label text-ink">
+                    <span className="inline-flex items-center gap-0.5 text-xs text-ink">
                       <StarIcon className="h-3 w-3" aria-hidden /> Featured
                     </span>
                   )}
@@ -159,7 +158,7 @@ export function PortfolioList() {
                   <ArrowDownIcon className="h-4 w-4" aria-hidden />
                 </button>
               </div>
-              <p className="font-mono text-[10px] uppercase tracking-label text-muted sm:hidden">Changed {timeAgo(item.updated_at)}</p>
+              <p className="text-xs text-muted sm:hidden">Changed {timeAgo(item.updated_at)}</p>
             </article>
           );
         })}
@@ -171,8 +170,8 @@ export function PortfolioList() {
 function Stat({ label, value }: { label: string; value: number }) {
   return (
     <div>
-      <dt className="font-mono text-[10px] uppercase tracking-label text-muted">{label}</dt>
-      <dd className="mt-0.5 font-display text-xl font-extrabold">{value}</dd>
+      <dt className="text-xs text-muted">{label}</dt>
+      <dd className="mt-0.5 font-display text-xl font-semibold">{value}</dd>
     </div>
   );
 }
@@ -197,13 +196,13 @@ function NewItem({ onCreated, onCancel }: { onCreated: (item: PortfolioItem) => 
   }
 
   return (
-    <Panel tag="new item" title="Add to the portfolio" className="mt-6 shadow-block">
+    <Panel title="Add to the portfolio" className="mt-6">
       <form onSubmit={submit} className="grid gap-4">
         <fieldset>
           <legend className="label">What is it?</legend>
           <div className="grid gap-2 sm:grid-cols-2">
             {(['for_sale', 'work'] as PortfolioKind[]).map((value) => (
-              <label key={value} className={`flex cursor-pointer gap-3 rounded-xl border p-3 ${kind === value ? 'border-ink bg-paper' : 'border-ink/10'}`}>
+              <label key={value} className={`flex cursor-pointer gap-3 rounded-tl-[20px] p-4 ${kind === value ? 'bg-cobalt-soft font-semibold' : 'bg-grid/50 hover:bg-grid'}`}>
                 <input type="radio" name="kind" value={value} checked={kind === value} onChange={() => setKind(value)} className="mt-1" />
                 <span>
                   <span className="block font-semibold">{KIND_LABEL[value]}</span>

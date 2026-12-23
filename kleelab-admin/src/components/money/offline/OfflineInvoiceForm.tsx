@@ -103,7 +103,7 @@ export function OfflineInvoiceForm({
   return (
     <form onSubmit={submit} noValidate className="grid gap-6">
       {!full && (
-        <p className="rounded-xl bg-sun-soft p-3 text-sm text-ink">
+        <p className="rounded-tl-[20px] bg-sun-soft p-3 text-sm text-ink">
           A payment has been recorded, so the lines, currency and contact are locked. You can still change the due date and the notes.
         </p>
       )}

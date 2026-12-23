@@ -3,7 +3,6 @@ import Link from 'next/link';
 import { CallToAction } from '@/components/site/CallToAction';
 import { PortfolioCard } from '@/components/site/PortfolioCard';
 import { PageHero, Section, SectionHeading } from '@/components/site/Section';
-import { Reveal } from '@/components/site/Reveal';
 import { ExampleShot } from '@/components/site/ExampleShot';
 import { ButtonLink } from '@/components/ui/Button';
 import { getPortfolio } from '@/lib/portfolio';
@@ -14,6 +13,8 @@ export const metadata: Metadata = {
   alternates: { canonical: '/portfolio' },
 };
 
+const GRID = 'mt-14 grid gap-x-[clamp(28px,4vw,64px)] gap-y-16 md:grid-cols-2';
+
 export default async function PortfolioPage() {
   const items = await getPortfolio();
   const forSale = items.filter((item) => item.kind === 'for_sale');
@@ -22,52 +23,49 @@ export default async function PortfolioPage() {
   return (
     <>
       <PageHero
-        tag="Portfolio"
-        title={
-          <>
-            Sites we built, and sites <span className="mark">ready for you.</span>
-          </>
-        }
+        long
+        title="Sites we built, and sites ready for you."
         intro="Look through work we have handed over, or pick a ready-made site. We change the words, colours and pictures to suit your business, then set it up on your own domain."
       >
         {forSale.length > 0 && work.length > 0 && (
-          <div className="mt-8 flex flex-wrap gap-3">
-            <ButtonLink href="#ready-made" variant="sun" className="border-sun">Ready-made sites</ButtonLink>
-            <ButtonLink href="#our-work" variant="ghost" className="text-chalk hover:bg-chalk/10">Sites we built</ButtonLink>
+          <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-5">
+            <ButtonLink href="#ready-made" variant="paper" size="lg">
+              Ready-made sites
+            </ButtonLink>
+            <Link href="#our-work" className="txt">
+              Sites we built
+            </Link>
           </div>
         )}
       </PageHero>
 
       {items.length === 0 && (
-        <Section tone="white" className="overflow-x-clip">
-          <div className="mb-12 grid gap-6 sm:grid-cols-3">
-            {(['site', 'shop', 'tracker'] as const).map((shot, index) => (
-              <Reveal key={shot} delay={index * 90} className="relative">
-                <ExampleShot shot={shot} />
-                <span aria-hidden className="stamp absolute -top-3 right-4 bg-white">
-                  Example
-                </span>
-              </Reveal>
-            ))}
+        <Section tone="white">
+          <div className="grid gap-x-[clamp(28px,5vw,90px)] gap-y-14 lg:grid-cols-[1fr_1.1fr] lg:items-end">
+            <p className="font-display text-[length:var(--t-2)] font-semibold leading-[1.1] tracking-[-0.035em]">
+              New pieces are on their way. In the meantime, see{' '}
+              <Link href="/work" className="text-cobalt underline decoration-4 underline-offset-[0.18em] hover:decoration-[7px]">
+                the kind of thing we build
+              </Link>
+              .
+            </p>
+            <figure>
+              <ExampleShot shot="shop" />
+              <figcaption className="mt-3 text-sm text-[var(--soft)]">An example, not a client project</figcaption>
+            </figure>
           </div>
-          <p className="max-w-xl text-lg text-muted">
-            New pieces are on their way. In the meantime, see <Link href="/work" className="font-semibold text-cobalt underline">the kind of thing we build</Link>.
-          </p>
         </Section>
       )}
 
       {forSale.length > 0 && (
         <Section tone="white" id="ready-made">
           <SectionHeading
-            tag="Ready-made sites"
             title="Start from one of these."
             intro="Each one is a working site. Open the demo, then tell us what to change. It costs less and is ready sooner than starting from nothing."
           />
-          <div className="mt-12 grid gap-6 md:grid-cols-2">
+          <div className={GRID}>
             {forSale.map((item, index) => (
-              <Reveal key={item.slug} delay={(index % 2) * 90}>
-                <PortfolioCard item={item} priority={index < 2} />
-              </Reveal>
+              <PortfolioCard key={item.slug} item={item} priority={index < 2} />
             ))}
           </div>
         </Section>
@@ -75,12 +73,10 @@ export default async function PortfolioPage() {
 
       {work.length > 0 && (
         <Section id="our-work">
-          <SectionHeading tag="Our work" title="Sites we built for clients." intro="Shown with each client's agreement." />
-          <div className="mt-12 grid gap-6 md:grid-cols-2">
+          <SectionHeading title="Sites we built for clients." intro="Shown with each client's agreement." />
+          <div className={GRID}>
             {work.map((item, index) => (
-              <Reveal key={item.slug} delay={(index % 2) * 90}>
-                <PortfolioCard item={item} priority={forSale.length === 0 && index < 2} />
-              </Reveal>
+              <PortfolioCard key={item.slug} item={item} priority={forSale.length === 0 && index < 2} />
             ))}
           </div>
         </Section>

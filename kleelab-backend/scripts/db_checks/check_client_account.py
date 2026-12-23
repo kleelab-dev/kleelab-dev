@@ -19,7 +19,7 @@ PW = "Acct-" + uuid.uuid4().hex[:12]
 NEW_PW = "Moved-" + uuid.uuid4().hex[:12]
 notices: list[tuple[str, str]] = []
 # Record security notices instead of sending them.
-auth_router.send_security_notice = lambda email, subject, lines: notices.append((email, subject)) or True
+auth_router.send_security_notice = lambda email, subject, lines, *_: notices.append((email, subject)) or True
 
 
 def bearer(tokens: dict) -> dict[str, str]:

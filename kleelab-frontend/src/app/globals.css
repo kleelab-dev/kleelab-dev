@@ -8,6 +8,17 @@
   --ink: 14 21 48;
   --cobalt: 35 64 232;
   --sun: 255 210 63;
+  --soft: #46507a;
+  --sky: #7f9cff;
+
+  /* The one line, the page edge, the large corner and the type sizes. */
+  --line: clamp(13px, 1.75vw, 28px);
+  --gut: max(clamp(18px, 4vw, 64px), env(safe-area-inset-left));
+  --gutr: max(clamp(18px, 4vw, 64px), env(safe-area-inset-right));
+  --curve: clamp(50px, 7vw, 110px);
+  --t-1: clamp(2.75rem, 6.6vw, 6.75rem);
+  --t-2: clamp(1.75rem, 3.1vw, 3rem);
+  --t-3: clamp(1.3rem, 1.7vw, 1.6rem);
 
   /* Flips to paper on ink surfaces, where an ink ring would vanish. */
   --focus-ring: var(--cobalt);
@@ -28,18 +39,9 @@ body {
 }
 
 @layer components {
-  /* Graph paper. Used on the public site and the dashboard canvas. */
-  .bg-graph {
-    background-color: rgb(var(--paper));
-    background-image:
-      linear-gradient(rgb(var(--grid)) 1px, transparent 1px),
-      linear-gradient(90deg, rgb(var(--grid)) 1px, transparent 1px);
-    background-size: 24px 24px;
-  }
-
-  /* A plain mono label above a heading. */
+  /* A short line of context above a heading. */
   .tag {
-    @apply inline-flex items-center font-mono text-[11px] uppercase tracking-[0.22em] text-cobalt;
+    @apply inline-flex items-center text-base font-semibold text-cobalt;
   }
 
   /* The highlighted words in a line: cobalt on paper, sun on ink. */
@@ -50,33 +52,54 @@ body {
     color: rgb(var(--sun));
   }
 
-  /* A dimension line above a card: ---- label ---- */
-  .dim {
-    @apply pointer-events-none absolute -top-6 left-0 right-0 flex items-center gap-2 font-mono text-[10px] uppercase tracking-label text-cobalt;
-  }
-  .dim::before,
-  .dim::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: currentColor;
-  }
-
-  /* The rotated approval stamp. */
+  /* A small status, as a short piece of the line. */
   .stamp {
-    @apply inline-block rounded-full border border-cobalt/40 bg-cobalt-soft px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-label text-cobalt;
+    @apply inline-block rounded-full bg-cobalt-soft px-3 py-1 text-xs font-semibold text-cobalt-dark;
   }
 
+  /* A flat white field with one curved corner, where the line would turn. */
   .card {
-    @apply rounded-3xl border border-ink/10 bg-white;
+    @apply rounded-none rounded-tl-[36px] bg-white;
   }
 
+  /* A field is a line you type on. It thickens on focus and breaks when something needs fixing. */
   .field {
-    @apply w-full rounded-xl border border-ink/15 bg-white px-4 py-3 text-sm text-ink outline-none transition-colors placeholder:text-muted/70 focus:border-cobalt;
+    --w: 4px;
+    --c: rgb(var(--cobalt));
+    @apply w-full rounded-none border-0 bg-transparent px-1 pb-3.5 pt-2.5 text-base font-medium text-ink outline-none placeholder:font-normal placeholder:text-muted;
+    background-image:
+      radial-gradient(circle closest-side, var(--c) 96%, transparent), radial-gradient(circle closest-side, var(--c) 96%, transparent),
+      linear-gradient(var(--c), var(--c));
+    background-position:
+      left bottom,
+      right bottom,
+      center bottom;
+    background-repeat: no-repeat;
+    background-size:
+      var(--w) var(--w),
+      var(--w) var(--w),
+      calc(100% - var(--w)) var(--w);
+  }
+  .field:hover,
+  .field:focus {
+    --w: 8px;
+  }
+  .field:focus-visible {
+    outline: none;
+  }
+  .field:disabled {
+    --c: rgb(var(--grid));
+  }
+  .field[aria-invalid='true'] {
+    --w: 8px;
+    --c: rgb(var(--ink));
+    background-image:
+      radial-gradient(circle closest-side, var(--c) 96%, transparent), radial-gradient(circle closest-side, var(--c) 96%, transparent),
+      linear-gradient(to right, var(--c) 62%, transparent 62% 70%, var(--c) 70%);
   }
 
   .label {
-    @apply mb-1.5 block font-mono text-[11px] uppercase tracking-label text-ink;
+    @apply mb-1 block text-sm font-semibold text-ink;
   }
 }
 
@@ -159,21 +182,6 @@ main[tabindex='-1']:focus-visible {
   animation: kl-rise 320ms var(--ease-out) both;
 }
 
-/* Page heroes: a slower, longer rise than kl-rise, staggered with inline delays. */
-@keyframes kl-hero {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-.kl-hero-in {
-  animation: kl-hero 700ms var(--ease-out) both;
-}
-
 .kl-dot {
   animation: kl-blink 1.2s infinite both;
 }
@@ -199,48 +207,6 @@ main[tabindex='-1']:focus-visible {
   transition-delay: var(--reveal-delay, 0ms);
 }
 
-/* A card that lifts and leans a touch, like a sheet picked up off the desk. */
-.card-lift {
-  transition:
-    transform 220ms var(--ease-out),
-    box-shadow 220ms var(--ease-out);
-}
-.card-lift:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 34px 60px -30px rgba(6, 18, 61, 0.4);
-}
-
-/* The "Built for" ticker: two copies of the list sliding as one strip. */
-@keyframes kl-marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-.marquee {
-  animation: kl-marquee 38s linear infinite;
-}
-.marquee:hover {
-  animation-play-state: paused;
-}
-
-@keyframes kl-stamp {
-  0% {
-    opacity: 0;
-    transform: scale(1.6) rotate(-8deg);
-  }
-  60% {
-    opacity: 1;
-    transform: scale(0.95) rotate(5deg);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1) rotate(4deg);
-  }
-}
-.kl-stamp-in {
-  animation: kl-stamp 420ms var(--ease-out) both;
-}
-
 @keyframes kl-pop {
   from {
     opacity: 0;
@@ -255,21 +221,6 @@ main[tabindex='-1']:focus-visible {
   animation: kl-pop 380ms var(--ease-out) both;
 }
 
-/* Line drawings in the service cards trace themselves in on hover. */
-.sketch path,
-.sketch rect,
-.sketch line,
-.sketch circle,
-.sketch polyline {
-  vector-effect: non-scaling-stroke;
-}
-.group:hover .sketch .sketch-accent {
-  transform: translateY(-3px);
-}
-.sketch .sketch-accent {
-  transition: transform 260ms var(--ease-out);
-}
-
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -278,43 +229,21 @@ main[tabindex='-1']:focus-visible {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-
-  /* A stopped ticker would sit half-scrolled, so lay the list out flat. */
-  .marquee {
-    animation: none !important;
-    flex-wrap: wrap;
-    justify-content: center;
-    width: 100%;
-  }
-  .marquee [data-copy='2'] {
-    display: none;
-  }
-  .marquee [data-copy='1'] {
-    flex-shrink: 1;
-    flex-wrap: wrap;
-    row-gap: 0.5rem;
-  }
 }
 
-/* ---------- Cyanotype: the public site ---------- */
-
-@keyframes lab-drip {
-  from {
-    transform: translateY(-100%);
-  }
-  to {
-    transform: translateY(200%);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .animate-\[lab-drip_1\.8s_var\(--ease-in-out\)_infinite\] {
-    animation: none;
-  }
-}
-
-
-/* Instrument Sans sets a narrow word space; tight headline tracking squeezes it further. */
+/* Headlines: Familjen Grotesk, large and tight, in sentence case. */
 .font-display {
-  word-spacing: 0.05em;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+/* Text links are a thick line that gets thicker. */
+.txt {
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 7px;
+}
+.txt:hover {
+  text-decoration-thickness: 6px;
 }

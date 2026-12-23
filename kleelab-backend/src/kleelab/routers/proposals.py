@@ -442,6 +442,7 @@ async def accept_proposal(
             project,
             "Your project has started."
             + (f" Your {'invoice' if full else 'deposit invoice'} {invoice.number} is ready to pay." if invoice else ""),
+            about="invoice" if invoice else "started",
         )
     _team_notice(
         proposal,

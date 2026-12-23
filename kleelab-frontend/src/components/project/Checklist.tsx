@@ -24,7 +24,7 @@ export function Checklist({
         Tick each one off when you have sent it, by adding it under Files or in a message. Not sure? Tick it with a note
         and we will ask.
       </p>
-      <p className="mt-3 font-mono text-[10px] uppercase tracking-label text-muted">
+      <p className="mt-3 text-xs text-muted">
         {done} of {items.length} in
       </p>
       <ul className="mt-3 grid gap-2">
@@ -58,7 +58,7 @@ function ChecklistRow({ item, onTick }: { item: ChecklistItem; onTick: (itemId: 
   }
 
   return (
-    <li className={clsx('rounded-2xl border p-3', ticked ? 'border-ink/5 bg-paper' : 'border-ink/10 bg-white')}>
+    <li className={clsx('rounded-tl-[20px] p-4', ticked ? 'bg-paper/70' : 'bg-white')}>
       <div className="flex items-start gap-3">
         <button
           type="button"
@@ -68,13 +68,13 @@ function ChecklistRow({ item, onTick }: { item: ChecklistItem; onTick: (itemId: 
           disabled={busy}
           onClick={() => tick(!ticked)}
           /* A 44px hit area around the 24px box; the negative margin keeps the row's layout unchanged. */
-          className="group -m-2.5 grid h-11 w-11 shrink-0 place-items-center rounded-lg disabled:opacity-50"
+          className="group -m-2.5 grid h-11 w-11 shrink-0 place-items-center rounded-tl-[16px] disabled:opacity-50"
         >
           <span
             aria-hidden
             className={clsx(
-              'mt-0.5 grid h-6 w-6 place-items-center rounded-md border-[1.5px] border-ink/60 transition-colors',
-              ticked ? 'bg-mint' : 'bg-white group-hover:bg-sun-soft',
+              'mt-0.5 grid h-6 w-6 place-items-center rounded-full border-2 border-cobalt transition-colors',
+              ticked ? 'bg-cobalt text-white' : 'bg-white group-hover:bg-cobalt-soft',
             )}
           >
             {ticked && <CheckIcon className="h-4 w-4" />}
@@ -89,7 +89,7 @@ function ChecklistRow({ item, onTick }: { item: ChecklistItem; onTick: (itemId: 
               {item.done_by_name ? ` by ${item.done_by_name}` : ''}
             </p>
           )}
-          {item.note && <p className="mt-1 rounded-lg bg-sun-soft px-2.5 py-1.5 text-sm">{item.note}</p>}
+          {item.note && <p className="mt-1 rounded-tl-[20px] bg-sun-soft px-2.5 py-1.5 text-sm">{item.note}</p>}
           {!ticked && !noting && (
             <button type="button" onClick={() => setNoting(true)} className="-mb-2.5 -mt-1.5 inline-flex min-h-11 items-center text-sm font-semibold text-cobalt underline-offset-4 hover:underline">
               Tick with a note

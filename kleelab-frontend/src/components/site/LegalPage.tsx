@@ -8,7 +8,7 @@ import { PageHero, Section } from '@/components/site/Section';
 function Text({ children }: { children: string }) {
   return children.split(/(\[\[.+?\]\])/).map((part, index) =>
     part.startsWith('[[') && part.endsWith(']]') ? (
-      <mark key={index} className="rounded bg-sun px-1 font-mono text-[0.85em] text-ink">
+      <mark key={index} className="rounded bg-sun px-1 tabular-nums text-[0.85em] text-ink">
         {part.slice(2, -2)}
       </mark>
     ) : (
@@ -20,13 +20,14 @@ function Text({ children }: { children: string }) {
 export function LegalPage({ doc }: { doc: LegalDocument }) {
   return (
     <>
-      <PageHero tag={`Legal · updated ${doc.updated}`} title={doc.title} intro={doc.summary} />
-      <Section tone="white" className="!py-16">
-        <div className="mx-auto max-w-measure space-y-12">
-          {doc.sections.map((section, index) => (
+      <PageHero title={doc.title} intro={doc.summary}>
+        <p className="mt-6 text-sm">Updated {doc.updated}</p>
+      </PageHero>
+      <Section tone="white">
+        <div className="max-w-measure space-y-14 lg:ml-[clamp(26px,6vw,110px)]">
+          {doc.sections.map((section) => (
             <section key={section.heading}>
-              <p className="font-mono text-xs text-cobalt">§ {String(index + 1).padStart(2, '0')}</p>
-              <h2 className="mt-2 font-display text-2xl font-extrabold tracking-tight">{section.heading}</h2>
+              <h2 className="font-display text-[length:var(--t-2)] font-semibold leading-tight tracking-[-0.035em]">{section.heading}</h2>
               {section.paragraphs.map((paragraph) => (
                 <p key={paragraph} className="mt-4 leading-relaxed text-ink-soft">
                   <Text>{paragraph}</Text>
@@ -36,7 +37,7 @@ export function LegalPage({ doc }: { doc: LegalDocument }) {
                 <ul className="mt-4 grid gap-2.5">
                   {section.list.map((item) => (
                     <li key={item} className="flex gap-3 leading-relaxed text-ink-soft">
-                      <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-cobalt" aria-hidden />
+                      <span className="mt-3 h-[5px] w-4 shrink-0 rounded-full bg-cobalt" aria-hidden />
                       <span>
                         <Text>{item}</Text>
                       </span>

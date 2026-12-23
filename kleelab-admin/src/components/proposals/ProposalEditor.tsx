@@ -120,7 +120,7 @@ export function ProposalEditor({ proposalId }: { proposalId: string }) {
   if (!proposal || !form) {
     return (
       <div>
-        <Link href="/leads" className="font-mono text-[11px] uppercase tracking-label text-muted no-underline hover:text-ink">← Enquiries</Link>
+        <Link href="/leads" className="text-xs text-muted no-underline hover:text-ink">← Enquiries</Link>
         {error ? (
           <ErrorState message={error} onRetry={() => { setError(null); setAttempt((n) => n + 1); }} className="mt-6" />
         ) : (
@@ -182,14 +182,14 @@ export function ProposalEditor({ proposalId }: { proposalId: string }) {
 
   return (
     <div>
-      <Link href={`/leads/${proposal.lead_id}`} className="font-mono text-[11px] uppercase tracking-label text-muted no-underline hover:text-ink">← Back to the enquiry</Link>
+      <Link href={`/leads/${proposal.lead_id}`} className="text-xs text-muted no-underline hover:text-ink">← Back to the enquiry</Link>
       <div className="mt-3 flex flex-wrap items-start justify-between gap-4">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
             <Pill tone={status.tone}>{status.label}</Pill>
-            <span className="font-mono text-xs text-muted">{proposal.reference} · version {proposal.revision}</span>
+            <span className="tabular-nums text-xs text-muted">{proposal.reference} · version {proposal.revision}</span>
           </div>
-          <h1 className="mt-2 break-words font-display text-3xl font-extrabold tracking-tightest sm:text-4xl">{proposal.title}</h1>
+          <h1 className="mt-2 break-words font-display text-3xl font-semibold sm:text-4xl">{proposal.title}</h1>
           <p className="mt-1 text-sm text-muted">For {proposal.client_name || proposal.client_email}{proposal.author_name && ` · written by ${proposal.author_name}`}</p>
         </div>
         {proposal.project_id && (
@@ -197,9 +197,9 @@ export function ProposalEditor({ proposalId }: { proposalId: string }) {
         )}
       </div>
 
-      {error && <p role="alert" className="mt-6 rounded-xl bg-danger-soft p-4 text-sm text-danger">{error}</p>}
+      {error && <p role="alert" className="mt-6 rounded-tl-[20px] bg-danger-soft p-4 text-sm text-danger">{error}</p>}
       {notice && !error && (
-        <p role="status" className="mt-6 flex items-center gap-2 rounded-xl bg-mint p-3 text-sm text-ink">
+        <p role="status" className="mt-6 flex items-center gap-2 rounded-tl-[20px] bg-mint p-3 text-sm text-ink">
           <CheckIcon className="h-4 w-4" aria-hidden />
           {notice}
         </p>
@@ -214,7 +214,7 @@ export function ProposalEditor({ proposalId }: { proposalId: string }) {
           }}
         >
           <fieldset disabled={!editable} className="grid min-w-0 gap-6">
-            <Panel tag="the pitch" title="What we will do">
+            <Panel title="What we will do">
               <div className="grid gap-4">
                 <div>
                   <label htmlFor="p_title" className="label">Title</label>
@@ -244,7 +244,7 @@ export function ProposalEditor({ proposalId }: { proposalId: string }) {
               </div>
             </Panel>
 
-            <Panel tag="the price" title="Price">
+            <Panel title="Price">
               <div className="grid gap-3">
                 {items.map((item, index) => (
                   <div key={index} className="flex items-end gap-2">
@@ -255,7 +255,7 @@ export function ProposalEditor({ proposalId }: { proposalId: string }) {
                     </div>
                     <div className="w-32 shrink-0">
                       <label htmlFor={`item_a_${index}`} className={clsx('label', index > 0 && 'sr-only')}>Amount</label>
-                      <input id={`item_a_${index}`} inputMode="decimal" value={item.amount} placeholder="500000" className="field text-right font-mono"
+                      <input id={`item_a_${index}`} inputMode="decimal" value={item.amount} placeholder="500000" className="field text-right tabular-nums"
                         onChange={(e) => change({ items: items.map((x, i) => (i === index ? { ...x, amount: e.target.value } : x)) })} />
                     </div>
                     <button type="button" aria-label="Remove this line" disabled={items.length === 1}
@@ -290,7 +290,7 @@ export function ProposalEditor({ proposalId }: { proposalId: string }) {
               </div>
             </Panel>
 
-            <Panel tag="becomes the project plan" title="Steps">
+            <Panel title="Steps">
               <div className="grid gap-3">
                 <TemplatePicker
                   id="p_template"
@@ -304,8 +304,8 @@ export function ProposalEditor({ proposalId }: { proposalId: string }) {
                   }}
                 />
                 {stages.map((stage, index) => (
-                  <div key={index} className="flex gap-2 rounded-xl border border-ink/10 p-3">
-                    <span className="mt-2 w-5 shrink-0 font-mono text-xs text-muted">{index + 1}</span>
+                  <div key={index} className="flex gap-2 rounded-tl-[20px] p-3 bg-grid/50">
+                    <span className="mt-2 w-5 shrink-0 tabular-nums text-xs text-muted">{index + 1}</span>
                     <div className="grid min-w-0 flex-1 gap-2">
                       <label htmlFor={`stage_n_${index}`} className="sr-only">Step name</label>
                       <input id={`stage_n_${index}`} value={stage.name} maxLength={80} className="field py-2 font-semibold"
@@ -339,7 +339,7 @@ export function ProposalEditor({ proposalId }: { proposalId: string }) {
               </div>
             </Panel>
 
-            <Panel tag="the small print" title="Terms">
+            <Panel title="Terms">
               <div className="grid gap-4">
                 <div>
                   <label htmlFor="p_terms" className="sr-only">Terms</label>
@@ -354,7 +354,7 @@ export function ProposalEditor({ proposalId }: { proposalId: string }) {
           </fieldset>
 
           {editable && (
-            <div className="sticky bottom-4 z-10 flex flex-wrap items-center gap-3 rounded-2xl border border-ink/15 bg-paper p-3 shadow-block">
+            <div className="sticky bottom-4 z-10 flex flex-wrap items-center gap-3 rounded-tl-[24px] bg-paper p-3 shadow-block">
               <Button type="submit" disabled={!dirty || busy !== null}>{busy === 'save' ? 'Saving…' : 'Save'}</Button>
               <span className="text-sm text-muted">
                 {dirty ? 'You have changes that are not saved.' : 'All changes saved.'}
@@ -365,14 +365,14 @@ export function ProposalEditor({ proposalId }: { proposalId: string }) {
         </form>
 
         <aside className="grid content-start gap-6">
-          <Panel tag="live" title="Total" className="shadow-block">
-            <p className="font-display text-3xl font-extrabold">{formatMoney(totals.total, form.currency)}</p>
+          <Panel title="Total">
+            <p className="font-display text-3xl font-semibold">{formatMoney(totals.total, form.currency)}</p>
             <p className="mt-1 text-sm text-muted">
               Deposit {formatMoney(totals.deposit, form.currency)} ({Number(form.deposit_percent) || 0}%), invoiced when they accept, due in 7 days.
             </p>
           </Panel>
 
-          <Panel tag="where it stands" title={status.label}>
+          <Panel title={status.label}>
             <StatusDetail proposal={proposal} />
 
             {proposal.status === 'draft' && (
@@ -391,7 +391,7 @@ export function ProposalEditor({ proposalId }: { proposalId: string }) {
 
             {proposal.public_url && (
               <div className="mt-4 grid gap-1 border-t border-ink/10 pt-4 text-sm">
-                <p className="font-mono text-[10px] uppercase tracking-label text-muted">Their link</p>
+                <p className="text-xs text-muted">Their link</p>
                 <CopyEmail email={proposal.public_url} />
                 <a href={proposal.public_url} target="_blank" rel="noreferrer" className="w-fit text-xs font-semibold text-cobalt">Open it as they see it</a>
               </div>
@@ -465,7 +465,7 @@ function StatusDetail({ proposal }: { proposal: ProposalDetail }) {
         </dl>
       )}
       {proposal.decline_reason && (
-        <blockquote className="rounded-xl bg-paper p-3 text-ink-soft">&ldquo;{proposal.decline_reason}&rdquo;</blockquote>
+        <blockquote className="rounded-tl-[20px] bg-paper p-3 text-ink-soft">&ldquo;{proposal.decline_reason}&rdquo;</blockquote>
       )}
     </div>
   );

@@ -81,8 +81,7 @@ export function BookCall() {
   if (booked) return <Booked call={booked} />;
 
   return (
-    <form onSubmit={submit} className="card relative grid gap-7 p-6 shadow-block sm:p-8" noValidate>
-      <div className="dim">call booking</div>
+    <form onSubmit={submit} className="card relative grid gap-7 p-6 sm:p-8" noValidate>
       <section>
         <p className="label">1. Pick a time</p>
         {slots ? (
@@ -94,7 +93,7 @@ export function BookCall() {
             offsetMinutes={slots.utc_offset_minutes}
           />
         ) : loadError ? (
-          <div role="alert" className="flex flex-wrap items-center gap-4 rounded-xl bg-danger-soft p-4 text-sm text-danger">
+          <div role="alert" className="flex flex-wrap items-center gap-4 rounded-tl-[20px] bg-danger-soft p-4 text-sm text-danger">
             <span className="flex-1">{loadError}</span>
             <button type="button" onClick={load} className="font-semibold underline underline-offset-2">
               Try again
@@ -104,12 +103,12 @@ export function BookCall() {
           <Loading label="Loading open times…" className="grid gap-3">
             <div className="flex gap-2">
               {[0, 1, 2, 3].map((n) => (
-                <Bone key={n} className="h-12 w-24 rounded-xl" />
+                <Bone key={n} className="h-12 w-24 rounded-tl-[20px]" />
               ))}
             </div>
             <div className="grid grid-cols-4 gap-2">
               {[0, 1, 2, 3, 4, 5, 6, 7].map((n) => (
-                <Bone key={n} className="h-10 rounded-xl" />
+                <Bone key={n} className="h-10 rounded-tl-[20px]" />
               ))}
             </div>
           </Loading>
@@ -151,12 +150,12 @@ export function BookCall() {
         <input id="b-website" tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} />
       </div>
 
-      {error && <p role="alert" className="rounded-xl bg-danger-soft px-4 py-3 text-sm text-danger">{error}</p>}
+      {error && <p role="alert" className="rounded-tl-[20px] bg-danger-soft px-4 py-3 text-sm text-danger">{error}</p>}
       <div className="flex flex-wrap items-center gap-4">
         <Button type="submit" size="lg" disabled={sending || !slots}>
           {sending ? 'Booking…' : slot ? `Book ${callWhen(slot).replace(' at ', ', ')}` : 'Book the call'}
         </Button>
-        <p className="font-mono text-[11px] uppercase tracking-label text-muted">
+        <p className="text-xs text-muted">
           {slots ? `${slots.duration_minutes} minutes · free · no obligation` : 'Free · no obligation'}
         </p>
       </div>
@@ -166,12 +165,11 @@ export function BookCall() {
 
 function Booked({ call }: { call: CallBooked }) {
   return (
-    <div ref={(node) => node?.scrollIntoView({ block: 'center', behavior: 'smooth' })} className="card relative self-start p-8 shadow-block">
-      <span className="stamp absolute right-5 top-5">Booked</span>
+    <div ref={(node) => node?.scrollIntoView({ block: 'center', behavior: 'smooth' })} className="card relative self-start p-8">
       <span className="grid h-12 w-12 place-items-center rounded-full bg-sun">
         <CheckIcon className="h-6 w-6" />
       </span>
-      <h2 className="mt-5 font-display text-3xl font-extrabold tracking-tight">See you then, {call.name.split(' ')[0]}.</h2>
+      <h2 className="mt-5 font-display text-3xl font-semibold tracking-tight">See you then, {call.name.split(' ')[0]}.</h2>
       <p className="mt-3 text-lg font-semibold">{callWhen(call.starts_at)}</p>
       {!sameClockAsTeam(call.utc_offset_minutes) && (
         <p className="text-sm text-muted">

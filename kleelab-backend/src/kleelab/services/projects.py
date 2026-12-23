@@ -12,7 +12,7 @@ from datetime import date, datetime, timedelta, timezone
 from uuid import UUID
 
 from fastapi import HTTPException, status
-from sqlalchemy import func, select
+from sqlalchemy import func, inspect, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
@@ -379,16 +379,29 @@ def paid_notice(invoice: ProjectInvoice) -> str:
     return f"Thank you. We have received your payment for {invoice.number}"
 
 
-def notify_client(project: Project, headline: str, topic: str | None = None) -> None:
+def _stage_progress(project: Project) -> tuple[int, int, str | None] | None:
+    """(finished, total, the current stage's name), or None when the stages are not loaded."""
+
+    if "stages" in inspect(project).unloaded or not project.stages:
+        return None
+    stages = sorted(project.stages, key=lambda s: s.position)
+    left = [s for s in stages if s.status != "done"]
+    return len(stages) - len(left), len(stages), left[0].name if left else None
+
+
+def notify_client(project: Project, headline: str, topic: str | None = None, about: str = "update") -> None:
     """Email the client about their project. The change is already saved; this is a courtesy.
 
     With a `topic`, only when the client has not turned that kind of email off.
+    `about` picks the look of the email: a key of `email_svc.NOTICES`.
     """
 
     if project.client is None or (topic and not notify.wants(project.client, topic)):
         return
     try:
-        email_svc.send_client_project_notice(project.client.email, str(project.id), project.title, headline)
+        email_svc.send_client_project_notice(
+            project.client.email, str(project.id), project.title, headline, about=about, stages=_stage_progress(project)
+        )
     except Exception:  # noqa: BLE001
         logger.exception("Could not email %s about %s", project.client.email, project.reference)
 

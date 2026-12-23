@@ -1,26 +1,12 @@
 import type { Metadata } from 'next';
-import { Instrument_Sans, JetBrains_Mono } from 'next/font/google';
+import { Familjen_Grotesk, Instrument_Sans } from 'next/font/google';
 import Script from 'next/script';
 import { SITE_URL } from '@/lib/site';
 import './globals.css';
 
-/**
- * Two typefaces, three roles.
- *
- * - Instrument Sans carries headlines (bold, tight) and body and interface copy.
- * - JetBrains Mono marks labels, references and dimensions: the technical half.
- */
+/** Two typefaces: Familjen Grotesk for headlines and statements, Instrument Sans for everything else. */
 const sans = Instrument_Sans({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
-
-// Headlines use the same face; the separate variable keeps `font-display` working.
-const display = Instrument_Sans({ subsets: ['latin'], variable: '--font-display', display: 'swap' });
-
-const mono = JetBrains_Mono({
-  subsets: ['latin'],
-  variable: '--font-mono',
-  display: 'swap',
-  weight: ['400', '500', '600'],
-});
+const display = Familjen_Grotesk({ subsets: ['latin'], variable: '--font-display', display: 'swap' });
 
 // Leads with the words people type into a search box; the brand line lives in the homepage heading.
 const TITLE = 'Website design and web app development · KleeLab';
@@ -78,7 +64,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${display.variable} ${sans.variable} ${mono.variable}`}>
+    <html lang="en" className={`${display.variable} ${sans.variable}`}>
       <body className="font-sans">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORGANIZATION).replace(/</g, '\\u003c') }} />
         {children}
