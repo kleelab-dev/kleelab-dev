@@ -3,11 +3,8 @@
 import type { MouseEvent, PointerEvent } from 'react';
 import { clsx } from 'clsx';
 import { prefersCalm } from '@/components/site/line';
-import { LOWER_ARC, UPPER_ARC, UPRIGHT } from '@/components/ui/Logo';
+import { LOWER_ARC, TILE_ARC, UPPER_ARC, UPRIGHT } from '@/components/ui/Logo';
 import css from '@/components/site/site.module.css';
-
-/** The logo's arc, filling one 48 by 48 tile. */
-const ARC = 'M0 48A48 48 0 0 0 48 0H20A20 20 0 0 1 0 20Z';
 
 /** Tile and arc colours, by the letter used in the patterns below. */
 const COLORS: Record<string, [string, string]> = {
@@ -23,6 +20,7 @@ const COLORS: Record<string, [string, string]> = {
 /** One row per line. Each tile is a colour letter and its quarter turns; K marks the logo's top left, -- the rest of it. */
 const WALLS = {
   tall: ['g0 d2 a0 b3 g2', 'c0 d1 f3 e0 b2', 'f0 g3 c0 g3 c3', 'f0 K- -- g1 f2', 'a0 -- -- e1 g2', 'd1 e0 f2 b3 c2', 'e0 a1 e2 c1 d3', 'b1 e1 g0 b1 a2', 'e2 c3 e3 c1 f3'],
+  strip: ['g0 d2 a0 f3 g2', 'c0 a1 f1 e0 c2', 'f2 g1 e3 c1 d0', 'c1 e2 f0 a3 g1', 'g3 d1 c2 f1 e0', 'a0 f3 g2 d3 c1'],
   wide: ['g0 a0 c1 f2 c1 e0', 'f1 d3 K- -- g2 e3', 'c0 g0 -- -- c3 d3', 'e1 b1 a1 c1 b2 e1', 'd3 f2 g2 c3 b3 f3'],
 };
 
@@ -65,7 +63,7 @@ export function TileWall({ shape, className }: { shape: keyof typeof WALLS; clas
           return (
             <svg key={`${x}-${y}`} x={x * 48} y={y * 48} width="48" height="48" onPointerEnter={onEnter} onClick={turn}>
               <rect width="48" height="48" className={ground} />
-              <path d={ARC} className={arc} data-turns={turns} style={{ transform: `rotate(${turns * 90}deg)` }} />
+              <path d={TILE_ARC} className={arc} data-turns={turns} style={{ transform: `rotate(${turns * 90}deg)` }} />
             </svg>
           );
         }),

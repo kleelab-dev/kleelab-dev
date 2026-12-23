@@ -137,11 +137,16 @@ main[tabindex='-1']:focus-visible {
   outline: none;
 }
 
+/* Jumping to a part of a public page stops below the floating bar. */
+html:has(.site) {
+  scroll-padding-top: 100px;
+}
+
 .skip-link {
-  position: absolute;
+  position: fixed;
   left: 0.75rem;
   top: 0.75rem;
-  z-index: 60;
+  z-index: 70;
   transform: translateY(-200%);
   border-radius: 9999px;
   background: rgb(var(--ink));

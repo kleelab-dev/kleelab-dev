@@ -33,7 +33,7 @@ export default function ServicesPage() {
           {services.map((service, index) => {
             const flip = index % 2 === 1;
             return (
-              <article id={service.slug} key={service.slug} className="grid scroll-mt-24 items-end gap-x-[clamp(40px,8vw,140px)] gap-y-12 lg:grid-cols-2">
+              <article id={service.slug} key={service.slug} className="grid items-end gap-x-[clamp(40px,8vw,140px)] gap-y-12 lg:grid-cols-2">
                 <div className={clsx('max-w-[300px] sm:max-w-[440px] lg:max-w-none', flip && 'max-lg:ml-auto lg:order-2')}>
                   <ServiceSketch slug={service.slug} run={flip ? 'right' : 'left'} />
                 </div>

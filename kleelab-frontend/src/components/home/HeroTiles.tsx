@@ -1,17 +1,23 @@
+import Image from 'next/image';
 import Link from 'next/link';
-import localFont from 'next/font/local';
 import { clsx } from 'clsx';
 import { buttonClass } from '@/components/ui/Button';
 import { TileWall } from '@/components/home/TileWall';
 import css from '@/components/site/site.module.css';
+import { round } from '@/fonts/round';
+import person from '@/images/hero-person.webp';
 
-/** Gabarito extra bold, the rounder face of the opening headline. Loaded here, so only the home page fetches it. */
-const round = localFont({ src: '../../fonts/gabarito-800.woff2', weight: '800', display: 'swap' });
-
-/** The opening: a cobalt field with the promise on one side and a wall of logo tiles on the other. */
+/**
+ * The opening: the promise on a cobalt field, a person behind it, and a wall of logo tiles.
+ * The photo (pexels.com/photo/15283143, Pexels licence) is grey on black and blended into the field.
+ * It is already small, so it skips the image optimiser and its slow first request.
+ */
 export function HeroTiles() {
   return (
     <section className={clsx('on-ink', css.open)} aria-label="Introduction">
+      <div className={css.person}>
+        <Image src={person} alt="" preload unoptimized />
+      </div>
       <div className={css.words}>
         <h1 className={round.className}>
           <span>We build it.</span> <span>You see</span> <span>every step.</span>

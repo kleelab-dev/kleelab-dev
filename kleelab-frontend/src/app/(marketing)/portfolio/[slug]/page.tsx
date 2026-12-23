@@ -177,7 +177,7 @@ export default async function PortfolioItemPage({ params, searchParams }: Props)
             {item.tags.length > 0 && <p className="mt-14 text-[var(--soft)]">Built with {item.tags.join(', ')}</p>}
           </div>
 
-          <aside className="grid content-start gap-12 lg:sticky lg:top-10">
+          <aside className="grid content-start gap-12 lg:sticky lg:top-28">
             {forSale ? (
               <div>
                 {item.price_cents ? (

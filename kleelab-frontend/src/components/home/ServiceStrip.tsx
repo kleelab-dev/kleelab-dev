@@ -1,53 +1,29 @@
-'use client';
-
 import Link from 'next/link';
-import { useEffect, useRef } from 'react';
+import { clsx } from 'clsx';
 import type { Service } from '@/content/services';
-import { lineWidth, SERVICE_PATHS } from '@/components/site/line';
+import { ServicePicture } from '@/components/home/ServicePicture';
+import { TileWall } from '@/components/home/TileWall';
+import { buttonClass } from '@/components/ui/Button';
 import css from '@/components/site/site.module.css';
+import { round } from '@/fonts/round';
 
-/** The four services, drawn along one running line that comes down out of the hero. */
+/** The four services as panels of colour cut like the hero's tiles, then a way in for anyone who cannot tell which they need. */
 export function ServiceStrip({ services }: { services: Pick<Service, 'slug' | 'path' | 'name' | 'summary' | 'timeline'>[] }) {
-  const sectionRef = useRef<HTMLElement>(null);
-  const elbowRef = useRef<HTMLDivElement>(null);
-
-  // The elbow has to meet the first drawing exactly, at the same thickness.
-  useEffect(() => {
-    const section = sectionRef.current;
-    const elbow = elbowRef.current;
-    if (!section || !elbow) return;
-    const fit = () => {
-      const paths = section.querySelectorAll<SVGPathElement>('li path');
-      const drawing = section.querySelector('li svg')?.getBoundingClientRect();
-      if (!drawing?.width) return;
-      const line = lineWidth();
-      const wide = window.innerWidth > 820;
-      paths.forEach((path) => (path.style.strokeWidth = String(wide ? (line / drawing.width) * 340 : 15)));
-      if (!wide) return;
-      const ground = drawing.top - section.getBoundingClientRect().top + (drawing.height * 290) / 300;
-      elbow.style.height = `${ground + line / 2}px`;
-      elbow.style.width = `${drawing.left - (elbow.offsetLeft - line / 2) + 6}px`;
-    };
-    const observer = new ResizeObserver(fit);
-    observer.observe(section);
-    return () => observer.disconnect();
-  }, []);
-
   return (
-    <section ref={sectionRef} className={css.serv} aria-labelledby="services-title">
-      <div ref={elbowRef} className={css.elbow} aria-hidden="true" />
-      <div className={css.in}>
-        <h2 id="services-title" className={css.h}>
-          From a <span className={css.nowrap}>five-page</span> site to the system that runs your week.
+    <section aria-labelledby="services-title">
+      <div className={css.offer}>
+        <h2 id="services-title" className={round.className}>
+          What can we build for you?
         </h2>
+        <p>
+          From a <span className={css.nowrap}>five-page</span> site to the system that runs your week.
+        </p>
       </div>
-      <ul className={css.strip}>
+      <ul className={css.panels}>
         {services.map((service) => (
           <li key={service.slug}>
             <Link href={`/services/${service.path}`}>
-              <svg viewBox="0 0 340 300" aria-hidden="true">
-                <path pathLength={1} d={SERVICE_PATHS[service.slug]} />
-              </svg>
+              <ServicePicture slug={service.slug} />
               <div>
                 <h3>{service.name}</h3>
                 <p>{service.summary}</p>
@@ -57,6 +33,16 @@ export function ServiceStrip({ services }: { services: Pick<Service, 'slug' | 'p
           </li>
         ))}
       </ul>
+      <div className={clsx('on-ink', css.unsure)}>
+        <div>
+          <h2 className={round.className}>Not sure which one?</h2>
+          <p>Tell us what is slowing you down. We will say what fits.</p>
+          <Link href="/contact" className={buttonClass('paper', 'lg')}>
+            Start a project
+          </Link>
+        </div>
+        <TileWall shape="strip" />
+      </div>
     </section>
   );
 }

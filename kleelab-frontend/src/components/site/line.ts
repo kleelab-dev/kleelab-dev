@@ -108,7 +108,4 @@ export const coil = (x0: number, x1: number, floor: number): Point[] =>
     return [x + r * Math.sin(t), floor - r * (1 - Math.cos(t))];
   });
 
-/** The line's width on screen. Matches --line in globals.css. */
-export const lineWidth = () => clamp(window.innerWidth * 0.0175, 13, 28);
-
 export const prefersCalm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;

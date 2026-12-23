@@ -117,7 +117,8 @@ async function startBrowser(exe) {
     { stdio: 'ignore' },
   );
   let wsUrl = '';
-  for (let i = 0; i < 100 && !wsUrl; i += 1) {
+  // Up to a minute: a busy CI machine can take well over ten seconds to start Chrome.
+  for (let i = 0; i < 600 && !wsUrl; i += 1) {
     try {
       wsUrl = (await (await fetch(`http://127.0.0.1:${port}/json/version`)).json()).webSocketDebuggerUrl;
     } catch {
@@ -176,13 +177,18 @@ async function startBrowser(exe) {
 async function open(browser, path, width, reducedMotion) {
   await browser.call('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: width < 768 });
   await browser.call('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: reducedMotion ? 'reduce' : 'no-preference' }] });
+  // Mark the page being left, so its own "complete" is never taken for the new one's.
+  await browser.call('Runtime.evaluate', { expression: 'window.leaving = true' });
   await browser.call('Page.navigate', { url: BASE + path });
   // Wait for the load event, then let hydration and entrance animations settle.
-  for (let i = 0; i < 300; i += 1) {
-    const { result } = await browser.call('Runtime.evaluate', { expression: 'document.readyState', returnByValue: true });
-    if (result.value === 'complete') break;
-    await new Promise((r) => setTimeout(r, 100));
+  const expression = "!window.leaving && !!document.body && document.readyState === 'complete'";
+  let loaded = false;
+  for (let i = 0; i < 300 && !loaded; i += 1) {
+    const { result } = await browser.call('Runtime.evaluate', { expression, returnByValue: true });
+    loaded = result.value === true;
+    if (!loaded) await new Promise((r) => setTimeout(r, 100));
   }
+  if (!loaded) throw new Error(`${path} did not load within 30 seconds`);
   await new Promise((r) => setTimeout(r, 1200));
 }
 
