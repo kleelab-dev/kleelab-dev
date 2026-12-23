@@ -9,7 +9,7 @@ import { CallToAction } from "@/components/site/CallToAction";
 import { PortfolioImage } from "@/components/site/PortfolioImage";
 import { Questions } from "@/components/site/Questions";
 import { DashboardBoard } from "@/components/home/DashboardBoard";
-import { HeroLine } from "@/components/home/HeroLine";
+import { HeroTiles } from "@/components/home/HeroTiles";
 import { ServiceStrip } from "@/components/home/ServiceStrip";
 import { StageStory } from "@/components/home/StageStory";
 import css from "@/components/site/site.module.css";
@@ -76,7 +76,7 @@ export default async function HomePage() {
           __html: JSON.stringify(faqData).replace(/</g, "\\u003c"),
         }}
       />
-      <HeroLine />
+      <HeroTiles />
 
       <ServiceStrip
         services={services.map(({ slug, path, name, summary, timeline }) => ({ slug, path, name, summary, timeline }))}

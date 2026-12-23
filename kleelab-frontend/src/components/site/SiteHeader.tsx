@@ -53,7 +53,7 @@ export function SiteHeader() {
 
   return (
     <header className="on-ink">
-      <nav aria-label="Main" className={clsx(css.nav, css.in)}>
+      <nav aria-label="Main" className={clsx(css.nav, css.in, pathname === '/' && css.beside)}>
         <Link href="/" aria-label="KleeLab home">
           <Logo inverted className="h-[30px]" />
         </Link>

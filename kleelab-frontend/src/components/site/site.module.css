@@ -1,7 +1,8 @@
 /*
- * The public site. The page is one unbroken line: tangled in the hero, straight
- * by the close. Flat full-width fields, no cards; one large curved corner per
- * section. Shared sizes (--line, --gut, --curve, --t-*) are in globals.css.
+ * The public site. The home page opens on a wall of tiles cut from the logo's
+ * curve; below it one line runs through the page, straight by the close. Flat
+ * full-width fields, no cards; one large curved corner per section. Shared
+ * sizes (--line, --gut, --curve, --t-*) are in globals.css.
  */
 
 .in {
@@ -99,53 +100,111 @@
 /* ---------- opening ---------- */
 .open {
   position: relative;
-  isolation: isolate;
   overflow: clip;
   background: rgb(var(--cobalt));
   color: rgb(var(--paper));
-  padding-top: 88px;
+  /* Never taller than the wall's nine rows. */
+  height: min(100svh, 72vw, 1100px);
+  min-height: 680px;
 }
-.rope {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  pointer-events: none;
-}
-.rope path {
-  fill: none;
-  stroke-linejoin: round;
-}
-.open h1 {
+.words {
   position: relative;
   z-index: 1;
-  padding-top: clamp(28px, 3.5vw, 60px);
-  font: 600 clamp(4rem, 14.2vw, 17rem) / 0.88 var(--font-display);
-  letter-spacing: -0.06em;
+  width: 60%;
+  padding: clamp(100px, 14vh, 140px) 0 0 var(--gut);
+}
+.open h1 {
+  font-size: min(9.2vw, 18vh);
+  line-height: 0.88;
+  letter-spacing: -0.035em;
 }
 .open h1 span {
   display: block;
   width: max-content;
 }
-.open h1 span:nth-child(2) {
-  margin-left: auto;
+.open h1 span:nth-child(3) {
+  color: rgb(var(--sun));
 }
-.lead {
-  position: relative;
-  z-index: 4;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 24px 40px;
-  padding-block: clamp(44px, 5vw, 80px) clamp(48px, 5vw, 80px);
-}
-.lead p {
-  max-width: 39ch;
+.words p {
+  max-width: 27em;
+  margin: 34px 0 24px;
   font-size: var(--t-3);
   line-height: 1.4;
+}
+.words :global(.txt) {
+  text-decoration-color: rgb(var(--sun));
+}
+.wall {
+  display: block;
+}
+/* Whole pixels per tile, so no hairlines show between them. */
+.tall {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 40%;
+  width: round(up, 40%, 5px);
+  height: 100%;
+}
+.wide {
+  display: none;
+}
+.wall path[data-turns] {
+  transform-box: view-box;
+  transform-origin: center;
+  transition: transform 0.45s var(--ease-out);
+}
+.tint {
+  fill: #b9c8ff;
+}
+/* On the home page the header keeps clear of the wall. */
+@media (min-width: 901px) {
+  .beside {
+    right: 40%;
+    padding-right: 28px;
+  }
+  .beside ul {
+    gap: clamp(14px, 1.1vw + (100vw - 1440px) * 0.06, 30px);
+    white-space: nowrap;
+  }
+}
+@media (max-width: 1439px) {
+  .beside ul {
+    display: none;
+  }
+  .beside .menu {
+    display: block;
+  }
+}
+@media (max-width: 900px) {
+  .open {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: auto;
+    min-height: 100svh;
+  }
+  .words {
+    width: auto;
+    padding: 96px var(--gutr) 0 var(--gut);
+  }
+  .open h1 {
+    font-size: min(18.6vw, 120px);
+  }
+  .words p {
+    margin: 20px 0;
+  }
+  .tall {
+    display: none;
+  }
+  .wide {
+    display: block;
+    flex: none;
+    width: 100%;
+    width: round(up, 100%, 6px);
+    height: auto;
+    margin-top: 30px;
+  }
 }
 .acts {
   display: flex;
@@ -835,19 +894,6 @@
 }
 
 @media (max-width: 820px) {
-  .open h1 {
-    padding-top: 40px;
-    font-size: clamp(4rem, 20.6vw, 9rem);
-    line-height: 0.9;
-  }
-  .open h1 span {
-    margin-block: 0.12em;
-  }
-  .lead {
-    justify-content: flex-start;
-    padding-top: 90px;
-    padding-left: calc(var(--gut) + 34px);
-  }
   .serv .h {
     width: auto;
     margin-left: calc(var(--gut) + 14px);
