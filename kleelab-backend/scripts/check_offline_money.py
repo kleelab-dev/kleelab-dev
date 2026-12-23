@@ -86,6 +86,9 @@ TODAY = date.today()
 settings.INVOICE_PAYMENT_DETAILS = "Bank: Test Bank\\nAccount: 0000000000"
 settings.REPLY_TO_EMAIL = "hello@example.com"
 settings.TEAM_INBOX = None
+# Both are printed on the invoice, so a local .env must not change the PDF hashes below.
+settings.FRONTEND_URL = "https://kleelab.com"
+settings.INVOICE_FROM_ADDRESS = None
 
 
 def pdf_text(data: bytes) -> str:
